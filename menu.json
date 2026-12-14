@@ -1,0 +1,337 @@
+{
+  "nomi": "«Mazali Qozon» oshxonasi",
+  "manzil": "Toshkent sh., (manzil mijozdan olinadi)",
+  "telefon": "+998 __ ___ __ __",
+  "yetkazish_narxi": 15000,
+  "bir_buyurtma_daqiqa": 7,
+  "min_kutish_daqiqa": 15,
+  "nomi_ru": "Столовая «Мазали Казан»",
+  "ochiladi": "09:00",
+  "yopiladi": "22:00",
+  "tavsiya_top": [
+    6,
+    12,
+    21,
+    8
+  ],
+  "qoshimcha": [
+    24,
+    26,
+    16,
+    29
+  ],
+  "kategoriyalar": [
+    {
+      "id": "birinchi",
+      "nom": "🍲 Birinchi taomlar",
+      "taomlar": [
+        {
+          "id": 1,
+          "nom": "Sho'rva",
+          "narx": 35000,
+          "tavsif": "Qo'y go'shti, sabzavotlar, no'xat",
+          "belgi": "🍲",
+          "nom_ru": "Шурпа",
+          "tavsif_ru": "Баранина, овощи, нут"
+        },
+        {
+          "id": 2,
+          "nom": "Mastava",
+          "narx": 30000,
+          "tavsif": "Guruch, go'sht, qatiq bilan",
+          "belgi": "🥣",
+          "nom_ru": "Мастава",
+          "tavsif_ru": "Рис, мясо, с катыком"
+        },
+        {
+          "id": 3,
+          "nom": "Lag'mon (suyuq)",
+          "narx": 38000,
+          "tavsif": "Qo'lda cho'zilgan xamir, go'shtli qayla",
+          "belgi": "🍜",
+          "nom_ru": "Лагман (суп)",
+          "tavsif_ru": "Ручная лапша, мясной соус"
+        },
+        {
+          "id": 4,
+          "nom": "Chuchvara",
+          "narx": 32000,
+          "tavsif": "Mol go'shtli, qaynatma sho'rvada",
+          "belgi": "🥟",
+          "nom_ru": "Чучвара",
+          "tavsif_ru": "С говядиной, в бульоне"
+        },
+        {
+          "id": 5,
+          "nom": "Moshxo'rda",
+          "narx": 28000,
+          "tavsif": "Mosh, guruch, go'sht",
+          "belgi": "🥣",
+          "nom_ru": "Машхурда",
+          "tavsif_ru": "Маш, рис, мясо"
+        }
+      ],
+      "nom_ru": "🍲 Первые блюда"
+    },
+    {
+      "id": "milliy",
+      "nom": "🍛 Milliy taomlar",
+      "taomlar": [
+        {
+          "id": 6,
+          "nom": "To'y oshi",
+          "narx": 45000,
+          "tavsif": "Devzira guruch, qazi, bedana tuxum",
+          "belgi": "🍛",
+          "nom_ru": "Свадебный плов",
+          "tavsif_ru": "Рис девзира, казы, перепелиные яйца"
+        },
+        {
+          "id": 7,
+          "nom": "Choyxona palovi",
+          "narx": 40000,
+          "tavsif": "Qo'y go'shti, sariq sabzi",
+          "belgi": "🍚",
+          "nom_ru": "Чайханский плов",
+          "tavsif_ru": "Баранина, жёлтая морковь"
+        },
+        {
+          "id": 8,
+          "nom": "Manti (5 dona)",
+          "narx": 35000,
+          "tavsif": "Qo'y go'shti, piyoz, qaymoq bilan",
+          "belgi": "🥟",
+          "nom_ru": "Манты (5 шт.)",
+          "tavsif_ru": "Баранина, лук, со сметаной"
+        },
+        {
+          "id": 9,
+          "nom": "Norin",
+          "narx": 42000,
+          "tavsif": "Ot go'shti, qo'lda to'g'ralgan xamir",
+          "belgi": "🍝",
+          "nom_ru": "Нарын",
+          "tavsif_ru": "Конина, тонко нарезанное тесто"
+        },
+        {
+          "id": 10,
+          "nom": "Dimlama",
+          "narx": 38000,
+          "tavsif": "Go'sht, kartoshka, karam, sabzavotlar",
+          "belgi": "🥘",
+          "nom_ru": "Димлама",
+          "tavsif_ru": "Мясо, картофель, капуста, овощи"
+        }
+      ],
+      "nom_ru": "🍛 Национальные блюда"
+    },
+    {
+      "id": "ikkinchi",
+      "nom": "🥘 Ikkinchi taomlar",
+      "taomlar": [
+        {
+          "id": 11,
+          "nom": "Qovurma lag'mon",
+          "narx": 40000,
+          "tavsif": "Qovurilgan xamir, go'sht, sabzavot",
+          "belgi": "🍝",
+          "nom_ru": "Жареный лагман",
+          "tavsif_ru": "Жареная лапша, мясо, овощи"
+        },
+        {
+          "id": 12,
+          "nom": "Kabob (3 six)",
+          "narx": 48000,
+          "tavsif": "Qiyma yoki jigar, piyoz, non",
+          "belgi": "🍢",
+          "nom_ru": "Шашлык (3 шампура)",
+          "tavsif_ru": "Фарш или печень, лук, лепёшка"
+        },
+        {
+          "id": 13,
+          "nom": "Tovuq kabob",
+          "narx": 36000,
+          "tavsif": "Marinadlangan tovuq, garnir",
+          "belgi": "🍗",
+          "nom_ru": "Куриный шашлык",
+          "tavsif_ru": "Маринованная курица, гарнир"
+        },
+        {
+          "id": 14,
+          "nom": "Qozon kabob",
+          "narx": 55000,
+          "tavsif": "Qo'y go'shti, qovurilgan kartoshka",
+          "belgi": "🥩",
+          "nom_ru": "Казан-кабоб",
+          "tavsif_ru": "Баранина, жареный картофель"
+        },
+        {
+          "id": 15,
+          "nom": "Jiz",
+          "narx": 60000,
+          "tavsif": "Qovurilgan qo'y go'shti, piyoz",
+          "belgi": "🥩",
+          "nom_ru": "Жиз",
+          "tavsif_ru": "Жареная баранина, лук"
+        }
+      ],
+      "nom_ru": "🥘 Вторые блюда"
+    },
+    {
+      "id": "salat",
+      "nom": "🥗 Salatlar",
+      "taomlar": [
+        {
+          "id": 16,
+          "nom": "Achchiq-chuchuk",
+          "narx": 15000,
+          "tavsif": "Pomidor, piyoz, qalampir",
+          "belgi": "🍅",
+          "nom_ru": "Аччик-чучук",
+          "tavsif_ru": "Помидоры, лук, перец"
+        },
+        {
+          "id": 17,
+          "nom": "Olivye",
+          "narx": 22000,
+          "tavsif": "Kartoshka, tuxum, kolbasa, mayonez",
+          "belgi": "🥗",
+          "nom_ru": "Оливье",
+          "tavsif_ru": "Картофель, яйцо, колбаса, майонез"
+        },
+        {
+          "id": 18,
+          "nom": "Sezar (tovuqli)",
+          "narx": 32000,
+          "tavsif": "Salat bargi, tovuq, suxari, sous",
+          "belgi": "🥬",
+          "nom_ru": "Цезарь с курицей",
+          "tavsif_ru": "Салат, курица, сухарики, соус"
+        },
+        {
+          "id": 19,
+          "nom": "Toshkent salati",
+          "narx": 28000,
+          "tavsif": "Turp, go'sht, tuxum, qovurilgan piyoz",
+          "belgi": "🥗",
+          "nom_ru": "Салат «Ташкент»",
+          "tavsif_ru": "Редька, мясо, яйцо, жареный лук"
+        },
+        {
+          "id": 20,
+          "nom": "Sabzavot salati",
+          "narx": 18000,
+          "tavsif": "Bodring, pomidor, ko'katlar",
+          "belgi": "🥒",
+          "nom_ru": "Овощной салат",
+          "tavsif_ru": "Огурцы, помидоры, зелень"
+        }
+      ],
+      "nom_ru": "🥗 Салаты"
+    },
+    {
+      "id": "non",
+      "nom": "🥟 Somsa va non",
+      "taomlar": [
+        {
+          "id": 21,
+          "nom": "Tandir somsa",
+          "narx": 12000,
+          "tavsif": "Qo'y go'shti, dumba, piyoz",
+          "belgi": "🥐",
+          "nom_ru": "Тандырная самса",
+          "tavsif_ru": "Баранина, курдюк, лук"
+        },
+        {
+          "id": 22,
+          "nom": "Qovoqli somsa",
+          "narx": 8000,
+          "tavsif": "Mavsumiy, qovoq va piyoz",
+          "belgi": "🎃",
+          "nom_ru": "Самса с тыквой",
+          "tavsif_ru": "Сезонная, тыква и лук"
+        },
+        {
+          "id": 23,
+          "nom": "Patir non",
+          "narx": 10000,
+          "tavsif": "Tandirda pishgan",
+          "belgi": "🫓",
+          "nom_ru": "Патир",
+          "tavsif_ru": "Из тандыра"
+        },
+        {
+          "id": 24,
+          "nom": "Obi non",
+          "narx": 5000,
+          "tavsif": "Issiq tandir noni",
+          "belgi": "🫓",
+          "nom_ru": "Оби нон",
+          "tavsif_ru": "Горячая тандырная лепёшка"
+        },
+        {
+          "id": 25,
+          "nom": "Qatlama",
+          "narx": 15000,
+          "tavsif": "Qatlama xamir, qaymoq bilan",
+          "belgi": "🥞",
+          "nom_ru": "Катлама",
+          "tavsif_ru": "Слоёная, со сметаной"
+        }
+      ],
+      "nom_ru": "🥟 Самса и хлеб"
+    },
+    {
+      "id": "ichimlik",
+      "nom": "🫖 Ichimlik va shirinlik",
+      "taomlar": [
+        {
+          "id": 26,
+          "nom": "Ko'k choy (choynak)",
+          "narx": 6000,
+          "tavsif": "Limon yoki novvot bilan",
+          "belgi": "🍵",
+          "nom_ru": "Зелёный чай (чайник)",
+          "tavsif_ru": "С лимоном или навватом"
+        },
+        {
+          "id": 27,
+          "nom": "Qora choy (choynak)",
+          "narx": 6000,
+          "tavsif": "Limon yoki novvot bilan",
+          "belgi": "☕",
+          "nom_ru": "Чёрный чай (чайник)",
+          "tavsif_ru": "С лимоном или навватом"
+        },
+        {
+          "id": 28,
+          "nom": "Kompot (1 l)",
+          "narx": 15000,
+          "tavsif": "Uyda tayyorlangan, mevali",
+          "belgi": "🍹",
+          "nom_ru": "Компот (1 л)",
+          "tavsif_ru": "Домашний, фруктовый"
+        },
+        {
+          "id": 29,
+          "nom": "Ayron",
+          "narx": 8000,
+          "tavsif": "Sovuq, yalpizli",
+          "belgi": "🥛",
+          "nom_ru": "Айран",
+          "tavsif_ru": "Холодный, с мятой"
+        },
+        {
+          "id": 30,
+          "nom": "Chak-chak",
+          "narx": 18000,
+          "tavsif": "Asal bilan, uy usulida",
+          "belgi": "🍯",
+          "nom_ru": "Чак-чак",
+          "tavsif_ru": "С мёдом, по-домашнему"
+        }
+      ],
+      "nom_ru": "🫖 Напитки и сладости"
+    }
+  ]
+}
