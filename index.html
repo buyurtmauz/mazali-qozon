@@ -91,6 +91,7 @@
 
 <div class="pastki"><button id="tugma" onclick="tugmaBosildi()"><span id="tugmaChap"></span><span id="tugmaOng"></span></button></div>
 <div id="xabar"></div>
+<div style="text-align:center;color:#a8a29e;font-size:11px;padding:4px 0 70px">Buyurtma.uz · v3</div>
 
 <script>
 const T = {
@@ -119,7 +120,8 @@ const T = {
 };
 const tg = window.Telegram && Telegram.WebApp ? Telegram.WebApp : null;
 // Pastki tugmadan ochilganda initData bo'sh bo'ladi, lekin platform ma'lum bo'ladi
-const ichida = !!(tg && tg.platform && tg.platform !== "unknown");
+const ichida = !!(tg && ((tg.platform && tg.platform !== "unknown") || window.TelegramWebviewProxy ||
+  /tgWebApp/.test(location.hash) || /tgWebApp/.test(sessionStorage.getItem("__telegram__initParams") || "")));
 const sendDataMumkin = ichida && !tg.initData;
 if (tg) { tg.ready(); tg.expand(); }
 const Q = new URLSearchParams(location.search);
