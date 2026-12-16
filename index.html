@@ -165,6 +165,7 @@
   .jami div.katta span:last-child{color:var(--lojuvard)}
   body.qora .jami div.katta span:last-child{color:var(--oltin2)}
   .jami p{font-size:12.5px;color:var(--xira);margin-top:10px;font-weight:700}
+  .izohcha{font-size:12px;color:var(--xira);font-weight:600;margin:6px 3px 0}
   .xato{color:var(--qizil);font-size:13px;font-weight:800;margin:10px 3px 0;display:none}
 
   /* ---------- xabar oynasi ---------- */
@@ -215,6 +216,9 @@
     <div class="tanlov" id="turlar">
       <button data-t="zal"></button><button data-t="olib"></button><button data-t="yetkaz"></button>
     </div>
+    <div id="stolQ" style="display:none"><label id="t_stol"></label>
+      <input id="stolN" type="number" inputmode="numeric" min="1" max="500">
+      <div class="izohcha" id="t_stolI"></div></div>
     <div class="qadam" data-n="2" id="t_malumot" style="margin-top:18px"></div>
     <label id="t_ism"></label><input id="ism" autocomplete="given-name">
     <label id="t_tel"></label><input id="tel" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
@@ -248,7 +252,8 @@ const T = {
        topilmadi: "Hech narsa topilmadi", yopiq: v => `🌙 Hozir yopiqmiz. ${v} da ochilamiz — menyuni ko'rib turishingiz mumkin.`,
        yopiqB: "🌙 Hozir yopiq", ochiq: v => `Ochiq · ${v} gacha`, yopiqC: v => `Yopiq · ${v} da ochiladi`, ishv: (a, b) => `🕘 ${a}–${b}`, som: "so'm",
        afzal: [["🛵", "Yetkazish", d => d], ["⏱", "Tez tayyor", (d, k) => `~${k} daqiqa`], ["🔔", "Tayyor bo'lsa", () => "xabar beramiz"]],
-       ok: "Yaxshi", tolovS: "To'lov usuli", naqd: "💵 Olganda (naqd/karta)", onlayn: "💳 Hozir onlayn",
+       ok: "Yaxshi", stol: "🪑 Stol raqamingiz", stolP: "Masalan: 5", stolI: "Bo'sh qolsa — tayyor bo'lganda xabar beramiz, kassadan olasiz.",
+       eStol: "Stol raqamini to'g'ri yozing (1–500)", tolovS: "To'lov usuli", naqd: "💵 Olganda (naqd/karta)", onlayn: "💳 Hozir onlayn",
        tolashga: "💳 To'lovga o'tish", tolovOn: "💳 Onlayn to'lov — Click / Payme, Telegram ichida xavfsiz",
        namunaS: "Namuna rejimi", namuna: "Telegram ichida bu buyurtma botga yuboriladi: mijozga raqam, navbat va kutish vaqti keladi.",
        tugmadanS: "Menyuni tugma orqali oching", tugmadan: "Buyurtma berish uchun menyuni bot pastidagi <b>«🛍 Menyu ochish»</b> tugmasi orqali oching."},
@@ -263,7 +268,8 @@ const T = {
        topilmadi: "Ничего не найдено", yopiq: v => `🌙 Сейчас закрыто. Откроемся в ${v} — меню можно посмотреть.`,
        yopiqB: "🌙 Сейчас закрыто", ochiq: v => `Открыто · до ${v}`, yopiqC: v => `Закрыто · откроется в ${v}`, ishv: (a, b) => `🕘 ${a}–${b}`, som: "сум",
        afzal: [["🛵", "Доставка", d => d], ["⏱", "Быстро", (d, k) => `~${k} мин`], ["🔔", "Готово —", () => "сообщим"]],
-       ok: "Хорошо", tolovS: "Способ оплаты", naqd: "💵 При получении", onlayn: "💳 Онлайн сейчас",
+       ok: "Хорошо", stol: "🪑 Номер стола", stolP: "Например: 5", stolI: "Если не указать — сообщим о готовности, заберёте на кассе.",
+       eStol: "Укажите номер стола (1–500)", tolovS: "Способ оплаты", naqd: "💵 При получении", onlayn: "💳 Онлайн сейчас",
        tolashga: "💳 Перейти к оплате", tolovOn: "💳 Онлайн-оплата — Click / Payme, безопасно в Telegram",
        namunaS: "Демо-режим", namuna: "В Telegram заказ уйдёт в бот: клиент получит номер, очередь и время ожидания.",
        tugmadanS: "Откройте меню кнопкой", tugmadan: "Чтобы оформить заказ, откройте меню кнопкой <b>«🛍 Menyu ochish»</b> внизу чата бота."}
@@ -369,6 +375,8 @@ function qur() {
   $("t_ism").textContent = L().ism; $("ism").placeholder = L().ismP; $("t_tel").textContent = L().tel;
   $("t_manzil").textContent = L().manzil; $("manzil").placeholder = L().manzilP;
   $("t_izoh").textContent = L().izoh; $("izoh").placeholder = L().izohP;
+  $("t_stol").textContent = L().stol; $("stolN").placeholder = L().stolP; $("t_stolI").textContent = L().stolI;
+  $("stolQ").style.display = tur === "zal" && !STOL ? "block" : "none";
   $("tolovQ").style.display = ONLAYN ? "block" : "none"; $("t_tolovS").textContent = L().tolovS;
   document.querySelectorAll("#tolovlar button").forEach(b => {
     const [i, ...r] = L()[b.dataset.p].split(" "); b.innerHTML = `<i>${i}</i>${r.join(" ")}`; });
@@ -456,6 +464,7 @@ document.querySelectorAll("#turlar button").forEach(b => b.onclick = () => {
   tur = b.dataset.t; titra();
   document.querySelectorAll("#turlar button").forEach(x => x.classList.toggle("faol", x === b));
   $("manzilQ").style.display = tur === "yetkaz" ? "block" : "none";
+  $("stolQ").style.display = tur === "zal" && !STOL ? "block" : "none";
   chiz();
 });
 document.querySelector('#turlar button[data-t="zal"]').classList.add("faol");
@@ -484,8 +493,10 @@ function tugmaBosildi() {
   if (ism.length < 2) return xato(L().eIsm, "ism");
   if (tel.replace(/\D/g, "").length < 9) return xato(L().eTel, "tel");
   if (tur === "yetkaz" && manzil.length < 5) return xato(L().eManzil, "manzil");
+  const stolN = $("stolN").value.trim();
+  if (tur === "zal" && !STOL && stolN && !(/^\d{1,3}$/.test(stolN) && +stolN >= 1 && +stolN <= 500)) return xato(L().eStol, "stolN");
   xato("");
-  const data = {v: 1, til, tolov: ONLAYN ? tolov : "naqd", stol: STOL || undefined, s: Object.entries(savat).map(([id, n]) => [+id, n]), tur, ism, tel, manzil, izoh: izoh.slice(0, 300)};
+  const data = {v: 1, til, tolov: ONLAYN ? tolov : "naqd", stol: tur === "zal" ? (STOL || +$("stolN").value || undefined) : undefined, s: Object.entries(savat).map(([id, n]) => [+id, n]), tur, ism, tel, manzil, izoh: izoh.slice(0, 300)};
   if (sendDataMumkin) { try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {} tg.sendData(JSON.stringify(data)); return; }
   ichida ? korsat(L().tugmadanS, L().tugmadan, "ℹ") : korsat(L().namunaS, L().namuna);
 }
