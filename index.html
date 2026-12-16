@@ -165,6 +165,31 @@
   .jami div.katta span:last-child{color:var(--lojuvard)}
   body.qora .jami div.katta span:last-child{color:var(--oltin2)}
   .jami p{font-size:12.5px;color:var(--xira);margin-top:10px;font-weight:700}
+  .jami .tolovT{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 0;font-size:inherit;color:inherit}
+  .tolovT button > span:last-child{white-space:nowrap;font-size:16px}
+  .tolovT button{border:none;border-radius:18px;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:15.5px;font-weight:800;text-align:left;transition:transform .12s}
+  .tolovT button:active{transform:scale(.98)}
+  .tolovT button small{display:block;font-size:11.5px;font-weight:700;opacity:.8;margin-top:3px}
+  .tolovT .naqdT{background:linear-gradient(135deg,var(--lojuvard2),var(--lojuvard) 55%,var(--tun));color:#fff;border:1px solid rgba(233,207,138,.55);box-shadow:0 8px 22px rgba(11,26,61,.3)}
+  .tolovT .naqdT > span:last-child{color:var(--oltin2)}
+  .tolovT .onlaynT{background:linear-gradient(135deg,var(--oltin2),var(--oltin));color:var(--tun);box-shadow:0 8px 22px rgba(168,130,46,.35)}
+  .tolovT button:disabled{opacity:.42;box-shadow:none}
+  body.savatda .pastki, body.tarixda .pastki{display:none}
+  body.savatda, body.tarixda{padding-bottom:30px}
+  #tarix{display:none;padding:14px}
+  #tarix h2{font-family:"Playfair Display",Georgia,serif;font-size:26px;font-weight:800;margin:4px 2px 14px}
+  .tk{background:var(--karta);border:1px solid var(--chiziq);border-radius:20px;padding:14px;margin-bottom:10px;box-shadow:var(--soya)}
+  .tk .ust{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+  .tk .ust small{color:var(--xira);font-weight:700;font-size:12px;margin-left:6px}
+  .hb{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--yumshoq);color:var(--lojuvard);white-space:nowrap}
+  body.qora .hb{color:var(--oltin2)}
+  .hb.b{background:#E3F4E6;color:#1E7B34}.hb.x{background:#FBE4E1;color:#B3261E}.hb.t{background:#FFF1C9;color:#7A5600}
+  .tk .tt{color:var(--xira);font-size:13px;font-weight:600;margin:8px 0;line-height:1.45}
+  .tk .past{display:flex;justify-content:space-between;align-items:center}
+  .tk .past b{color:var(--lojuvard)} body.qora .tk .past b{color:var(--oltin2)}
+  .tk button{border:none;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px;color:var(--tun);background:linear-gradient(135deg,var(--oltin2),var(--oltin))}
+  #tarixTugma{position:relative;align-self:flex-start;background:transparent;border:1px solid var(--oltin);color:var(--oltin2);border-radius:12px;padding:6px 9px;font-size:15px;margin-right:-4px}
   .izohcha{font-size:12px;color:var(--xira);font-weight:600;margin:6px 3px 0}
   .xato{color:var(--qizil);font-size:13px;font-weight:800;margin:10px 3px 0;display:none}
 
@@ -191,6 +216,7 @@
         <h1 id="nomi">…</h1>
         <div class="chiplar"><span class="chip" id="holatChip"><span class="nuqta"></span><span id="holatMatn"></span></span><span class="chip" id="vaqtChip"></span><span class="chip" id="stolChip" style="display:none"></span></div>
       </div>
+      <button id="tarixTugma" onclick="ekran('tarix')" style="display:none">📋</button>
       <button id="tilTugma" onclick="tilAlmash()">RU</button>
     </div>
   </header>
@@ -224,15 +250,16 @@
     <label id="t_tel"></label><input id="tel" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
     <div id="manzilQ" style="display:none"><label id="t_manzil"></label><input id="manzil"></div>
     <label id="t_izoh"></label><textarea id="izoh" rows="2"></textarea>
-    <div id="tolovQ" style="display:none">
-      <div class="qadam" data-n="3" id="t_tolovS" style="margin-top:18px"></div>
-      <div class="tanlov" id="tolovlar" style="grid-template-columns:1fr 1fr">
-        <button data-p="naqd" class="faol"></button><button data-p="onlayn"></button>
-      </div>
-    </div>
     <div class="xato" id="xato"></div>
   </div>
   <div class="blok jami" id="jami"></div>
+</div>
+
+<div id="tarix">
+  <button class="orqaga" onclick="ekran('menyu')" id="t_orqaga2"></button>
+  <h2 id="t_tarix"></h2>
+  <div id="tarixRoyxat"></div>
+  <div class="izohcha" id="t_tarixI" style="text-align:center;margin-top:10px"></div>
 </div>
 
 <div class="pastki"><button id="tugma" onclick="tugmaBosildi()"><span id="tugmaChap"></span><span id="tugmaOng"></span></button></div>
@@ -252,7 +279,10 @@ const T = {
        topilmadi: "Hech narsa topilmadi", yopiq: v => `🌙 Hozir yopiqmiz. ${v} da ochilamiz — menyuni ko'rib turishingiz mumkin.`,
        yopiqB: "🌙 Hozir yopiq", ochiq: v => `Ochiq · ${v} gacha`, yopiqC: v => `Yopiq · ${v} da ochiladi`, ishv: (a, b) => `🕘 ${a}–${b}`, som: "so'm",
        afzal: [["🛵", "Yetkazish", d => d], ["⏱", "Tez tayyor", (d, k) => `~${k} daqiqa`], ["🔔", "Tayyor bo'lsa", () => "xabar beramiz"]],
-       ok: "Yaxshi", stol: "🪑 Stol raqamingiz", stolP: "Masalan: 5", stolI: "Bo'sh qolsa — tayyor bo'lganda xabar beramiz, kassadan olasiz.",
+       ok: "Yaxshi", hozirT: "Hozir to'lash", hozirI: "Click · Payme — Telegram ichida", tezkunda: "tez kunda",
+       olgachT: "Olgandan keyin to'lash", olgachI: "naqd yoki karta orqali",
+       tarix: "Buyurtmalarim", tarixI: "Holat o'zgarishlari botda xabar bo'lib keladi", yana: "🔁 Yana buyurtma",
+       hol: {y: "🆕 Yangi", q: "✅ Qabul qilindi", p: "👨‍🍳 Tayyorlanmoqda", t: "🔔 Tayyor", b: "✔️ Berildi", x: "❌ Bekor", o: "⏳ To'lanmagan"}, stol: "🪑 Stol raqamingiz", stolP: "Masalan: 5", stolI: "Bo'sh qolsa — tayyor bo'lganda xabar beramiz, kassadan olasiz.",
        eStol: "Stol raqamini to'g'ri yozing (1–500)", tolovS: "To'lov usuli", naqd: "💵 Olganda (naqd/karta)", onlayn: "💳 Hozir onlayn",
        tolashga: "💳 To'lovga o'tish", tolovOn: "💳 Onlayn to'lov — Click / Payme, Telegram ichida xavfsiz",
        namunaS: "Namuna rejimi", namuna: "Telegram ichida bu buyurtma botga yuboriladi: mijozga raqam, navbat va kutish vaqti keladi.",
@@ -268,7 +298,10 @@ const T = {
        topilmadi: "Ничего не найдено", yopiq: v => `🌙 Сейчас закрыто. Откроемся в ${v} — меню можно посмотреть.`,
        yopiqB: "🌙 Сейчас закрыто", ochiq: v => `Открыто · до ${v}`, yopiqC: v => `Закрыто · откроется в ${v}`, ishv: (a, b) => `🕘 ${a}–${b}`, som: "сум",
        afzal: [["🛵", "Доставка", d => d], ["⏱", "Быстро", (d, k) => `~${k} мин`], ["🔔", "Готово —", () => "сообщим"]],
-       ok: "Хорошо", stol: "🪑 Номер стола", stolP: "Например: 5", stolI: "Если не указать — сообщим о готовности, заберёте на кассе.",
+       ok: "Хорошо", hozirT: "Оплатить сейчас", hozirI: "Click · Payme — в Telegram", tezkunda: "скоро",
+       olgachT: "Оплатить при получении", olgachI: "наличными или картой",
+       tarix: "Мои заказы", tarixI: "Изменения статуса приходят сообщением в боте", yana: "🔁 Повторить",
+       hol: {y: "🆕 Новый", q: "✅ Принят", p: "👨‍🍳 Готовится", t: "🔔 Готов", b: "✔️ Выдан", x: "❌ Отменён", o: "⏳ Не оплачен"}, stol: "🪑 Номер стола", stolP: "Например: 5", stolI: "Если не указать — сообщим о готовности, заберёте на кассе.",
        eStol: "Укажите номер стола (1–500)", tolovS: "Способ оплаты", naqd: "💵 При получении", onlayn: "💳 Онлайн сейчас",
        tolashga: "💳 Перейти к оплате", tolovOn: "💳 Онлайн-оплата — Click / Payme, безопасно в Telegram",
        namunaS: "Демо-режим", namuna: "В Telegram заказ уйдёт в бот: клиент получит номер, очередь и время ожидания.",
@@ -291,6 +324,9 @@ const ids = k => (Q.get(k) || "").split(",").filter(Boolean).map(Number);
 const STOP = new Set(ids("stop"));
 const ONLAYN = Q.get("onlayn") === "1";
 let tolov = "naqd";
+// Buyurtmalar tarixi: bot havolaga qo'shadi -> h=id~sana~holat~jami~6x1,12x2|...
+const TARIX = (Q.get("h") || "").split("|").map(x => x.split("~")).filter(a => a.length === 5 && /^\d+$/.test(a[0]))
+  .map(([id, v, h, j, t]) => ({id, v, h, j: +j, t: t.split(",").map(z => z.split("x").map(Number)).filter(z => z.length === 2 && z[1] > 0)}));
 const STOL = /^\d{1,3}$/.test(Q.get("stol") || "") ? +Q.get("stol") : 0;
 let til = localStorage.getItem("til") || Q.get("til") ||
   (((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) ||
@@ -377,9 +413,8 @@ function qur() {
   $("t_izoh").textContent = L().izoh; $("izoh").placeholder = L().izohP;
   $("t_stol").textContent = L().stol; $("stolN").placeholder = L().stolP; $("t_stolI").textContent = L().stolI;
   $("stolQ").style.display = tur === "zal" && !STOL ? "block" : "none";
-  $("tolovQ").style.display = ONLAYN ? "block" : "none"; $("t_tolovS").textContent = L().tolovS;
-  document.querySelectorAll("#tolovlar button").forEach(b => {
-    const [i, ...r] = L()[b.dataset.p].split(" "); b.innerHTML = `<i>${i}</i>${r.join(" ")}`; });
+  $("tarixTugma").style.display = TARIX.length ? "" : "none";
+  $("t_orqaga2").textContent = L().orqaga; $("t_tarix").textContent = L().tarix; $("t_tarixI").textContent = L().tarixI;
   faolTab(0); qidir(); chiz();
   const obs = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) faolTab(bolimlar.findIndex(k => "k_" + k.id === e.target.id));
@@ -431,13 +466,14 @@ function chiz() {
   const yetk = tur === "yetkaz" ? M.yetkazish_narxi : 0;
   const yop = !ochiqmi();
   const tug = $("tugma");
+  if (joriy === "tarix") return;
   if (joriy === "menyu") {
     tug.disabled = false; tug.classList.toggle("bosh", !n);
     $("tugmaChap").innerHTML = n ? `<span class="badge">${n}</span>${L().savatN}` : `🛒 ${L().bosh}`;
     $("tugmaOng").textContent = n ? som(s) : "";
   } else {
     tug.classList.remove("bosh"); tug.disabled = yop;
-    $("tugmaChap").textContent = yop ? L().yopiqB : tolov === "onlayn" ? L().tolashga : "✓ " + L().ber; $("tugmaOng").textContent = som(s + yetk);
+    $("tugmaChap").textContent = yop ? L().yopiqB : "✓ " + L().ber; $("tugmaOng").textContent = som(s + yetk);
     $("savatRoyxat").innerHTML = Object.keys(savat).map(id => `<div class="qator">${belgi(TAOM[id])}
       <div class="n">${nom(TAOM[id])}<small>${som(TAOM[id].narx * savat[id])}</small></div>
       <div class="son">${sonHTML(id)}</div></div>`).join("");
@@ -448,15 +484,38 @@ function chiz() {
     $("qoshimcha").querySelectorAll(".belgi").forEach(b => { b.style.height = "78px"; b.style.fontSize = "40px"; });
     $("jami").innerHTML = `<div><span>${L().taomlar}</span><span>${som(s)}</span></div>` +
       (yetk ? `<div><span>${L().yetkN}</span><span>${som(yetk)}</span></div>` : "") +
-      `<div class="katta"><span>${L().jami}</span><span>${som(s + yetk)}</span></div><p>${tolov === "onlayn" ? L().tolovOn : L().tolov}</p>`;
+      `<div class="katta"><span>${L().jami}</span><span>${som(s + yetk)}</span></div>` +
+      (yop ? `<p>${L().yopiqB}</p>` : "") + `<div class="tolovT">` + tolovTugmalar(s + yetk, yop) + `</div>`;
     if (!n) ekran("menyu");
   }
+}
+function tolovTugmalar(jami, yop) {
+  const onl = `<button class="onlaynT" onclick="yubor('onlayn')" ${!ONLAYN || yop ? "disabled" : ""}>
+      <span>💳 ${L().hozirT}<small>${ONLAYN ? L().hozirI : L().tezkunda}</small></span><span>${som(jami)}</span></button>`;
+  const nq = `<button class="naqdT" onclick="yubor('naqd')" ${yop ? "disabled" : ""}>
+      <span>💵 ${L().olgachT}<small>${L().olgachI}</small></span><span>${som(jami)}</span></button>`;
+  return ONLAYN ? onl + nq : nq + onl;
+}
+function tarixChiz() {
+  $("tarixRoyxat").innerHTML = TARIX.map(o => {
+    const tt = o.t.filter(([id]) => TAOM[id]).map(([id, n]) => `${nom(TAOM[id])} × ${n}`).join(", ");
+    return `<div class="tk"><div class="ust"><span>№${o.id}<small>${o.v.replace("T", " ")}</small></span><span class="hb ${o.h}">${L().hol[o.h] || ""}</span></div>
+      <div class="tt">${tt}</div><div class="past"><b>${som(o.j)}</b><button onclick="takrorla(${o.id})">${L().yana}</button></div></div>`;
+  }).join("");
+}
+function takrorla(id) {
+  const o = TARIX.find(x => x.id == id); if (!o) return;
+  savat = {}; o.t.forEach(([t, n]) => { if (TAOM[t] && !STOP.has(t)) savat[t] = Math.min(50, n); });
+  titra("medium"); if (hisob().n) ekran("savat");
 }
 function ekran(e) {
   joriy = e;
   $("menyu").style.display = e === "menyu" ? "block" : "none";
   $("savat").style.display = e === "savat" ? "block" : "none";
-  if (tg && tg.BackButton) e === "savat" ? tg.BackButton.show() : tg.BackButton.hide();
+  $("tarix").style.display = e === "tarix" ? "block" : "none";
+  document.body.classList.toggle("savatda", e === "savat"); document.body.classList.toggle("tarixda", e === "tarix");
+  if (e === "tarix") tarixChiz();
+  if (tg && tg.BackButton) e !== "menyu" ? tg.BackButton.show() : tg.BackButton.hide();
   window.scrollTo(0, 0); chiz();
 }
 if (tg && tg.BackButton) tg.BackButton.onClick(() => ekran("menyu"));
@@ -468,11 +527,6 @@ document.querySelectorAll("#turlar button").forEach(b => b.onclick = () => {
   chiz();
 });
 document.querySelector('#turlar button[data-t="zal"]').classList.add("faol");
-document.querySelectorAll("#tolovlar button").forEach(b => b.onclick = () => {
-  tolov = b.dataset.p; titra();
-  document.querySelectorAll("#tolovlar button").forEach(x => x.classList.toggle("faol", x === b));
-  chiz();
-});
 if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) $("ism").value = tg.initDataUnsafe.user.first_name || "";
 setInterval(chiz, 60000);
 
@@ -488,7 +542,11 @@ function korsat(sar, matn, belgi = "✓") {
 function yopXabar() { $("xabar").style.display = "none"; $("parda").style.display = "none"; }
 function tugmaBosildi() {
   if (joriy === "menyu") { if (hisob().n) { titra("medium"); ekran("savat"); } return; }
+  yubor("naqd");
+}
+function yubor(usul) {
   if (!ochiqmi()) return;
+  tolov = usul === "onlayn" && ONLAYN ? "onlayn" : "naqd";
   const ism = $("ism").value.trim(), tel = $("tel").value.trim(), manzil = $("manzil").value.trim(), izoh = $("izoh").value.trim();
   if (ism.length < 2) return xato(L().eIsm, "ism");
   if (tel.replace(/\D/g, "").length < 9) return xato(L().eTel, "tel");
@@ -496,7 +554,7 @@ function tugmaBosildi() {
   const stolN = $("stolN").value.trim();
   if (tur === "zal" && !STOL && stolN && !(/^\d{1,3}$/.test(stolN) && +stolN >= 1 && +stolN <= 500)) return xato(L().eStol, "stolN");
   xato("");
-  const data = {v: 1, til, tolov: ONLAYN ? tolov : "naqd", stol: tur === "zal" ? (STOL || +$("stolN").value || undefined) : undefined, s: Object.entries(savat).map(([id, n]) => [+id, n]), tur, ism, tel, manzil, izoh: izoh.slice(0, 300)};
+  const data = {v: 1, til, tolov, stol: tur === "zal" ? (STOL || +$("stolN").value || undefined) : undefined, s: Object.entries(savat).map(([id, n]) => [+id, n]), tur, ism, tel, manzil, izoh: izoh.slice(0, 300)};
   if (sendDataMumkin) { try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {} tg.sendData(JSON.stringify(data)); return; }
   ichida ? korsat(L().tugmadanS, L().tugmadan, "ℹ") : korsat(L().namunaS, L().namuna);
 }
