@@ -145,7 +145,7 @@
   .qator .n small{display:block;color:var(--lojuvard);font-weight:800;margin-top:3px}
   body.qora .qator .n small{color:var(--oltin2)}
   .blok{background:var(--karta);border:1px solid var(--chiziq);border-radius:22px;padding:15px;margin-top:14px;box-shadow:var(--soya)}
-  .tanlov{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tanlov{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
   .tanlov button{border:1.5px solid var(--chiziq);background:var(--fon);color:var(--matn);border-radius:16px;padding:12px 4px 10px;font-size:12.5px;font-weight:800;transition:all .2s;
     display:flex;flex-direction:column;align-items:center;gap:5px}
   .tanlov button i{font-style:normal;font-size:24px;line-height:1}
@@ -240,7 +240,7 @@
   <div class="blok">
     <div class="qadam" data-n="1" id="t_qanday"></div>
     <div class="tanlov" id="turlar">
-      <button data-t="zal"></button><button data-t="olib"></button><button data-t="yetkaz"></button>
+      <button data-t="yetkaz"></button><button data-t="olib"></button>
     </div>
     <div id="stolQ" style="display:none"><label id="t_stol"></label>
       <input id="stolN" type="number" inputmode="numeric" min="1" max="500">
@@ -271,11 +271,11 @@ const T = {
   uz: {xush: "Xush kelibsiz", qidir: "Mahsulot qidirish…", top: "Eng ko'p sotilgan", hit: "★ HIT", bosh: "Savat hozircha bo'sh", savatN: "Savatni ko'rish",
        ber: "Buyurtma berish", orqaga: "← Katalog", savat: "Savatingiz", qosh: "Bunga mos keladi",
        qanday: "Qanday olasiz?", malumot: "Ma'lumotlaringiz",
-       zal: "🏬 Do'konda", olib: "🛍 Olib ketish", yetkaz: "🚗 Yetkazish", ism: "Ismingiz", ismP: "Masalan: Aziz",
-       tel: "Telefon raqamingiz", manzil: "Yetkazish manzili", manzilP: "Ko'cha, uy, mo'ljal",
+       zal: "🏬 Do'konda", olib: "🛍 Do'kondan olaman", yetkaz: "🚗 Yetkazish", ism: "Ismingiz", ismP: "Masalan: Aziz",
+       tel: "Telefon raqamingiz", manzil: "📍 Manzilingiz", manzilP: "Masalan: Chilonzor 5, 12-uy",
        izoh: "Izoh (ixtiyoriy)", izohP: "Masalan: sovg'a qilib o'rang", qoshB: "Qo'shish", tugagan: "Tugagan",
        taomlar: "Mahsulotlar", yetkN: "Yetkazish", jami: "Jami", tolov: "💵 To'lov naqd yoki karta orqali — olganda",
-       eIsm: "Ismingizni yozing", eTel: "Telefon raqamini to'liq yozing: 90 123 45 67", eManzil: "Yetkazish manzilini yozing",
+       eIsm: "Ismingizni yozing", eTel: "Telefon raqamini to'liq yozing: 90 123 45 67", eManzil: "Manzilingizni yozing",
        topilmadi: "Hech narsa topilmadi", yopiq: v => `🌙 Hozir yopiqmiz. ${v} da ochilamiz — menyuni ko'rib turishingiz mumkin.`,
        yopiqB: "🌙 Hozir yopiq", ochiq: v => `Ochiq · ${v} gacha`, yopiqC: v => `Yopiq · ${v} da ochiladi`, ishv: (a, b) => `🕘 ${a}–${b}`, som: "so'm",
        afzal: [["🛵", "Yetkazish", d => d], ["🔄", "Almashtirish", () => "14 kun ichida"], ["📏", "O'lcham", () => "S dan XXL gacha"]],
@@ -290,8 +290,8 @@ const T = {
   ru: {xush: "Добро пожаловать", qidir: "Поиск товаров…", top: "Хиты продаж", hit: "★ ХИТ", bosh: "Корзина пока пуста", savatN: "Перейти в корзину",
        ber: "Оформить заказ", orqaga: "← Меню", savat: "Ваша корзина", qosh: "Добавить к заказу?",
        qanday: "Как получите?", malumot: "Ваши данные",
-       zal: "🏬 В магазине", olib: "🛍 Самовывоз", yetkaz: "🚗 Доставка", ism: "Ваше имя", ismP: "Например: Азиз",
-       tel: "Номер телефона", manzil: "Адрес доставки", manzilP: "Улица, дом, ориентир",
+       zal: "🏬 В магазине", olib: "🛍 Заберу сам", yetkaz: "🚗 Доставка", ism: "Ваше имя", ismP: "Например: Азиз",
+       tel: "Номер телефона", manzil: "📍 Ваш адрес", manzilP: "Улица, дом, ориентир",
        izoh: "Комментарий (необязательно)", izohP: "Например: не острое", qoshB: "Добавить", tugagan: "Закончилось",
        taomlar: "Товары", yetkN: "Доставка", jami: "Итого", tolov: "💵 Оплата наличными или картой — при получении",
        eIsm: "Укажите имя", eTel: "Укажите номер полностью: 90 123 45 67", eManzil: "Укажите адрес доставки",
@@ -331,7 +331,7 @@ const STOL = /^\d{1,3}$/.test(Q.get("stol") || "") ? +Q.get("stol") : 0;
 let til = localStorage.getItem("til") || Q.get("til") ||
   (((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) ||
     navigator.language || "").slice(0, 2) === "ru" ? "ru" : "uz");
-let M, TAOM = {}, savat = {}, tur = "zal", joriy = "menyu", TOP = [];
+let M, TAOM = {}, savat = {}, tur = "yetkaz", joriy = "menyu", TOP = [];
 const L = () => T[til];
 const nom = o => (til === "ru" && o.nom_ru) || o.nom;
 const tavsif = o => (til === "ru" && o.tavsif_ru) || o.tavsif;
@@ -526,7 +526,7 @@ document.querySelectorAll("#turlar button").forEach(b => b.onclick = () => {
   $("stolQ").style.display = tur === "zal" && !STOL ? "block" : "none";
   chiz();
 });
-document.querySelector('#turlar button[data-t="zal"]').classList.add("faol");
+document.querySelector('#turlar button[data-t="yetkaz"]').classList.add("faol"); $("manzilQ").style.display = "block";
 if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) $("ism").value = tg.initDataUnsafe.user.first_name || "";
 setInterval(chiz, 60000);
 
