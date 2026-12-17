@@ -1,0 +1,186 @@
+{
+ "nomi": "«Moda Uz» kiyim do'koni",
+ "manzil": "Toshkent sh., (manzil mijozdan olinadi)",
+ "telefon": "+998 __ ___ __ __",
+ "yetkazish_narxi": 20000,
+ "bir_buyurtma_daqiqa": 7,
+ "min_kutish_daqiqa": 60,
+ "nomi_ru": "Магазин одежды «Moda Uz»",
+ "ochiladi": "09:00",
+ "yopiladi": "21:00",
+ "tavsiya_top": [
+  1,
+  5,
+  9,
+  13
+ ],
+ "qoshimcha": [
+  16,
+  17
+ ],
+ "kategoriyalar": [
+  {
+   "id": "erkak",
+   "nom": "👔 Erkaklar",
+   "nom_ru": "👔 Мужское",
+   "taomlar": [
+    {
+     "id": 1,
+     "nom": "Klassik ko'ylak",
+     "nom_ru": "Классическая рубашка",
+     "narx": 189000,
+     "belgi": "👔",
+     "tavsif": "Paxta 100%, S–XXL, oq / havorang"
+    },
+    {
+     "id": 2,
+     "nom": "Jinsi shim",
+     "nom_ru": "Джинсы",
+     "narx": 259000,
+     "belgi": "👖",
+     "tavsif": "Slim fit, 30–38"
+    },
+    {
+     "id": 3,
+     "nom": "Qishki kurtka",
+     "nom_ru": "Зимняя куртка",
+     "narx": 649000,
+     "belgi": "🧥",
+     "tavsif": "Suv o'tkazmaydi, M–XXL"
+    },
+    {
+     "id": 4,
+     "nom": "Futbolka",
+     "nom_ru": "Футболка",
+     "narx": 89000,
+     "belgi": "👕",
+     "tavsif": "Paxta, 5 xil rang"
+    }
+   ]
+  },
+  {
+   "id": "ayol",
+   "nom": "👗 Ayollar",
+   "nom_ru": "👗 Женское",
+   "taomlar": [
+    {
+     "id": 5,
+     "nom": "Kechki ko'ylak",
+     "nom_ru": "Вечернее платье",
+     "narx": 459000,
+     "belgi": "👗",
+     "tavsif": "Atlas, S–L"
+    },
+    {
+     "id": 6,
+     "nom": "Bluzka",
+     "nom_ru": "Блузка",
+     "narx": 169000,
+     "belgi": "👚",
+     "tavsif": "Shifon, 3 xil rang"
+    },
+    {
+     "id": 7,
+     "nom": "Ro'mol",
+     "nom_ru": "Платок",
+     "narx": 79000,
+     "belgi": "🧣",
+     "tavsif": "Ipak, naqshli"
+    },
+    {
+     "id": 8,
+     "nom": "Palto",
+     "nom_ru": "Пальто",
+     "narx": 789000,
+     "belgi": "🧥",
+     "tavsif": "Jun aralash, S–XL"
+    }
+   ]
+  },
+  {
+   "id": "bola",
+   "nom": "🧸 Bolalar",
+   "nom_ru": "🧸 Детское",
+   "taomlar": [
+    {
+     "id": 9,
+     "nom": "Bolalar kombinezoni",
+     "nom_ru": "Детский комбинезон",
+     "narx": 219000,
+     "belgi": "🧒",
+     "tavsif": "1–5 yosh, issiq"
+    },
+    {
+     "id": 10,
+     "nom": "Maktab formasi",
+     "nom_ru": "Школьная форма",
+     "narx": 299000,
+     "belgi": "🎒",
+     "tavsif": "Shim + ko'ylak, 7–14 yosh"
+    }
+   ]
+  },
+  {
+   "id": "poyabzal",
+   "nom": "👟 Poyabzal",
+   "nom_ru": "👟 Обувь",
+   "taomlar": [
+    {
+     "id": 13,
+     "nom": "Krossovka",
+     "nom_ru": "Кроссовки",
+     "narx": 349000,
+     "belgi": "👟",
+     "tavsif": "39–45, yengil"
+    },
+    {
+     "id": 14,
+     "nom": "Tufli",
+     "nom_ru": "Туфли",
+     "narx": 399000,
+     "belgi": "👞",
+     "tavsif": "Charm, 39–44"
+    },
+    {
+     "id": 15,
+     "nom": "Ayollar etigi",
+     "nom_ru": "Женские сапоги",
+     "narx": 529000,
+     "belgi": "👢",
+     "tavsif": "36–40, qishki"
+    }
+   ]
+  },
+  {
+   "id": "aksessuar",
+   "nom": "👜 Aksessuarlar",
+   "nom_ru": "👜 Аксессуары",
+   "taomlar": [
+    {
+     "id": 16,
+     "nom": "Kamar",
+     "nom_ru": "Ремень",
+     "narx": 69000,
+     "belgi": "🪢",
+     "tavsif": "Charm"
+    },
+    {
+     "id": 17,
+     "nom": "Paypoq (3 juft)",
+     "nom_ru": "Носки (3 пары)",
+     "narx": 29000,
+     "belgi": "🧦",
+     "tavsif": "Paxta"
+    },
+    {
+     "id": 18,
+     "nom": "Sumka",
+     "nom_ru": "Сумка",
+     "narx": 279000,
+     "belgi": "👜",
+     "tavsif": "Ekokozha"
+    }
+   ]
+  }
+ ]
+}
