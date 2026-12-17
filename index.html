@@ -214,7 +214,7 @@
       <div class="nom">
         <small id="t_xush"></small>
         <h1 id="nomi">…</h1>
-        <div class="chiplar"><span class="chip" id="holatChip"><span class="nuqta"></span><span id="holatMatn"></span></span><span class="chip" id="vaqtChip"></span><span class="chip" id="stolChip" style="display:none"></span></div>
+        <div class="chiplar"><span class="chip" id="holatChip"><span class="nuqta"></span><span id="holatMatn"></span></span><span class="chip" id="vaqtChip"></span><span class="chip" id="manzilChip" style="display:none;cursor:pointer"></span><span class="chip" id="stolChip" style="display:none"></span></div>
       </div>
       <button id="tarixTugma" onclick="ekran('tarix')" style="display:none">📋</button>
       <button id="tilTugma" onclick="tilAlmash()">RU</button>
@@ -249,6 +249,12 @@
     <label id="t_ism"></label><input id="ism" autocomplete="given-name">
     <label id="t_tel"></label><input id="tel" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
     <div id="manzilQ" style="display:none"><label id="t_manzil"></label><input id="manzil"></div>
+    <div id="dokonM" style="display:none;background:var(--karta);border:1.5px solid var(--chiziq);border-radius:16px;padding:12px 14px;margin:4px 0 10px">
+      <div style="font-size:12px;font-weight:800;color:var(--xira)" id="t_dokonM"></div>
+      <div style="font-weight:800;margin-top:4px" id="dokonMatn"></div>
+      <div class="izohcha" id="dokonMol"></div>
+      <a id="xarita" href="#" style="display:inline-block;margin-top:8px;font-weight:800;color:var(--matn);text-decoration:none;border:1.5px solid var(--chiziq);border-radius:12px;padding:7px 12px"></a>
+    </div>
     <label id="t_izoh"></label><textarea id="izoh" rows="2"></textarea>
     <div class="xato" id="xato"></div>
   </div>
@@ -367,6 +373,7 @@ function qur() {
   $("holatChip").classList.toggle("yop", !och);
   $("holatMatn").textContent = och ? L().ochiq(M.yopiladi) : L().yopiqC(M.ochiladi);
   $("vaqtChip").textContent = L().ishv(M.ochiladi, M.yopiladi);
+  if (M.qisqa_manzil) { const c = $("manzilChip"); c.style.display = ""; c.textContent = "📍 " + ((til === "ru" && M.qisqa_manzil_ru) || M.qisqa_manzil); c.onclick = xaritaOch; }
   if (STOL) { $("stolChip").style.display = ""; $("stolChip").textContent = til === "ru" ? `🪑 Стол ${STOL}` : `🪑 ${STOL}-stol`; }
   $("tilTugma").textContent = til === "uz" ? "RU" : "UZ";
   $("qidiruv").placeholder = L().qidir;
@@ -410,6 +417,17 @@ function qur() {
   $("t_qanday").textContent = L().qanday; $("t_malumot").textContent = L().malumot;
   $("t_ism").textContent = L().ism; $("ism").placeholder = L().ismP; $("t_tel").textContent = L().tel;
   $("t_manzil").textContent = L().manzil; $("manzil").placeholder = L().manzilP;
+  if (M) {
+    const ru = til === "ru";
+    $("t_dokonM").textContent = ru ? "📍 Адрес самовывоза" : "📍 Olib ketish manzili";
+    $("dokonMatn").textContent = (ru && M.manzil_ru) || M.manzil || "";
+    $("dokonMol").textContent = (ru && M.moljal_ru) || M.moljal || "";
+    const x = $("xarita");
+    if (M.lat && M.lon) {
+      x.textContent = ru ? "🗺 Открыть на карте" : "🗺 Xaritada ochish"; x.href = xaritaUrl(); x.target = "_blank"; x.style.display = "inline-block";
+      x.onclick = e => { e.preventDefault(); xaritaOch(); };
+    } else x.style.display = "none";
+  }
   $("t_izoh").textContent = L().izoh; $("izoh").placeholder = L().izohP;
   $("t_stol").textContent = L().stol; $("stolN").placeholder = L().stolP; $("t_stolI").textContent = L().stolI;
   $("stolQ").style.display = tur === "zal" && !STOL ? "block" : "none";
@@ -523,6 +541,7 @@ document.querySelectorAll("#turlar button").forEach(b => b.onclick = () => {
   tur = b.dataset.t; titra();
   document.querySelectorAll("#turlar button").forEach(x => x.classList.toggle("faol", x === b));
   $("manzilQ").style.display = tur === "yetkaz" ? "block" : "none";
+  $("dokonM").style.display = tur === "olib" ? "block" : "none";
   $("stolQ").style.display = tur === "zal" && !STOL ? "block" : "none";
   chiz();
 });
@@ -539,6 +558,8 @@ function korsat(sar, matn, belgi = "✓") {
   $("xabar").innerHTML = `<div class="medal">${belgi}</div><b class="sar">${sar}</b>${matn}<br><button onclick="yopXabar()">${L().ok}</button>`;
   $("xabar").style.display = "block"; $("parda").style.display = "block";
 }
+function xaritaUrl() { return `https://www.google.com/maps/search/?api=1&query=${M.lat},${M.lon}`; }
+function xaritaOch() { if (!M || !M.lat) return; const u = xaritaUrl(); if (tg && tg.openLink) tg.openLink(u); else window.open(u, "_blank"); }
 function yopXabar() { $("xabar").style.display = "none"; $("parda").style.display = "none"; }
 function tugmaBosildi() {
   if (joriy === "menyu") { if (hisob().n) { titra("medium"); ekran("savat"); } return; }
