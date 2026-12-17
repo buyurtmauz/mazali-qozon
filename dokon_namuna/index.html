@@ -214,7 +214,7 @@
       <div class="nom">
         <small id="t_xush"></small>
         <h1 id="nomi">…</h1>
-        <div class="chiplar"><span class="chip" id="holatChip"><span class="nuqta"></span><span id="holatMatn"></span></span><span class="chip" id="vaqtChip"></span></div>
+        <div class="chiplar"><span class="chip" id="holatChip"><span class="nuqta"></span><span id="holatMatn"></span></span><span class="chip" id="vaqtChip"></span><span class="chip" id="manzilChip" style="display:none;cursor:pointer"></span></div>
       </div>
       <button id="tarixTugma" onclick="ekran('tarix')" style="display:none">📋</button>
       <button id="tilTugma" onclick="tilAlmash()">RU</button>
@@ -370,6 +370,7 @@ function qur() {
   $("holatChip").classList.toggle("yop", !och);
   $("holatMatn").textContent = och ? L().ochiq(M.yopiladi) : L().yopiqC(M.ochiladi);
   $("vaqtChip").textContent = L().ishv(M.ochiladi, M.yopiladi);
+  if (M.qisqa_manzil) { const c = $("manzilChip"); c.style.display = ""; c.textContent = "📍 " + ((til === "ru" && M.qisqa_manzil_ru) || M.qisqa_manzil); c.onclick = xaritaOch; }
   $("tilTugma").textContent = til === "uz" ? "RU" : "UZ";
   $("qidiruv").placeholder = L().qidir;
   $("topilmadiMatn").textContent = L().topilmadi;
@@ -414,14 +415,13 @@ function qur() {
   $("t_manzil").textContent = L().manzil; $("manzil").placeholder = L().manzilP;
   if (M) {
     const ru = til === "ru";
-    $("t_dokonM").textContent = ru ? "📍 Адрес магазина" : "📍 Do'kon manzili";
+    $("t_dokonM").textContent = ru ? "📍 Адрес самовывоза" : "📍 Olib ketish manzili";
     $("dokonMatn").textContent = (ru && M.manzil_ru) || M.manzil || "";
     $("dokonMol").textContent = (ru && M.moljal_ru) || M.moljal || "";
     const x = $("xarita");
     if (M.lat && M.lon) {
-      const url = `https://www.google.com/maps/search/?api=1&query=${M.lat},${M.lon}`;
-      x.textContent = ru ? "🗺 Открыть на карте" : "🗺 Xaritada ochish"; x.href = url; x.target = "_blank"; x.style.display = "inline-block";
-      x.onclick = e => { if (tg && tg.openLink) { e.preventDefault(); tg.openLink(url); } };
+      x.textContent = ru ? "🗺 Открыть на карте" : "🗺 Xaritada ochish"; x.href = xaritaUrl(); x.target = "_blank"; x.style.display = "inline-block";
+      x.onclick = e => { e.preventDefault(); xaritaOch(); };
     } else x.style.display = "none";
   }
   $("t_izoh").textContent = L().izoh; $("izoh").placeholder = L().izohP;
@@ -551,6 +551,8 @@ function korsat(sar, matn, belgi = "✓") {
   $("xabar").innerHTML = `<div class="medal">${belgi}</div><b class="sar">${sar}</b>${matn}<br><button onclick="yopXabar()">${L().ok}</button>`;
   $("xabar").style.display = "block"; $("parda").style.display = "block";
 }
+function xaritaUrl() { return `https://www.google.com/maps/search/?api=1&query=${M.lat},${M.lon}`; }
+function xaritaOch() { if (!M || !M.lat) return; const u = xaritaUrl(); if (tg && tg.openLink) tg.openLink(u); else window.open(u, "_blank"); }
 function yopXabar() { $("xabar").style.display = "none"; $("parda").style.display = "none"; }
 function tugmaBosildi() {
   if (joriy === "menyu") { if (hisob().n) { titra("medium"); ekran("savat"); } return; }
