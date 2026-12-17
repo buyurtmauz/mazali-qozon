@@ -246,6 +246,12 @@
     <label id="t_ism"></label><input id="ism" autocomplete="given-name">
     <label id="t_tel"></label><input id="tel" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
     <div id="manzilQ" style="display:none"><label id="t_manzil"></label><input id="manzil"></div>
+    <div id="dokonM" style="display:none;background:var(--karta);border:1.5px solid var(--chiziq);border-radius:16px;padding:12px 14px;margin:4px 0 10px">
+      <div style="font-size:12px;font-weight:800;color:var(--xira)" id="t_dokonM"></div>
+      <div style="font-weight:800;margin-top:4px" id="dokonMatn"></div>
+      <div class="izohcha" id="dokonMol"></div>
+      <a id="xarita" href="#" style="display:inline-block;margin-top:8px;font-weight:800;color:var(--matn);text-decoration:none;border:1.5px solid var(--chiziq);border-radius:12px;padding:7px 12px"></a>
+    </div>
     <label id="t_izoh"></label><textarea id="izoh" rows="2"></textarea>
     <div class="xato" id="xato"></div>
   </div>
@@ -406,6 +412,18 @@ function qur() {
   $("t_qanday").textContent = L().qanday; $("t_malumot").textContent = L().malumot;
   $("t_ism").textContent = L().ism; $("ism").placeholder = L().ismP; $("t_tel").textContent = L().tel;
   $("t_manzil").textContent = L().manzil; $("manzil").placeholder = L().manzilP;
+  if (M) {
+    const ru = til === "ru";
+    $("t_dokonM").textContent = ru ? "📍 Адрес магазина" : "📍 Do'kon manzili";
+    $("dokonMatn").textContent = (ru && M.manzil_ru) || M.manzil || "";
+    $("dokonMol").textContent = (ru && M.moljal_ru) || M.moljal || "";
+    const x = $("xarita");
+    if (M.lat && M.lon) {
+      const url = `https://www.google.com/maps/search/?api=1&query=${M.lat},${M.lon}`;
+      x.textContent = ru ? "🗺 Открыть на карте" : "🗺 Xaritada ochish"; x.href = url; x.target = "_blank"; x.style.display = "inline-block";
+      x.onclick = e => { if (tg && tg.openLink) { e.preventDefault(); tg.openLink(url); } };
+    } else x.style.display = "none";
+  }
   $("t_izoh").textContent = L().izoh; $("izoh").placeholder = L().izohP;
   $("tarixTugma").style.display = TARIX.length ? "" : "none";
   $("t_orqaga2").textContent = L().orqaga; $("t_tarix").textContent = L().tarix; $("t_tarixI").textContent = L().tarixI;
@@ -517,6 +535,7 @@ document.querySelectorAll("#turlar button").forEach(b => b.onclick = () => {
   tur = b.dataset.t; titra();
   document.querySelectorAll("#turlar button").forEach(x => x.classList.toggle("faol", x === b));
   $("manzilQ").style.display = tur === "yetkaz" ? "block" : "none";
+  $("dokonM").style.display = tur === "olib" ? "block" : "none";
   chiz();
 });
 document.querySelector('#turlar button[data-t="yetkaz"]').classList.add("faol"); $("manzilQ").style.display = "block";

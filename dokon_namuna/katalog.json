@@ -1,6 +1,6 @@
 {
  "nomi": "«Moda Uz» kiyim do'koni",
- "manzil": "Toshkent sh., (manzil mijozdan olinadi)",
+ "manzil": "Toshkent sh., Chilonzor tumani, Bunyodkor ko'chasi, 12-uy",
  "telefon": "+998 __ ___ __ __",
  "yetkazish_narxi": 20000,
  "bir_buyurtma_daqiqa": 7,
@@ -182,5 +182,10 @@
     }
    ]
   }
- ]
+ ],
+ "manzil_ru": "г. Ташкент, Чиланзарский р-н, ул. Бунёдкор, дом 12",
+ "moljal": "Mo'ljal: Chilonzor metrosi yonida",
+ "moljal_ru": "Ориентир: рядом с метро «Чиланзар»",
+ "lat": 41.27553,
+ "lon": 69.20414
 }
