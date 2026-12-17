@@ -214,7 +214,7 @@
       <div class="nom">
         <small id="t_xush"></small>
         <h1 id="nomi">…</h1>
-        <div class="chiplar"><span class="chip" id="holatChip"><span class="nuqta"></span><span id="holatMatn"></span></span><span class="chip" id="vaqtChip"></span><span class="chip" id="stolChip" style="display:none"></span></div>
+        <div class="chiplar"><span class="chip" id="holatChip"><span class="nuqta"></span><span id="holatMatn"></span></span><span class="chip" id="vaqtChip"></span></div>
       </div>
       <button id="tarixTugma" onclick="ekran('tarix')" style="display:none">📋</button>
       <button id="tilTugma" onclick="tilAlmash()">RU</button>
@@ -242,9 +242,6 @@
     <div class="tanlov" id="turlar">
       <button data-t="yetkaz"></button><button data-t="olib"></button>
     </div>
-    <div id="stolQ" style="display:none"><label id="t_stol"></label>
-      <input id="stolN" type="number" inputmode="numeric" min="1" max="500">
-      <div class="izohcha" id="t_stolI"></div></div>
     <div class="qadam" data-n="2" id="t_malumot" style="margin-top:18px"></div>
     <label id="t_ism"></label><input id="ism" autocomplete="given-name">
     <label id="t_tel"></label><input id="tel" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
@@ -327,7 +324,7 @@ let tolov = "naqd";
 // Buyurtmalar tarixi: bot havolaga qo'shadi -> h=id~sana~holat~jami~6x1,12x2|...
 const TARIX = (Q.get("h") || "").split("|").map(x => x.split("~")).filter(a => a.length === 5 && /^\d+$/.test(a[0]))
   .map(([id, v, h, j, t]) => ({id, v, h, j: +j, t: t.split(",").map(z => z.split("x").map(Number)).filter(z => z.length === 2 && z[1] > 0)}));
-const STOL = /^\d{1,3}$/.test(Q.get("stol") || "") ? +Q.get("stol") : 0;
+const STOL = 0;
 let til = localStorage.getItem("til") || Q.get("til") ||
   (((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) ||
     navigator.language || "").slice(0, 2) === "ru" ? "ru" : "uz");
@@ -367,7 +364,6 @@ function qur() {
   $("holatChip").classList.toggle("yop", !och);
   $("holatMatn").textContent = och ? L().ochiq(M.yopiladi) : L().yopiqC(M.ochiladi);
   $("vaqtChip").textContent = L().ishv(M.ochiladi, M.yopiladi);
-  if (STOL) { $("stolChip").style.display = ""; $("stolChip").textContent = til === "ru" ? `🪑 Стол ${STOL}` : `🪑 ${STOL}-stol`; }
   $("tilTugma").textContent = til === "uz" ? "RU" : "UZ";
   $("qidiruv").placeholder = L().qidir;
   $("topilmadiMatn").textContent = L().topilmadi;
@@ -411,8 +407,6 @@ function qur() {
   $("t_ism").textContent = L().ism; $("ism").placeholder = L().ismP; $("t_tel").textContent = L().tel;
   $("t_manzil").textContent = L().manzil; $("manzil").placeholder = L().manzilP;
   $("t_izoh").textContent = L().izoh; $("izoh").placeholder = L().izohP;
-  $("t_stol").textContent = L().stol; $("stolN").placeholder = L().stolP; $("t_stolI").textContent = L().stolI;
-  $("stolQ").style.display = tur === "zal" && !STOL ? "block" : "none";
   $("tarixTugma").style.display = TARIX.length ? "" : "none";
   $("t_orqaga2").textContent = L().orqaga; $("t_tarix").textContent = L().tarix; $("t_tarixI").textContent = L().tarixI;
   faolTab(0); qidir(); chiz();
@@ -523,7 +517,6 @@ document.querySelectorAll("#turlar button").forEach(b => b.onclick = () => {
   tur = b.dataset.t; titra();
   document.querySelectorAll("#turlar button").forEach(x => x.classList.toggle("faol", x === b));
   $("manzilQ").style.display = tur === "yetkaz" ? "block" : "none";
-  $("stolQ").style.display = tur === "zal" && !STOL ? "block" : "none";
   chiz();
 });
 document.querySelector('#turlar button[data-t="yetkaz"]').classList.add("faol"); $("manzilQ").style.display = "block";
@@ -551,10 +544,8 @@ function yubor(usul) {
   if (ism.length < 2) return xato(L().eIsm, "ism");
   if (tel.replace(/\D/g, "").length < 9) return xato(L().eTel, "tel");
   if (tur === "yetkaz" && manzil.length < 5) return xato(L().eManzil, "manzil");
-  const stolN = $("stolN").value.trim();
-  if (tur === "zal" && !STOL && stolN && !(/^\d{1,3}$/.test(stolN) && +stolN >= 1 && +stolN <= 500)) return xato(L().eStol, "stolN");
   xato("");
-  const data = {v: 1, dokon: 1, til, tolov, stol: tur === "zal" ? (STOL || +$("stolN").value || undefined) : undefined, s: Object.entries(savat).map(([id, n]) => [+id, n]), tur, ism, tel, manzil, izoh: izoh.slice(0, 300)};
+  const data = {v: 1, dokon: 1, til, tolov, s: Object.entries(savat).map(([id, n]) => [+id, n]), tur, ism, tel, manzil, izoh: izoh.slice(0, 300)};
   if (sendDataMumkin) { try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {} tg.sendData(JSON.stringify(data)); return; }
   ichida ? korsat(L().tugmadanS, L().tugmadan, "ℹ") : korsat(L().namunaS, L().namuna);
 }
