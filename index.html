@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  @property --f1{syntax:"<color>";inherits:true;initial-value:#d22f25}
-  @property --f2{syntax:"<color>";inherits:true;initial-value:#7d0a14}
+  @property --f1{syntax:"<color>";inherits:true;initial-value:#a4430f}
+  @property --f2{syntax:"<color>";inherits:true;initial-value:#5a1e06}
   :root{--tun:#130d0a;--karta:#201713;--karta2:#2b201a;--matn:#f8efe2;--xira:#b9a896;--chiziq:#3a2c23;--oltin:#e0b973;--qora:#1a110c;--qizil:#ff8d78}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{background:var(--tun)}
@@ -171,7 +171,7 @@
 <body class="r2">
 <script>{const r=new URLSearchParams(location.search).get("rang"); if (/^[123]$/.test(r)) document.body.className = "r" + r;}</script>
 <div id="menyu">
-  <header id="vitrina">
+  <header id="vitrina" class="filmli">
     <div id="film" aria-hidden="true"></div>
     <div class="tepa">
       <h1 id="nomi">…</h1>
@@ -292,7 +292,7 @@ const ichida = !!(tg && ((tg.platform && tg.platform !== "unknown") || window.Te
   /tgWebApp/.test(location.hash) || /tgWebApp/.test(sessionStorage.getItem("__telegram__initParams") || "")));
 const sendDataMumkin = ichida && !tg.initData;
 const qora = !!(tg && tg.colorScheme === "dark");
-if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#7d0a14"); tg.setBackgroundColor("#00696b"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {} }
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#5a1e06"); tg.setBackgroundColor("#00696b"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {} }
 
 const Q = new URLSearchParams(location.search);
 const ids = k => (Q.get(k) || "").split(",").filter(Boolean).map(Number);

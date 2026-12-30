@@ -371,22 +371,18 @@
  "lon": 69.2868,
  "vitrina": [
   {
-   "id": 6,
-   "lagan": "img/L06.webp",
-   "soz": "OSH",
-   "soz_ru": "ПЛОВ",
+   "id": 10,
+   "film": "img/F10.mp4",
+   "surat": "img/P10.webp",
+   "bosh": "img/B10.webp",
+   "halqa": 1,
+   "soz": "DIMLAMA",
+   "soz_ru": "ДИМЛЯМА",
    "fon": [
-    "#e23a2e",
-    "#8e0d18"
+    "#a4430f",
+    "#5a1e06"
    ],
-   "mas": [
-    "sarimsoq",
-    "qalampir",
-    "pomidor",
-    "kashnich",
-    "cherri1",
-    "rayhon1"
-   ]
+   "mas": []
   },
   {
    "id": 12,
@@ -413,6 +409,7 @@
    "id": 8,
    "film": "img/F08.mp4",
    "surat": "img/P08.webp",
+   "bosh": "img/B08.webp",
    "soz": "MANTI",
    "soz_ru": "МАНТЫ",
    "fon": [
