@@ -144,9 +144,21 @@
   #tugma{white-space:nowrap}.tepa h1{text-wrap:balance}
   @media(max-width:374px){.tepa h1{font-size:19px}.pastki button{font-size:15px;padding-right:18px}#tugmaChap{gap:9px}}
   @media(max-height:700px){.halqa,.laganQ{width:min(74vw,39svh);top:62%}#bug{width:min(70vw,37svh);top:56%}.soz{top:4px}.nuqtalar{padding-bottom:30px}.vpast{padding-top:8px}}
+
+  /* ---------- yorqin ranglar ---------- */
+  #vitrina{--oltin:#ffd04a;--qora:#3b1204;--xira:#ffffffd0;color:#fff}
+  .soz{color:#fff3cf}.holat{color:#ffffffe6}.vmatn p{color:#ffffffeb}.halqa{border-color:#ffffff66}
+  .pastki{background:linear-gradient(transparent,var(--tun) 60%)}.tutqich{background:var(--chiziq)}.versiya{color:var(--xira)}input::placeholder,textarea::placeholder{color:var(--xira)}
+  #yopiq{background:var(--karta2)}
+  body.r1{--tun:#fff5e4;--karta:#ffffff;--karta2:#fdebd0;--matn:#3a1410;--xira:#85594a;--chiziq:#f1d9b8;--oltin:#d01f2d;--qora:#ffffff;--qizil:#c21a10}
+  body.r2{--tun:#00696b;--karta:#0a7f80;--karta2:#1a9391;--matn:#ffffff;--xira:#d3f1ec;--chiziq:#2c9c98;--oltin:#ffd04a;--qora:#073b3c;--qizil:#ffd9c9}
+  body.r3{--tun:#a3142a;--karta:#b92338;--karta2:#c93a4c;--matn:#ffffff;--xira:#ffdcd8;--chiziq:#cf4d5c;--oltin:#ffd04a;--qora:#4d0711;--qizil:#ffe08a}
+  body.r1 .hb.b,body.r1 .hb.t{color:#1c7a3a}body.r1 .qidir-quti input{border-color:var(--chiziq)}body.r1 #parda{background:#3a1410b3}
+  body.r1 .son .qosh,body.r1 .son{box-shadow:0 5px 14px #d01f2d40}
 </style>
 </head>
-<body>
+<body class="r1">
+<script>{const r=new URLSearchParams(location.search).get("rang"); if (/^[123]$/.test(r)) document.body.className = "r" + r;}</script>
 <div id="menyu">
   <header id="vitrina">
     <div class="tepa">
@@ -268,7 +280,7 @@ const ichida = !!(tg && ((tg.platform && tg.platform !== "unknown") || window.Te
   /tgWebApp/.test(location.hash) || /tgWebApp/.test(sessionStorage.getItem("__telegram__initParams") || "")));
 const sendDataMumkin = ichida && !tg.initData;
 const qora = !!(tg && tg.colorScheme === "dark");
-if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#1c0906"); tg.setBackgroundColor("#130d0a"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {} }
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#8e0d18"); tg.setBackgroundColor("#fff5e4"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {} }
 
 const Q = new URLSearchParams(location.search);
 const ids = k => (Q.get(k) || "").split(",").filter(Boolean).map(Number);
