@@ -155,9 +155,10 @@
   body.r3{--tun:#a3142a;--karta:#b92338;--karta2:#c93a4c;--matn:#ffffff;--xira:#ffdcd8;--chiziq:#cf4d5c;--oltin:#ffd04a;--qora:#4d0711;--qizil:#ffe08a}
   body.r1 .hb.b,body.r1 .hb.t{color:#1c7a3a}body.r1 .qidir-quti input{border-color:var(--chiziq)}body.r1 #parda{background:#3a1410b3}
   body.r1 .son .qosh,body.r1 .son{box-shadow:0 5px 14px #d01f2d40}
+  .versiya small{display:block;margin-top:5px;font-size:11.5px;opacity:.85}.versiya a{color:inherit}
 </style>
 </head>
-<body class="r1">
+<body class="r2">
 <script>{const r=new URLSearchParams(location.search).get("rang"); if (/^[123]$/.test(r)) document.body.className = "r" + r;}</script>
 <div id="menyu">
   <header id="vitrina">
@@ -190,7 +191,7 @@
   <nav id="tablar"></nav>
   <div id="royxat"></div>
   <div id="topilmadi"><span id="topilmadiMatn"></span></div>
-  <div class="versiya">Buyurtma.uz</div>
+  <div class="versiya">Buyurtma.uz<br><small>Norin surati: Прикли, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Naryn_tashkent_2024.jpg" target="_blank">Wikimedia Commons</a>, qirqilgan</small></div>
   </main>
 </div>
 
@@ -280,7 +281,7 @@ const ichida = !!(tg && ((tg.platform && tg.platform !== "unknown") || window.Te
   /tgWebApp/.test(location.hash) || /tgWebApp/.test(sessionStorage.getItem("__telegram__initParams") || "")));
 const sendDataMumkin = ichida && !tg.initData;
 const qora = !!(tg && tg.colorScheme === "dark");
-if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#8e0d18"); tg.setBackgroundColor("#fff5e4"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {} }
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#8e0d18"); tg.setBackgroundColor("#00696b"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {} }
 
 const Q = new URLSearchParams(location.search);
 const ids = k => (Q.get(k) || "").split(",").filter(Boolean).map(Number);

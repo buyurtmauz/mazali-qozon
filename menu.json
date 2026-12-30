@@ -119,7 +119,8 @@
      "tavsif": "Ot go'shti, qo'lda to'g'ralgan xamir",
      "belgi": "🍝",
      "nom_ru": "Нарын",
-     "tavsif_ru": "Конина, тонко нарезанное тесто"
+     "tavsif_ru": "Конина, тонко нарезанное тесто",
+     "rasm": "img/t9.webp"
     },
     {
      "id": 10,
@@ -393,8 +394,8 @@
    "soz": "KABOB",
    "soz_ru": "КЕБАБ",
    "fon": [
-    "#12a79f",
-    "#04595a"
+    "#8d45d6",
+    "#45157f"
    ],
    "mas": [
     "tilim",
