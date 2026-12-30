@@ -257,7 +257,7 @@ const T = {
        taomlar: "Taomlar", yetkN: "Yetkazish", jami: "Jami", tolov: "To'lov naqd yoki karta orqali — taomni olganda",
        eIsm: "Ismingizni yozing", eTel: "Telefon raqamini to'liq yozing: 90 123 45 67", eManzil: "Yetkazish manzilini yozing",
        topilmadi: "Hech narsa topilmadi", yopiq: v => `Hozir yopiqmiz. ${v} da ochilamiz — menyuni ko'rib turishingiz mumkin.`,
-       yopiqB: "Hozir yopiq", ochiq: v => `Ochiq · ${v} gacha`, yopiqC: v => `Yopiq · ${v} da ochiladi`, ishv: (a, b) => `${a}–${b}`, som: "so'm",
+       yopiqB: "Hozir yopiq", kun: "24 soat ochiq", ochiq: v => `Ochiq · ${v} gacha`, yopiqC: v => `Yopiq · ${v} da ochiladi`, ishv: (a, b) => `${a}–${b}`, som: "so'm",
               ok: "Yaxshi", hozirT: "Hozir to'lash", hozirI: "Click · Payme — Telegram ichida", tezkunda: "tez kunda",
        olgachT: "Olgandan keyin to'lash", olgachI: "naqd yoki karta orqali",
        tarix: "Buyurtmalarim", tarixI: "Holat o'zgarishlari botda xabar bo'lib keladi", yana: "Yana buyurtma",
@@ -275,7 +275,7 @@ const T = {
        taomlar: "Блюда", yetkN: "Доставка", jami: "Итого", tolov: "Оплата наличными или картой — при получении",
        eIsm: "Укажите имя", eTel: "Укажите номер полностью: 90 123 45 67", eManzil: "Укажите адрес доставки",
        topilmadi: "Ничего не найдено", yopiq: v => `Сейчас закрыто. Откроемся в ${v} — меню можно посмотреть.`,
-       yopiqB: "Сейчас закрыто", ochiq: v => `Открыто · до ${v}`, yopiqC: v => `Закрыто · откроется в ${v}`, ishv: (a, b) => `${a}–${b}`, som: "сум",
+       yopiqB: "Сейчас закрыто", kun: "Открыто 24 часа", ochiq: v => `Открыто · до ${v}`, yopiqC: v => `Закрыто · откроется в ${v}`, ishv: (a, b) => `${a}–${b}`, som: "сум",
               ok: "Хорошо", hozirT: "Оплатить сейчас", hozirI: "Click · Payme — в Telegram", tezkunda: "скоро",
        olgachT: "Оплатить при получении", olgachI: "наличными или картой",
        tarix: "Мои заказы", tarixI: "Изменения статуса приходят сообщением в боте", yana: "Повторить",
@@ -315,7 +315,9 @@ const som = n => raqam(n) + " " + L().som;
 const $ = id => document.getElementById(id);
 const titra = (t = "light") => { try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(t); } catch (e) {} };
 
+const KUN = () => M.ochiladi === "00:00" && M.yopiladi === "24:00"; // kechayu kunduz
 function ochiqmi() {
+  if (KUN()) return true;
   const v = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Tashkent", hour: "2-digit", minute: "2-digit", hour12: false}).format(new Date());
   return v >= M.ochiladi && v < M.yopiladi;
 }
@@ -323,6 +325,7 @@ function ochiqmi() {
 const menyuOl = k => fetch("menu.json?v=" + Date.now()).then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(e => { if (k <= 0) throw e; return new Promise(r => setTimeout(r, 1200)).then(() => menyuOl(k - 1)); });
 menyuOl(8).then(d => {
   M = d;
+  (d.vitrina || []).forEach(v => { if (!v.film && v.surat) v.film = "rasm"; }); // egasi qo'ygan surat: videosiz to'liq ekran
   d.kategoriyalar.forEach(k => k.taomlar.forEach(t => { t.kat = k.id; TAOM[t.id] = t; }));
   TOP = (ids("top").length ? ids("top") : d.tavsiya_top || []).filter(id => TAOM[id]);
   qur();
@@ -339,7 +342,7 @@ function qur() {
   const _l = (M.nomi.replace(/[«»"]/g, "").match(/[A-ZА-ЯЁʻ'a-zа-яё]+/g) || ["B"]).slice(0, 2).map(s => s[0].toUpperCase()).join("");
   const och = ochiqmi();
   $("holatChip").classList.toggle("yop", !och);
-  $("holatMatn").textContent = och ? L().ochiq(M.yopiladi) : L().yopiqC(M.ochiladi);
+  $("holatMatn").textContent = och ? (KUN() ? L().kun : L().ochiq(M.yopiladi)) : L().yopiqC(M.ochiladi);
   if (M.qisqa_manzil) { const c = $("manzilChip"); c.style.display = ""; c.textContent = ((til === "ru" && M.qisqa_manzil_ru) || M.qisqa_manzil); c.onclick = xaritaOch; }
   if (STOL) { $("stolChip").style.display = ""; $("stolChip").textContent = til === "ru" ? `Стол ${STOL}` : `${STOL}-stol`; }
   $("tilTugma").textContent = til === "uz" ? "RU" : "UZ";
@@ -434,7 +437,7 @@ const aloqa = navigator.connection || {};
 const tejam = kamHarakat || aloqa.saveData || /2g/.test(aloqa.effectiveType || ""); // sekin internetda faqat surat
 const FILM = {};
 function filmOl(v) {
-  if (!v || !v.film || tejam) return null;
+  if (!v || !v.film || v.film === "rasm" || tejam) return null;
   let x = FILM[v.id];
   if (!x) {
     x = FILM[v.id] = document.createElement("video");
