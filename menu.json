@@ -32,7 +32,8 @@
      "tavsif": "Qo'y go'shti, sabzavotlar, no'xat",
      "belgi": "🍲",
      "nom_ru": "Шурпа",
-     "tavsif_ru": "Баранина, овощи, нут"
+     "tavsif_ru": "Баранина, овощи, нут",
+     "rasm": "img/t1.webp"
     },
     {
      "id": 2,
@@ -41,7 +42,8 @@
      "tavsif": "Guruch, go'sht, qatiq bilan",
      "belgi": "🥣",
      "nom_ru": "Мастава",
-     "tavsif_ru": "Рис, мясо, с катыком"
+     "tavsif_ru": "Рис, мясо, с катыком",
+     "rasm": "img/t2.webp"
     },
     {
      "id": 3,
@@ -50,7 +52,8 @@
      "tavsif": "Qo'lda cho'zilgan xamir, go'shtli qayla",
      "belgi": "🍜",
      "nom_ru": "Лагман (суп)",
-     "tavsif_ru": "Ручная лапша, мясной соус"
+     "tavsif_ru": "Ручная лапша, мясной соус",
+     "rasm": "img/t3.webp"
     },
     {
      "id": 4,
@@ -59,7 +62,8 @@
      "tavsif": "Mol go'shtli, qaynatma sho'rvada",
      "belgi": "🥟",
      "nom_ru": "Чучвара",
-     "tavsif_ru": "С говядиной, в бульоне"
+     "tavsif_ru": "С говядиной, в бульоне",
+     "rasm": "img/t4.webp"
     },
     {
      "id": 5,
@@ -68,7 +72,8 @@
      "tavsif": "Mosh, guruch, go'sht",
      "belgi": "🥣",
      "nom_ru": "Машхурда",
-     "tavsif_ru": "Маш, рис, мясо"
+     "tavsif_ru": "Маш, рис, мясо",
+     "rasm": "img/t5.webp"
     }
    ],
    "nom_ru": "🍲 Первые блюда"
@@ -84,7 +89,8 @@
      "tavsif": "Devzira guruch, qazi, bedana tuxum",
      "belgi": "🍛",
      "nom_ru": "Свадебный плов",
-     "tavsif_ru": "Рис девзира, казы, перепелиные яйца"
+     "tavsif_ru": "Рис девзира, казы, перепелиные яйца",
+     "rasm": "img/t6.webp"
     },
     {
      "id": 7,
@@ -93,7 +99,8 @@
      "tavsif": "Qo'y go'shti, sariq sabzi",
      "belgi": "🍚",
      "nom_ru": "Чайханский плов",
-     "tavsif_ru": "Баранина, жёлтая морковь"
+     "tavsif_ru": "Баранина, жёлтая морковь",
+     "rasm": "img/t7.webp"
     },
     {
      "id": 8,
@@ -102,7 +109,8 @@
      "tavsif": "Qo'y go'shti, piyoz, qaymoq bilan",
      "belgi": "🥟",
      "nom_ru": "Манты (5 шт.)",
-     "tavsif_ru": "Баранина, лук, со сметаной"
+     "tavsif_ru": "Баранина, лук, со сметаной",
+     "rasm": "img/t8.webp"
     },
     {
      "id": 9,
@@ -120,7 +128,8 @@
      "tavsif": "Go'sht, kartoshka, karam, sabzavotlar",
      "belgi": "🥘",
      "nom_ru": "Димлама",
-     "tavsif_ru": "Мясо, картофель, капуста, овощи"
+     "tavsif_ru": "Мясо, картофель, капуста, овощи",
+     "rasm": "img/t10.webp"
     }
    ],
    "nom_ru": "🍛 Национальные блюда"
@@ -136,7 +145,8 @@
      "tavsif": "Qovurilgan xamir, go'sht, sabzavot",
      "belgi": "🍝",
      "nom_ru": "Жареный лагман",
-     "tavsif_ru": "Жареная лапша, мясо, овощи"
+     "tavsif_ru": "Жареная лапша, мясо, овощи",
+     "rasm": "img/t11.webp"
     },
     {
      "id": 12,
@@ -145,7 +155,8 @@
      "tavsif": "Qiyma yoki jigar, piyoz, non",
      "belgi": "🍢",
      "nom_ru": "Шашлык (3 шампура)",
-     "tavsif_ru": "Фарш или печень, лук, лепёшка"
+     "tavsif_ru": "Фарш или печень, лук, лепёшка",
+     "rasm": "img/t12.webp"
     },
     {
      "id": 13,
@@ -154,7 +165,8 @@
      "tavsif": "Marinadlangan tovuq, garnir",
      "belgi": "🍗",
      "nom_ru": "Куриный шашлык",
-     "tavsif_ru": "Маринованная курица, гарнир"
+     "tavsif_ru": "Маринованная курица, гарнир",
+     "rasm": "img/t13.webp"
     },
     {
      "id": 14,
@@ -163,7 +175,8 @@
      "tavsif": "Qo'y go'shti, qovurilgan kartoshka",
      "belgi": "🥩",
      "nom_ru": "Казан-кабоб",
-     "tavsif_ru": "Баранина, жареный картофель"
+     "tavsif_ru": "Баранина, жареный картофель",
+     "rasm": "img/t14.webp"
     },
     {
      "id": 15,
@@ -172,7 +185,8 @@
      "tavsif": "Qovurilgan qo'y go'shti, piyoz",
      "belgi": "🥩",
      "nom_ru": "Жиз",
-     "tavsif_ru": "Жареная баранина, лук"
+     "tavsif_ru": "Жареная баранина, лук",
+     "rasm": "img/t15.webp"
     }
    ],
    "nom_ru": "🥘 Вторые блюда"
@@ -188,7 +202,8 @@
      "tavsif": "Pomidor, piyoz, qalampir",
      "belgi": "🍅",
      "nom_ru": "Аччик-чучук",
-     "tavsif_ru": "Помидоры, лук, перец"
+     "tavsif_ru": "Помидоры, лук, перец",
+     "rasm": "img/t16.webp"
     },
     {
      "id": 17,
@@ -197,7 +212,8 @@
      "tavsif": "Kartoshka, tuxum, kolbasa, mayonez",
      "belgi": "🥗",
      "nom_ru": "Оливье",
-     "tavsif_ru": "Картофель, яйцо, колбаса, майонез"
+     "tavsif_ru": "Картофель, яйцо, колбаса, майонез",
+     "rasm": "img/t17.webp"
     },
     {
      "id": 18,
@@ -206,7 +222,8 @@
      "tavsif": "Salat bargi, tovuq, suxari, sous",
      "belgi": "🥬",
      "nom_ru": "Цезарь с курицей",
-     "tavsif_ru": "Салат, курица, сухарики, соус"
+     "tavsif_ru": "Салат, курица, сухарики, соус",
+     "rasm": "img/t18.webp"
     },
     {
      "id": 19,
@@ -224,7 +241,8 @@
      "tavsif": "Bodring, pomidor, ko'katlar",
      "belgi": "🥒",
      "nom_ru": "Овощной салат",
-     "tavsif_ru": "Огурцы, помидоры, зелень"
+     "tavsif_ru": "Огурцы, помидоры, зелень",
+     "rasm": "img/t20.webp"
     }
    ],
    "nom_ru": "🥗 Салаты"
@@ -240,7 +258,8 @@
      "tavsif": "Qo'y go'shti, dumba, piyoz",
      "belgi": "🥐",
      "nom_ru": "Тандырная самса",
-     "tavsif_ru": "Баранина, курдюк, лук"
+     "tavsif_ru": "Баранина, курдюк, лук",
+     "rasm": "img/t21.webp"
     },
     {
      "id": 22,
@@ -249,7 +268,8 @@
      "tavsif": "Mavsumiy, qovoq va piyoz",
      "belgi": "🎃",
      "nom_ru": "Самса с тыквой",
-     "tavsif_ru": "Сезонная, тыква и лук"
+     "tavsif_ru": "Сезонная, тыква и лук",
+     "rasm": "img/t22.webp"
     },
     {
      "id": 23,
@@ -258,7 +278,8 @@
      "tavsif": "Tandirda pishgan",
      "belgi": "🫓",
      "nom_ru": "Патир",
-     "tavsif_ru": "Из тандыра"
+     "tavsif_ru": "Из тандыра",
+     "rasm": "img/t23.webp"
     },
     {
      "id": 24,
@@ -267,7 +288,8 @@
      "tavsif": "Issiq tandir noni",
      "belgi": "🫓",
      "nom_ru": "Оби нон",
-     "tavsif_ru": "Горячая тандырная лепёшка"
+     "tavsif_ru": "Горячая тандырная лепёшка",
+     "rasm": "img/t24.webp"
     },
     {
      "id": 25,
@@ -276,7 +298,8 @@
      "tavsif": "Qatlama xamir, qaymoq bilan",
      "belgi": "🥞",
      "nom_ru": "Катлама",
-     "tavsif_ru": "Слоёная, со сметаной"
+     "tavsif_ru": "Слоёная, со сметаной",
+     "rasm": "img/t25.webp"
     }
    ],
    "nom_ru": "🥟 Самса и хлеб"
@@ -292,7 +315,8 @@
      "tavsif": "Limon yoki novvot bilan",
      "belgi": "🍵",
      "nom_ru": "Зелёный чай (чайник)",
-     "tavsif_ru": "С лимоном или навватом"
+     "tavsif_ru": "С лимоном или навватом",
+     "rasm": "img/t26.webp"
     },
     {
      "id": 27,
@@ -301,7 +325,8 @@
      "tavsif": "Limon yoki novvot bilan",
      "belgi": "☕",
      "nom_ru": "Чёрный чай (чайник)",
-     "tavsif_ru": "С лимоном или навватом"
+     "tavsif_ru": "С лимоном или навватом",
+     "rasm": "img/t27.webp"
     },
     {
      "id": 28,
@@ -310,7 +335,8 @@
      "tavsif": "Uyda tayyorlangan, mevali",
      "belgi": "🍹",
      "nom_ru": "Компот (1 л)",
-     "tavsif_ru": "Домашний, фруктовый"
+     "tavsif_ru": "Домашний, фруктовый",
+     "rasm": "img/t28.webp"
     },
     {
      "id": 29,
@@ -319,7 +345,8 @@
      "tavsif": "Sovuq, yalpizli",
      "belgi": "🥛",
      "nom_ru": "Айран",
-     "tavsif_ru": "Холодный, с мятой"
+     "tavsif_ru": "Холодный, с мятой",
+     "rasm": "img/t29.webp"
     },
     {
      "id": 30,
@@ -340,5 +367,97 @@
  "qisqa_manzil": "Yunusobod, metro yonida",
  "qisqa_manzil_ru": "Юнусабад, у метро",
  "lat": 41.3644,
- "lon": 69.2868
+ "lon": 69.2868,
+ "vitrina": [
+  {
+   "id": 6,
+   "lagan": "img/L06.webp",
+   "soz": "OSH",
+   "soz_ru": "ПЛОВ",
+   "fon": [
+    "#6b1d14",
+    "#1c0906"
+   ],
+   "mas": [
+    "sarimsoq",
+    "qalampir",
+    "pomidor",
+    "kashnich",
+    "cherri1",
+    "rayhon1"
+   ]
+  },
+  {
+   "id": 12,
+   "lagan": "img/L12.webp",
+   "soz": "KABOB",
+   "soz_ru": "КЕБАБ",
+   "fon": [
+    "#0f4a4c",
+    "#051618"
+   ],
+   "mas": [
+    "tilim",
+    "rayhon2",
+    "qalampir",
+    "sarimsoq",
+    "cherri2",
+    "kashnich"
+   ]
+  },
+  {
+   "id": 3,
+   "lagan": "img/L03.webp",
+   "soz": "LAG'MON",
+   "soz_ru": "ЛАГМАН",
+   "fon": [
+    "#7a3410",
+    "#1d0d05"
+   ],
+   "mas": [
+    "pomidor",
+    "kashnich",
+    "sarimsoq",
+    "qalampir",
+    "rayhon3",
+    "cherri1"
+   ]
+  },
+  {
+   "id": 15,
+   "lagan": "img/L11.webp",
+   "soz": "JIZ",
+   "soz_ru": "ЖИЗ",
+   "fon": [
+    "#1b2a63",
+    "#070a1c"
+   ],
+   "mas": [
+    "qalampir",
+    "cherri2",
+    "rayhon1",
+    "sarimsoq",
+    "tilim",
+    "kashnich"
+   ]
+  },
+  {
+   "id": 18,
+   "lagan": "img/L18.webp",
+   "soz": "SEZAR",
+   "soz_ru": "ЦЕЗАРЬ",
+   "fon": [
+    "#2f4a1c",
+    "#0c1407"
+   ],
+   "mas": [
+    "bodring",
+    "rayhon3",
+    "cherri1",
+    "rayhon2",
+    "bodring",
+    "tilim"
+   ]
+  }
+ ]
 }
