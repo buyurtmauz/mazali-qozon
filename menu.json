@@ -372,12 +372,16 @@
  "vitrina": [
   {
    "id": 6,
+   "film": "img/F06.mp4",
+   "surat": "img/P06.webp",
+   "bosh": "img/B06.webp",
+   "lagani": 1,
    "lagan": "img/L06.webp",
    "soz": "OSH",
    "soz_ru": "ПЛОВ",
    "fon": [
-    "#e23a2e",
-    "#8e0d18"
+    "#d22f25",
+    "#7d0a14"
    ],
    "mas": [
     "sarimsoq",
@@ -390,12 +394,15 @@
   },
   {
    "id": 12,
+   "film": "img/F12.mp4",
+   "surat": "img/P12.webp",
+   "halqa": 1,
    "lagan": "img/L12.webp",
    "soz": "KABOB",
    "soz_ru": "КЕБАБ",
    "fon": [
-    "#8d45d6",
-    "#45157f"
+    "#8a2a12",
+    "#4a1006"
    ],
    "mas": [
     "tilim",
@@ -407,13 +414,29 @@
    ]
   },
   {
+   "id": 8,
+   "film": "img/F08.mp4",
+   "surat": "img/P08.webp",
+   "soz": "MANTI",
+   "soz_ru": "МАНТЫ",
+   "fon": [
+    "#e0a040",
+    "#8f4d08"
+   ],
+   "mas": []
+  },
+  {
    "id": 3,
+   "film": "img/F03.mp4",
+   "surat": "img/P03.webp",
+   "bosh": "img/B03.webp",
+   "lagani": 1,
    "lagan": "img/L03.webp",
    "soz": "LAG'MON",
    "soz_ru": "ЛАГМАН",
    "fon": [
-    "#f58a1f",
-    "#a03a00"
+    "#f0831c",
+    "#933300"
    ],
    "mas": [
     "pomidor",
@@ -422,24 +445,6 @@
     "qalampir",
     "rayhon3",
     "cherri1"
-   ]
-  },
-  {
-   "id": 15,
-   "lagan": "img/L11.webp",
-   "soz": "JIZ",
-   "soz_ru": "ЖИЗ",
-   "fon": [
-    "#3a6bf0",
-    "#122c8f"
-   ],
-   "mas": [
-    "qalampir",
-    "cherri2",
-    "rayhon1",
-    "sarimsoq",
-    "tilim",
-    "kashnich"
    ]
   },
   {

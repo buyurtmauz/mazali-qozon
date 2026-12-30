@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  @property --f1{syntax:"<color>";inherits:true;initial-value:#6b1d14}
-  @property --f2{syntax:"<color>";inherits:true;initial-value:#1c0906}
+  @property --f1{syntax:"<color>";inherits:true;initial-value:#d22f25}
+  @property --f2{syntax:"<color>";inherits:true;initial-value:#7d0a14}
   :root{--tun:#130d0a;--karta:#201713;--karta2:#2b201a;--matn:#f8efe2;--xira:#b9a896;--chiziq:#3a2c23;--oltin:#e0b973;--qora:#1a110c;--qizil:#ff8d78}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{background:var(--tun)}
@@ -156,12 +156,23 @@
   body.r1 .hb.b,body.r1 .hb.t{color:#1c7a3a}body.r1 .qidir-quti input{border-color:var(--chiziq)}body.r1 #parda{background:#3a1410b3}
   body.r1 .son .qosh,body.r1 .son{box-shadow:0 5px 14px #d01f2d40}
   .versiya small{display:block;margin-top:5px;font-size:11.5px;opacity:.85}.versiya a{color:inherit}
+  /* ---------- filmli bosh ekran ---------- */
+  #film{position:absolute;inset:0;z-index:0;overflow:hidden;transition:opacity .32s}#vitrina.ket #film{opacity:0}
+  #film img,#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  #film video{opacity:0;transition:opacity .3s}#film video.yur{opacity:1}
+  #film::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--f2) 82%,transparent) 80%,var(--f2) 97%)}
+  .toliq #film::after{background:linear-gradient(color-mix(in srgb,var(--f2) 88%,transparent),color-mix(in srgb,var(--f2) 45%,transparent) 20%,transparent 34%,transparent 52%,color-mix(in srgb,var(--f2) 88%,transparent) 76%,var(--f2) 95%)}
+  .filmli .laganQ,.filmli .halqa,.filmli .mas{display:none}
+  .toliq .vmatn,.toliq .holat,.toliq .soz{text-shadow:0 2px 14px #0007}
+  .filmli .vmatn{text-shadow:0 1px 3px #0008,0 2px 16px #0009}
+  #film .bosh{opacity:0;transition:opacity .4s}#film.kutar .bosh{opacity:1}#film.kutar img:not(.bosh){opacity:0}
 </style>
 </head>
 <body class="r2">
 <script>{const r=new URLSearchParams(location.search).get("rang"); if (/^[123]$/.test(r)) document.body.className = "r" + r;}</script>
 <div id="menyu">
-  <header id="vitrina">
+  <header id="vitrina" class="filmli">
+    <div id="film" aria-hidden="true"></div>
     <div class="tepa">
       <h1 id="nomi">…</h1>
       <button id="tarixTugma" onclick="ekran('tarix')" style="display:none" aria-label="Buyurtmalarim"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
@@ -281,7 +292,7 @@ const ichida = !!(tg && ((tg.platform && tg.platform !== "unknown") || window.Te
   /tgWebApp/.test(location.hash) || /tgWebApp/.test(sessionStorage.getItem("__telegram__initParams") || "")));
 const sendDataMumkin = ichida && !tg.initData;
 const qora = !!(tg && tg.colorScheme === "dark");
-if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#8e0d18"); tg.setBackgroundColor("#00696b"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {} }
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#7d0a14"); tg.setBackgroundColor("#00696b"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {} }
 
 const Q = new URLSearchParams(location.search);
 const ids = k => (Q.get(k) || "").split(",").filter(Boolean).map(Number);
@@ -418,36 +429,64 @@ const BELGI = {zal: CH('<path d="M4 9h16M7 9v10M17 9v10M9 5h6"/>'), olib: CH('<p
 const JOY = [[12, 27, 21, -14, 0], [88, 34, 21, 24, 1], [9, 74, 23, 18, 1], [90, 79, 21, -20, 0], [94, 9, 13, 10, 0], [25, 91, 13, -30, 1]];
 let vi = 0, vqol = false, vband = false, vtaymer;
 const kamHarakat = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const aloqa = navigator.connection || {};
+const tejam = kamHarakat || aloqa.saveData || /2g/.test(aloqa.effectiveType || ""); // sekin internetda faqat surat
+const FILM = {};
+function filmOl(v) {
+  if (!v || !v.film || tejam) return null;
+  let x = FILM[v.id];
+  if (!x) {
+    x = FILM[v.id] = document.createElement("video");
+    x.muted = true; x.setAttribute("muted", ""); x.playsInline = true; x.setAttribute("playsinline", ""); x.preload = "auto"; x.loop = !!v.halqa; x.src = v.film;
+    x.onplaying = () => { clearTimeout(filmChiz.k); x.classList.add("yur"); setTimeout(() => { const b = document.querySelector("#film .bosh"); if (b && x.isConnected && !x.paused) b.remove(); }, 400); };
+    x.onended = () => { if (v.lagani) { $("film").classList.remove("kutar"); x.classList.remove("yur"); } }; // oxirida tiniq haqiqiy surat qoladi
+  }
+  return x;
+}
+function filmChiz(v, V) {
+  const q = $("film"); $("vitrina").classList.toggle("filmli", !!v.film); $("vitrina").classList.toggle("toliq", !!v.film && !v.lagani);
+  Object.values(FILM).forEach(x => { x.pause(); x.classList.remove("yur"); });
+  q.innerHTML = ""; if (!v.film) return;
+  const r = new Image(); r.src = v.surat; r.alt = ""; q.append(r);
+  const x = filmOl(v); clearTimeout(filmChiz.k); q.classList.toggle("kutar", !!(x && v.bosh)); // kutar: tayyor taom hali ko'rinmaydi, masalliqlar havoda
+  if (x && v.bosh) { const b = new Image(); b.src = v.bosh; b.alt = ""; b.className = "bosh"; q.append(b);
+    filmChiz.k = setTimeout(() => { x.pause(); q.classList.remove("kutar"); }, 5000); } // video kelmasa, tayyor taom surati chiqadi
+  if (x) { q.append(x); if (x.dataset.b) x.load(); x.dataset.b = 1; /* qayta kirilganda boshidan */ const p = x.play(); if (p) p.catch(() => {}); }
+  clearTimeout(filmChiz.t); filmChiz.t = setTimeout(() => filmOl(V[(vi + 1) % V.length]), 2500);
+}
 function vitrinaQur() {
   const V = (M.vitrina || []).filter(v => TAOM[v.id]);
   if (!V.length) { $("vitrina").classList.add("yoq"); return; }
   if (!vitrinaQur.tayyor) {
     vitrinaQur.tayyor = true;
-    V.forEach(v => { new Image().src = v.lagan; });
+    V.forEach(v => { new Image().src = v.surat || v.lagan; if (v.bosh) new Image().src = v.bosh; });
+    addEventListener("scroll", () => { const x = FILM[V[vi].id]; if (!x || !x.loop) return; if (scrollY > 600) x.pause(); else if (x.paused && joriy === "menyu") x.play().catch(() => {}); }, {passive: true});
     let x0 = null, y0 = 0;
     const s = $("sahna");
     s.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
     s.addEventListener("touchend", e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0, y = e.changedTouches[0].clientY - y0; x0 = null;
       if (Math.abs(d) > 40 && Math.abs(d) > Math.abs(y)) { vqol = true; vitrinaOt(vi + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); } }, {passive: true});
     s.addEventListener("click", e => { vqol = true; const o = e.clientX > innerWidth / 2 ? 1 : -1; vitrinaOt(vi + o, o); });
-    if (!kamHarakat) { vtaymer = setInterval(() => { if (!vqol && joriy === "menyu" && scrollY < 200 && !document.hidden) vitrinaOt(vi + 1, 1); }, 5200); bugYoq(); }
+    if (!kamHarakat) { vtaymer = setInterval(() => { if (!vqol && joriy === "menyu" && scrollY < 200 && !document.hidden) vitrinaOt(vi + 1, 1); }, 6800); bugYoq(); }
   }
   $("nuqtalar").innerHTML = V.map((v, i) => `<button aria-label="${nom(TAOM[v.id])}" onclick="vqol=true;vitrinaOt(${i},${i}>vi?1:-1)"></button>`).join("");
-  vitrinaChiz(V[vi]);
+  vitrinaChiz(V[vi], V);
 }
-function vitrinaChiz(v) {
+function vitrinaChiz(v, V) {
   const t = TAOM[v.id], h = $("vitrina"), z = $("soz");
   h.style.setProperty("--f1", v.fon[0]); h.style.setProperty("--f2", v.fon[1]);
   if (tg) try { tg.setHeaderColor(v.fon[1]); } catch (e) {}
   z.textContent = (til === "ru" && v.soz_ru) || v.soz;
   z.style.fontSize = "100px";
-  const sig = () => { z.style.fontSize = "100px"; z.style.fontSize = Math.min(178, 100 * (h.clientWidth - 36) / z.scrollWidth) + "px"; };
+  const sig = () => { z.style.fontSize = "100px"; const W = h.clientWidth, B = h.clientHeight, F = Math.max(B, W * 16 / 9);
+    const eng = !v.film ? 178 : v.lagani ? Math.max(42, (B / 2 - F * .03 - F * .25 - $("sahna").offsetTop - 12) / .8) : 96; // so'z laganga tegmasin
+    z.style.fontSize = Math.min(eng, 100 * (h.clientWidth - 36) / z.scrollWidth) + "px"; };
   sig(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(sig);
-  $("lagan").src = v.lagan; $("lagan").alt = nom(t);
+  filmChiz(v, V); if (v.lagan) $("lagan").src = v.lagan; $("lagan").alt = nom(t);
   $("vnom").textContent = nom(t); $("vtavsif").textContent = tavsif(t); $("vnarx").innerHTML = narxHTML(t.narx);
   $("vson").className = "son s_" + v.id;
   $("masOrqa").innerHTML = ""; $("masOld").innerHTML = "";
-  v.mas.forEach((n, i) => { const [x, y, o, r, q] = JOY[i];
+  (v.film ? [] : v.mas).forEach((n, i) => { const [x, y, o, r, q] = JOY[i];
     $(q ? "masOld" : "masOrqa").insertAdjacentHTML("beforeend", `<span style="left:${x}%;top:${y}%;width:${o}%;--dx:${(x - 50) * 2.4}px;--dy:${(y - 50) * 2}px;--r:${r}deg;--k:${i * 45}ms;--t:${6 + i * .9}s"><img src="img/${n}.webp" alt=""></span>`); });
   [...$("nuqtalar").children].forEach((b, i) => b.classList.toggle("faol", i === vi));
 }
@@ -456,9 +495,9 @@ function vitrinaOt(n, yon) {
   if (vband || n === vi) return;
   vband = true; titra();
   const h = $("vitrina"); h.style.setProperty("--yon", yon); h.classList.add("ket");
-  setTimeout(() => { vi = n; h.classList.add("kel"); vitrinaChiz(V[vi]); chiz(); const l = $("lagan");
+  setTimeout(() => { vi = n; h.classList.add("kel"); vitrinaChiz(V[vi], V); chiz(); const l = $("lagan");
     const ochil = () => { void h.offsetWidth; h.classList.remove("ket", "kel"); setTimeout(() => { vband = false; }, 650); };
-    l.decode ? l.decode().then(ochil, ochil) : ochil(); }, kamHarakat ? 0 : 330);
+    !V[vi].film && l.decode ? l.decode().then(ochil, ochil) : ochil(); }, kamHarakat ? 0 : 330);
 }
 function bugYoq() { // taom ustidagi yengil bug'
   const c = $("bug"), x = c.getContext("2d"), P = [];
@@ -469,7 +508,7 @@ function bugYoq() { // taom ustidagi yengil bug'
   let o = 0;
   (function kadr(v) {
     requestAnimationFrame(kadr); if (v - o < 33 || scrollY > 500 || joriy !== "menyu") return; o = v;
-    x.clearRect(0, 0, 300, 340); if (M.vitrina[vi].id === 18) return; // salatdan bug' chiqmaydi
+    x.clearRect(0, 0, 300, 340); const j = M.vitrina[vi]; if (!j || j.id === 18 || (j.film && !j.lagani)) return; // salatdan bug' chiqmaydi
     P.forEach(p => { p.u += .0034; if (p.u > 1) { p.u = 0; p.x = 95 + Math.random() * 110; }
       const r = 34 + p.u * 62; x.globalAlpha = Math.sin(p.u * Math.PI) * .5; x.drawImage(sp, p.x + Math.sin(p.f + p.u * 5) * 17 - r, 235 - p.u * 215 - r, r * 2, r * 2); });
   })(0);
