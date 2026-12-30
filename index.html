@@ -171,7 +171,7 @@
 <body class="r2">
 <script>{const r=new URLSearchParams(location.search).get("rang"); if (/^[123]$/.test(r)) document.body.className = "r" + r;}</script>
 <div id="menyu">
-  <header id="vitrina" class="filmli">
+  <header id="vitrina">
     <div id="film" aria-hidden="true"></div>
     <div class="tepa">
       <h1 id="nomi">…</h1>
@@ -320,7 +320,8 @@ function ochiqmi() {
   return v >= M.ochiladi && v < M.yopiladi;
 }
 
-fetch("menu.json?v=" + Date.now()).then(r => r.json()).then(d => {
+const menyuOl = k => fetch("menu.json?v=" + Date.now()).then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(e => { if (k <= 0) throw e; return new Promise(r => setTimeout(r, 1200)).then(() => menyuOl(k - 1)); });
+menyuOl(8).then(d => {
   M = d;
   d.kategoriyalar.forEach(k => k.taomlar.forEach(t => { t.kat = k.id; TAOM[t.id] = t; }));
   TOP = (ids("top").length ? ids("top") : d.tavsiya_top || []).filter(id => TAOM[id]);

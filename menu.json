@@ -372,16 +372,12 @@
  "vitrina": [
   {
    "id": 6,
-   "film": "img/F06.mp4",
-   "surat": "img/P06.webp",
-   "bosh": "img/B06.webp",
-   "lagani": 1,
    "lagan": "img/L06.webp",
    "soz": "OSH",
    "soz_ru": "ПЛОВ",
    "fon": [
-    "#d22f25",
-    "#7d0a14"
+    "#e23a2e",
+    "#8e0d18"
    ],
    "mas": [
     "sarimsoq",
