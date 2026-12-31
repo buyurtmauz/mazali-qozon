@@ -4,232 +4,210 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Menyu</title>
+<link rel="icon" href="data:,">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ===== Shoxona uslub: Samarqand lojuvardi + oltin ===== */
-  :root{
-    --lojuvard:#12285A; --lojuvard2:#1D3C80; --tun:#0B1A3D;
-    --oltin:#C8A24A; --oltin2:#E9CF8A; --oltin3:#A8822E;
-    --fon:#FBF6EC; --karta:#FFFDF8; --matn:#1A1F33; --xira:#7C7565; --chiziq:#EDE2CB;
-    --soya:0 8px 24px rgba(18,40,90,.09); --yumshoq:#F4ECDC; --qizil:#C0392B;
-  }
-  body.qora{
-    --fon:#0A1430; --karta:#121F44; --matn:#F5EEDC; --xira:#A9A38F; --chiziq:#24345F;
-    --soya:0 8px 24px rgba(0,0,0,.4); --yumshoq:#1A2A55;
-  }
+  @property --f1{syntax:"<color>";inherits:true;initial-value:#a4430f}
+  @property --f2{syntax:"<color>";inherits:true;initial-value:#5a1e06}
+  :root{--tun:#130d0a;--karta:#201713;--karta2:#2b201a;--matn:#f8efe2;--xira:#b9a896;--chiziq:#3a2c23;--oltin:#e0b973;--qora:#1a110c;--qizil:#ff8d78}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  body{font-family:Manrope,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fon);color:var(--matn);padding-bottom:116px}
-  button{font-family:inherit;cursor:pointer}
-  .serif{font-family:"Playfair Display",Georgia,serif}
+  html{background:var(--tun)}
+  body{font-family:Onest,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--tun);color:var(--matn);padding-bottom:36px;max-width:560px;margin:auto;overflow-x:hidden}
+  body.savatli{padding-bottom:110px}
+  button{font-family:inherit;cursor:pointer;color:inherit;border:0;background:none}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--oltin);outline-offset:2px}
 
-  /* ---------- sarlavha ---------- */
-  header{position:relative;color:#fff;padding:20px 16px 66px;overflow:hidden;
-    background:radial-gradient(130% 100% at 85% 0%,#2A4E9E 0%,var(--lojuvard) 45%,var(--tun) 100%)}
-  header::before{content:"";position:absolute;inset:0;opacity:.16;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23E9CF8A' stroke-width='1.2'%3E%3Cpath d='M32 6l7.5 18.5L58 32l-18.5 7.5L32 58l-7.5-18.5L6 32l18.5-7.5z'/%3E%3Cpath d='M32 14l12.7 5.3L50 32l-5.3 12.7L32 50l-12.7-5.3L14 32l5.3-12.7z'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M0 0l8 8M64 0l-8 8M0 64l8-8M64 64l-8-8'/%3E%3C/g%3E%3C/svg%3E")}
-  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;opacity:.9;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 14 Q14 -4 28 14' fill='none' stroke='%23C8A24A' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x bottom}
-  .bosh{position:relative;display:flex;align-items:center;gap:13px}
-  .logo{flex:0 0 58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:21px;color:var(--lojuvard);
-    background:radial-gradient(circle at 35% 30%,#FFF8E4,#F1DDA6 60%,#D9B566);
-    box-shadow:0 0 0 3px rgba(233,207,138,.35),0 0 0 6px rgba(233,207,138,.12),0 6px 18px rgba(0,0,0,.3)}
-  .nom{flex:1;min-width:0}
-  .nom small{display:block;font-size:10.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--oltin2);font-weight:800;opacity:.9}
-  .nom h1{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:800;line-height:1.15;margin-top:2px}
-  .chiplar{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-  .chip{font-size:11.5px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(233,207,138,.35);padding:4px 10px;border-radius:20px}
-  .chip .nuqta{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ADE80;margin-right:5px;vertical-align:1px;box-shadow:0 0 6px #4ADE80}
-  .chip.yop .nuqta{background:#F87171;box-shadow:0 0 6px #F87171}
-  #tilTugma{position:relative;align-self:flex-start;background:transparent;border:1px solid var(--oltin);color:var(--oltin2);
-    font-weight:800;border-radius:12px;padding:7px 11px;font-size:12.5px;letter-spacing:.5px}
+  /* ---------- vitrina ---------- */
+  #vitrina{position:relative;height:calc(100vh - 74px);height:calc(100svh - 74px);min-height:610px;max-height:860px;overflow:hidden;display:flex;flex-direction:column;
+    background:radial-gradient(95% 62% at 50% 43%,var(--f1),var(--f2) 100%);transition:--f1 .7s,--f2 .7s}
+  #vitrina.yoq{height:auto;min-height:0;padding-bottom:34px}#vitrina.yoq>:not(.tepa):not(.holat){display:none}
+  .tepa{display:flex;align-items:center;gap:8px;padding:14px 18px 0;position:relative;z-index:6}
+  .tepa h1{flex:1;font:700 22px/1.1 Cormorant,Georgia,serif;letter-spacing:.2px}
+  .tepa button{height:40px;min-width:40px;border-radius:20px;background:#ffffff17;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .holat{display:flex;flex-wrap:wrap;gap:4px 16px;padding:5px 18px 0;font-size:13px;color:#ffffffc4;position:relative;z-index:6}
+  .nuqta{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6fdc8c;margin-right:7px;vertical-align:1px}.yop .nuqta{background:var(--qizil)}
+  #manzilChip{text-decoration:underline;text-decoration-color:#ffffff55;text-underline-offset:3px;cursor:pointer}
+  .sahna{flex:1;position:relative;min-height:0;cursor:pointer;touch-action:pan-y}
+  .soz{position:absolute;z-index:1;left:0;right:0;top:10px;text-align:center;font:700 100px/.86 Cormorant,Georgia,serif;color:var(--oltin);white-space:nowrap;transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
+  .halqa,.laganQ{position:absolute;left:50%;top:57%;width:min(82vw,43svh,410px);aspect-ratio:1;transform:translate(-50%,-50%)}
+  .halqa{border-radius:50%;border:1px solid #e0b97359;scale:1.13}
+  .lagan{width:100%;height:100%;display:block;border-radius:50%;filter:drop-shadow(0 26px 26px #0009);animation:ayl 110s linear infinite}
+  .laganQ{transition:transform .65s cubic-bezier(.18,.9,.28,1.06),opacity .3s}
+  @keyframes ayl{to{rotate:360deg}}
+  #bug{position:absolute;left:50%;top:50%;width:min(78vw,41svh,390px);transform:translate(-50%,-62%);pointer-events:none;transition:opacity .3s}
+  .mas{position:absolute;inset:0;pointer-events:none}
+  .mas span{position:absolute;transform:translate(-50%,-50%);transition:transform .7s cubic-bezier(.16,.9,.3,1.08) var(--k),opacity .35s var(--k);max-width:120px}
+  .mas img{width:100%;display:block;rotate:var(--r);filter:drop-shadow(0 14px 12px #0008);animation:suz var(--t) ease-in-out infinite alternate}
+  .orqa img{filter:blur(1.2px) brightness(.82) drop-shadow(0 10px 10px #0008)}
+  @keyframes suz{from{transform:translateY(-7px) rotate(-5deg)}to{transform:translateY(9px) rotate(7deg)}}
+  #vitrina.ket .laganQ{transform:translate(calc(-50% - 90vw * var(--yon)),-50%) rotate(calc(-120deg * var(--yon)))}
+  #vitrina.ket .mas span{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6);opacity:0;transition-delay:0s;transition-duration:.32s}
+  #vitrina.ket .soz{opacity:0;transform:translateY(26px)}#vitrina.ket #bug{opacity:0}
+  #vitrina.ket .vmatn,#vitrina.ket .vpast{opacity:0}
+  #vitrina.ket .laganQ{opacity:0;transition-duration:.34s;transition-timing-function:ease-in}
+  #vitrina.kel .laganQ{transform:translate(calc(-50% + 90vw * var(--yon)),-50%) rotate(calc(120deg * var(--yon)));transition:none}
+  #vitrina.kel .soz,#vitrina.kel .mas span{transition:none}
+  .vmatn{padding:0 20px;position:relative;z-index:5;transition:opacity .25s}
+  .vmatn h2{font:700 33px/1.05 Cormorant,Georgia,serif}
+  .vmatn p{font-size:14.5px;line-height:1.45;color:#ffffffcf;margin-top:4px}
+  .vpast{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 0;min-height:66px;position:relative;z-index:5;transition:opacity .25s}
+  .vnarx{font-size:23px;font-weight:600;font-variant-numeric:tabular-nums}
+  em{font-style:normal;font-size:.68em;font-weight:500;color:var(--xira);margin-left:5px}.vnarx em{color:#ffffffb5}
+  .nuqtalar{display:flex;justify-content:center;padding:8px 0 34px;position:relative;z-index:5}
+  .nuqtalar button{padding:10px 5px}.nuqtalar button::after{content:"";display:block;width:7px;height:7px;border-radius:4px;background:#ffffff4d;transition:.35s}
+  .nuqtalar button.faol::after{width:26px;background:var(--oltin)}
 
-  .qidir-quti{position:relative;margin:-40px 14px 0;z-index:2}
-  .qidir-quti input{width:100%;border:1.5px solid var(--chiziq);border-radius:18px;padding:16px 16px 16px 48px;font-size:15px;background:var(--karta);color:var(--matn);
-    box-shadow:0 10px 30px rgba(11,26,61,.16);font-family:inherit;outline:none;transition:border .2s}
-  .qidir-quti input:focus{border-color:var(--oltin)}
-  .qidir-quti svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--oltin3)}
+  /* ---------- menyu varag'i ---------- */
+  #varaq{position:relative;z-index:7;background:var(--tun);border-radius:28px 28px 0 0;margin-top:-26px;padding-top:10px}
+  .tutqich{width:38px;height:4px;border-radius:2px;background:#ffffff2e;margin:0 auto 14px}
+  .qidir-quti{position:relative;margin:0 16px}
+  .qidir-quti svg{position:absolute;left:17px;top:16px;color:var(--xira)}
+  .qidir-quti input{height:51px;padding:0 16px 0 47px;border-radius:26px;background:var(--karta);border-color:transparent}
+  input,textarea{width:100%;font:500 16px Onest,sans-serif;color:var(--matn);background:var(--karta2);border:1px solid var(--chiziq);border-radius:16px;padding:14px 15px;outline:0;-webkit-appearance:none}
+  input::placeholder,textarea::placeholder{color:#a39382}input:focus,textarea:focus{border-color:var(--oltin)}input.xatoli{border-color:var(--qizil)}
+  #yopiq{display:none;margin:12px 16px 0;padding:13px 16px;border-radius:18px;background:#3a2417;font-size:14px;line-height:1.45}
+  nav{position:sticky;top:0;z-index:9;display:flex;gap:22px;overflow-x:auto;padding:14px 18px 0;background:var(--tun);scrollbar-width:none;border-bottom:1px solid transparent}
+  nav.yopishgan{border-color:var(--chiziq)}nav::-webkit-scrollbar,.top::-webkit-scrollbar{display:none}
+  nav button{flex:none;padding:8px 0 12px;font-size:15.5px;font-weight:500;color:var(--xira);border-bottom:2px solid transparent;transition:color .2s}
+  nav button.faol{color:var(--matn);border-color:var(--oltin)}
+  section h2,#savat h2,#tarix h2{font:700 31px/1.1 Cormorant,Georgia,serif;margin:28px 18px 14px}
+  .tur{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;padding:0 16px}
+  .taom,.k{position:relative;min-width:0}
+  .belgi{border-radius:22px;overflow:hidden;aspect-ratio:1;background:var(--karta)}.belgi img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
+  .info{padding:10px 4px 0}.info b,.k b{display:block;font-size:16px;font-weight:600;line-height:1.25}
+  .info small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.38;color:var(--xira);margin-top:3px}
+  .narx{display:block;margin-top:6px;font-size:16px;font-weight:600;color:var(--oltin);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .taom .son,.top .son{position:absolute;right:9px;top:calc((100vw - 44px)/2 - 53px)}
+  @media(min-width:560px){.taom .son{top:205px}}
+  .taom.matnli{grid-column:1/-1;background:var(--karta);border-radius:20px;padding:15px 74px 15px 16px}.taom.matnli .info{padding:0}.taom.matnli .son{top:50%;transform:translateY(-50%);right:14px}
+  .taom.matnli:has(.son:not(.bosh-son)){padding-right:140px}
+  .tugagan .belgi{filter:grayscale(1) brightness(.6)}.tugagan-y{font-size:13px;font-weight:600;background:var(--tun);padding:8px 12px;border-radius:16px}
+  .son{display:flex;align-items:center;background:var(--oltin);color:var(--qora);border-radius:23px;height:44px;box-shadow:0 5px 16px #0006}
+  .son button{width:42px;height:44px;font-size:22px;font-weight:500}.son>span{min-width:20px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+  .son.bosh-son{background:none;box-shadow:none}
+  .son .qosh{width:44px;border-radius:50%;background:var(--oltin);color:var(--qora);position:relative;box-shadow:0 5px 16px #0006;transition:scale .15s}.son .qosh:active{scale:.88}
+  .son .qosh i{font-size:0}.son .qosh::before,.son .qosh::after{content:"";position:absolute;left:14px;top:21px;width:16px;height:2px;border-radius:1px;background:currentColor}.son .qosh::after{rotate:90deg}
+  #vson{height:52px;border-radius:26px}#vson button{height:52px;width:50px}
+  #vson .qosh{width:auto;border-radius:26px;padding:0 28px}#vson .qosh i{font:600 16.5px Onest}#vson .qosh::before,#vson .qosh::after{display:none}
+  .top{display:flex;gap:12px;overflow-x:auto;padding:0 16px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:16px}
+  .k{flex:0 0 218px;scroll-snap-align:start}.k .belgi{aspect-ratio:1/1.12}.k b{margin:11px 4px 0}.k .narx{margin:4px 4px 0}.top .son{top:191px;right:10px}
+  #topilmadi{display:none;text-align:center;padding:60px 20px;color:var(--xira)}
+  .versiya{text-align:center;font-size:12.5px;color:#8d7d6e;padding:38px 0 6px}
 
-  #yopiq{display:none;margin:12px 14px 0;background:var(--tun);color:var(--oltin2);border:1px solid rgba(200,162,74,.4);border-radius:16px;padding:12px 14px;font-size:13.5px;font-weight:700;line-height:1.45}
-
-  /* afzalliklar: 3 ta kichik plitka */
-  .afzal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 14px 2px}
-  .afzal div{background:var(--karta);border:1px solid var(--chiziq);border-radius:16px;padding:10px 8px;text-align:center;box-shadow:var(--soya)}
-  .afzal i{display:block;font-style:normal;font-size:22px;line-height:1;margin-bottom:5px}
-  .afzal b{display:block;font-size:11.5px;font-weight:800;line-height:1.25}
-  .afzal span{display:block;font-size:10.5px;color:var(--xira);font-weight:700;margin-top:2px;line-height:1.25}
-
-  /* ---------- bo'limlar ---------- */
-  nav{position:sticky;top:0;z-index:5;background:var(--fon);display:flex;gap:8px;overflow-x:auto;padding:12px 14px 10px;scrollbar-width:none;
-    border-bottom:1px solid transparent;transition:border .2s}
-  nav.yopishgan{border-bottom-color:var(--chiziq);box-shadow:0 6px 16px rgba(18,40,90,.06)}
-  nav::-webkit-scrollbar{display:none}
-  nav button{flex:0 0 auto;border:1px solid var(--chiziq);background:var(--karta);color:var(--matn);padding:9px 15px;border-radius:999px;font-size:13.5px;font-weight:700;transition:all .2s}
-  nav button.faol{background:var(--lojuvard);color:var(--oltin2);border-color:var(--lojuvard);box-shadow:0 4px 12px rgba(18,40,90,.25)}
-  body.qora nav button.faol{background:var(--oltin);color:var(--tun);border-color:var(--oltin)}
-
-  section{padding:4px 14px}
-  section h2{font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:800;margin:18px 2px 12px;display:flex;align-items:center;gap:10px}
-  section h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--oltin),transparent)}
-
-  /* ---------- taom kartochkasi ---------- */
-  .taom{display:flex;gap:13px;align-items:stretch;background:var(--karta);border:1px solid var(--chiziq);border-radius:22px;padding:10px;margin-bottom:11px;box-shadow:var(--soya);position:relative;
-    animation:kir .35s ease both}
-  @keyframes kir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .taom.tugagan{opacity:.5;filter:grayscale(.7)}
-  .belgi{flex:0 0 96px;height:96px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:50px;position:relative;overflow:hidden;
-    box-shadow:inset 0 0 0 1px rgba(200,162,74,.35)}
-  .belgi::after{content:"";position:absolute;inset:5px;border-radius:14px;border:1px dashed rgba(168,130,46,.35);pointer-events:none}
-  .belgi img{width:100%;height:100%;object-fit:cover}
-  .info{flex:1;min-width:0;display:flex;flex-direction:column;padding:3px 2px 0}
-  .info b{font-size:16px;font-weight:800;line-height:1.25}
-  .info small{color:var(--xira);font-size:12.5px;margin:4px 0 0;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .pastqator{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;gap:6px}
-  .narx{font-weight:800;font-size:15.5px;color:var(--lojuvard);white-space:nowrap}
-  body.qora .narx{color:var(--oltin2)}
-  .narx em{font-style:normal;font-size:11px;color:var(--xira);font-weight:700;margin-left:3px}
-  .hit{position:absolute;left:16px;top:16px;background:linear-gradient(135deg,var(--oltin2),var(--oltin));color:var(--tun);font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px;z-index:1;letter-spacing:.6px;box-shadow:0 3px 8px rgba(168,130,46,.4)}
-
-  .son{display:flex;align-items:center;gap:2px;background:var(--lojuvard);border-radius:999px;padding:3px}
-  .son button{width:32px;height:32px;border-radius:50%;border:none;background:transparent;color:var(--oltin2);font-size:21px;font-weight:700;line-height:1;
-    display:flex;align-items:center;justify-content:center;transition:transform .1s}
-  .son button:active{transform:scale(.85)}
-  .son span{min-width:22px;text-align:center;font-weight:800;font-size:15px;color:#fff}
-  body.qora .son{background:#2A3F7A}
-  .son.bosh-son{background:none;padding:0}
-  .son button.qosh{width:auto;height:36px;padding:0 15px;font-size:13.5px;font-weight:800;border-radius:999px;color:var(--tun);
-    background:linear-gradient(135deg,var(--oltin2),var(--oltin));box-shadow:0 4px 12px rgba(168,130,46,.35)}
-  .tugagan-y{font-size:12px;font-weight:800;color:var(--qizil)}
-
-  /* gorizontal (hit va qo'shimcha) */
-  .top{display:flex;gap:11px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
-  .top::-webkit-scrollbar{display:none}
-  .k{flex:0 0 156px;background:var(--karta);border:1px solid var(--chiziq);border-radius:22px;padding:10px;box-shadow:var(--soya);display:flex;flex-direction:column;position:relative}
-  .k .belgi{flex:none;width:100%;height:104px;font-size:56px;margin-bottom:9px}
-  .k b{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .k .narx{display:block;margin:3px 0 9px;font-size:14.5px}
-  .k .son{align-self:stretch;justify-content:space-between}
-  .k .son.bosh-son button.qosh{width:100%}
-  .k.tugagan{opacity:.5}
+  .laganQ{z-index:2}#bug{z-index:3}#masOld{z-index:4}
+  .taom.keng{grid-column:1/-1}.keng .belgi{aspect-ratio:1.7}.keng .son{top:calc((100vw - 32px)/1.7 - 53px)}@media(min-width:560px){.keng .son{top:258px}}
 
   /* ---------- pastki tugma ---------- */
-  .pastki{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:8;
-    background:linear-gradient(transparent,var(--fon) 38%)}
-  .pastki button{width:100%;border:1px solid rgba(233,207,138,.55);border-radius:20px;color:#fff;padding:16px 18px;
-    background:linear-gradient(135deg,var(--lojuvard2),var(--lojuvard) 55%,var(--tun));
-    font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 28px rgba(11,26,61,.38);transition:transform .15s}
-  .pastki button:active{transform:scale(.98)}
-  .pastki button:disabled{background:#8E8A80;border-color:transparent;box-shadow:none}
-  .pastki button.bosh{background:var(--karta);color:var(--xira);border-color:var(--chiziq);box-shadow:var(--soya)}
-  #tugmaChap{display:flex;align-items:center;gap:10px}
-  #tugmaOng{color:var(--oltin2)}
-  .pastki button.bosh #tugmaOng{color:var(--xira)}
-  .badge{background:linear-gradient(135deg,var(--oltin2),var(--oltin));color:var(--tun);border-radius:50%;min-width:28px;height:28px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
-  .silkin{animation:silkin .35s}
-  @keyframes silkin{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+  .pastki{position:fixed;left:50%;translate:-50% 0;bottom:0;width:100%;max-width:560px;z-index:20;padding:14px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#130d0a00,#130d0af2 55%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+  .pastki:has(.bosh){transform:translateY(110%)}
+  .pastki button{width:100%;height:60px;border-radius:30px;background:var(--oltin);color:var(--qora);font-weight:600;font-size:16.5px;display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 12px;font-variant-numeric:tabular-nums}
+  #tugmaChap{display:flex;align-items:center;gap:12px}.badge{min-width:36px;height:36px;border-radius:18px;background:var(--qora);color:var(--oltin);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .silkin{animation:silk .35s}@keyframes silk{40%{scale:1.035}}
+  body.savatda .pastki,body.tarixda .pastki{display:none}
 
   /* ---------- savat ---------- */
-  #savat{display:none;padding:14px}
-  .orqaga{background:var(--karta);border:1px solid var(--chiziq);color:var(--matn);font-size:14px;font-weight:700;padding:9px 15px;border-radius:999px;margin-bottom:12px}
-  #savat h2{font-family:"Playfair Display",Georgia,serif;font-size:26px;font-weight:800;margin:4px 2px 14px}
-  #savat h3{font-size:14.5px;font-weight:800;margin:18px 2px 10px;color:var(--xira)}
-  .qadam{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--oltin3);margin:4px 2px 10px}
-  .qadam::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--lojuvard);color:var(--oltin2);display:inline-flex;align-items:center;justify-content:center;
-    font-size:12px;letter-spacing:0;content:attr(data-n)}
-  .qator{display:flex;gap:12px;align-items:center;background:var(--karta);border:1px solid var(--chiziq);border-radius:20px;padding:10px;margin-bottom:8px;box-shadow:var(--soya)}
-  .qator .belgi{flex:0 0 58px;height:58px;font-size:30px;border-radius:15px}
-  .qator .belgi::after{display:none}
-  .qator .n{flex:1;min-width:0;font-size:14.5px;font-weight:800}
-  .qator .n small{display:block;color:var(--lojuvard);font-weight:800;margin-top:3px}
-  body.qora .qator .n small{color:var(--oltin2)}
-  .blok{background:var(--karta);border:1px solid var(--chiziq);border-radius:22px;padding:15px;margin-top:14px;box-shadow:var(--soya)}
-  .tanlov{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-  .tanlov button{border:1.5px solid var(--chiziq);background:var(--fon);color:var(--matn);border-radius:16px;padding:12px 4px 10px;font-size:12.5px;font-weight:800;transition:all .2s;
-    display:flex;flex-direction:column;align-items:center;gap:5px}
-  .tanlov button i{font-style:normal;font-size:24px;line-height:1}
-  .tanlov button.faol{border-color:var(--oltin);background:var(--yumshoq);box-shadow:0 0 0 3px rgba(200,162,74,.18);color:var(--lojuvard)}
-  body.qora .tanlov button.faol{color:var(--oltin2)}
-  label{display:block;font-size:12.5px;font-weight:800;color:var(--xira);margin:14px 3px 6px}
-  input,textarea{width:100%;border:1.5px solid var(--chiziq);border-radius:15px;padding:14px;font-size:15.5px;background:var(--fon);color:var(--matn);
-    font-family:inherit;outline:none;transition:border .2s,box-shadow .2s}
-  input:focus,textarea:focus{border-color:var(--oltin);box-shadow:0 0 0 3px rgba(200,162,74,.15)}
-  input.xatoli{border-color:var(--qizil)}
-  .jami{position:relative}
-  .jami::before{content:"";position:absolute;left:16px;right:16px;top:-1px;height:3px;
-    background:repeating-linear-gradient(90deg,var(--oltin) 0 8px,transparent 8px 14px);opacity:.6}
-  .jami div{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--xira);margin-bottom:7px}
-  .jami div.katta{color:var(--matn);font-size:20px;font-weight:800;margin:10px 0 0;padding-top:12px;border-top:1.5px dashed var(--chiziq);align-items:baseline}
-  .jami div.katta span:first-child{font-family:"Playfair Display",Georgia,serif}
-  .jami div.katta span:last-child{color:var(--lojuvard)}
-  body.qora .jami div.katta span:last-child{color:var(--oltin2)}
-  .jami p{font-size:12.5px;color:var(--xira);margin-top:10px;font-weight:700}
-  .jami .tolovT{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0 0;font-size:inherit;color:inherit}
-  .tolovT button > span:last-child{white-space:nowrap;font-size:16px}
-  .tolovT button{border:none;border-radius:18px;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;
-    font-size:15.5px;font-weight:800;text-align:left;transition:transform .12s}
-  .tolovT button:active{transform:scale(.98)}
-  .tolovT button small{display:block;font-size:11.5px;font-weight:700;opacity:.8;margin-top:3px}
-  .tolovT .naqdT{background:linear-gradient(135deg,var(--lojuvard2),var(--lojuvard) 55%,var(--tun));color:#fff;border:1px solid rgba(233,207,138,.55);box-shadow:0 8px 22px rgba(11,26,61,.3)}
-  .tolovT .naqdT > span:last-child{color:var(--oltin2)}
-  .tolovT .onlaynT{background:linear-gradient(135deg,var(--oltin2),var(--oltin));color:var(--tun);box-shadow:0 8px 22px rgba(168,130,46,.35)}
-  .tolovT button:disabled{opacity:.42;box-shadow:none}
-  body.savatda .pastki, body.tarixda .pastki{display:none}
-  body.savatda, body.tarixda{padding-bottom:30px}
-  #tarix{display:none;padding:14px}
-  #tarix h2{font-family:"Playfair Display",Georgia,serif;font-size:26px;font-weight:800;margin:4px 2px 14px}
-  .tk{background:var(--karta);border:1px solid var(--chiziq);border-radius:20px;padding:14px;margin-bottom:10px;box-shadow:var(--soya)}
-  .tk .ust{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
-  .tk .ust small{color:var(--xira);font-weight:700;font-size:12px;margin-left:6px}
-  .hb{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--yumshoq);color:var(--lojuvard);white-space:nowrap}
-  body.qora .hb{color:var(--oltin2)}
-  .hb.b{background:#E3F4E6;color:#1E7B34}.hb.x{background:#FBE4E1;color:#B3261E}.hb.t{background:#FFF1C9;color:#7A5600}
-  .tk .tt{color:var(--xira);font-size:13px;font-weight:600;margin:8px 0;line-height:1.45}
-  .tk .past{display:flex;justify-content:space-between;align-items:center}
-  .tk .past b{color:var(--lojuvard)} body.qora .tk .past b{color:var(--oltin2)}
-  .tk button{border:none;border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px;color:var(--tun);background:linear-gradient(135deg,var(--oltin2),var(--oltin))}
-  #tarixTugma{position:relative;align-self:flex-start;background:transparent;border:1px solid var(--oltin);color:var(--oltin2);border-radius:12px;padding:6px 9px;font-size:15px;margin-right:-4px}
-  .izohcha{font-size:12px;color:var(--xira);font-weight:600;margin:6px 3px 0}
-  .xato{color:var(--qizil);font-size:13px;font-weight:800;margin:10px 3px 0;display:none}
+  #savat,#tarix{display:none;padding:12px 0 30px}
+  .orqaga{margin:4px 14px 0;height:42px;padding:0 18px 0 14px;border-radius:21px;background:var(--karta);font-weight:600;font-size:14.5px}.orqaga::before{content:"";display:inline-block;width:8px;height:8px;border-left:2px solid;border-bottom:2px solid;rotate:45deg;margin-right:9px}
+  #savat h2{margin-top:18px}#savat h3{font-size:16px;font-weight:600;margin:26px 18px 12px}
+  #savatRoyxat{padding:0 16px}.qator{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid var(--chiziq)}
+  .qator .belgi{flex:0 0 66px;border-radius:17px}.qator .n{flex:1;min-width:0;font-weight:600;font-size:15.5px;line-height:1.3}.qator small{display:block;color:var(--oltin);font-size:14.5px;margin-top:3px}
+  .olch{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:-2px}.olch em{font-style:normal;font-size:13.5px;color:var(--xira);margin-right:2px}
+  .olch button{min-width:44px;height:40px;padding:0 13px;border-radius:13px;background:var(--karta2);color:var(--matn);font:600 14.5px Onest;border:1.5px solid transparent}.olch button.faol{background:var(--oltin);color:var(--qora)}
+  .olch.xatoli button{border-color:#ff6b5e}.qator:has(.olch){flex-wrap:wrap}
+  .qator .son{height:40px;background:var(--karta2);color:var(--matn);box-shadow:none}.qator .son button{height:40px;width:36px}
+  #qoshimcha .k{flex-basis:138px}#qoshimcha .belgi{aspect-ratio:1}#qoshimcha b{font-size:14.5px}#qoshimcha .son{top:86px;right:7px}
+  .blok{margin:26px 16px 0;padding:20px 16px;border-radius:26px;background:var(--karta)}
+  .qadam{font-size:17px;font-weight:600;margin-bottom:12px}
+  .tanlov{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .tanlov button{padding:14px 4px 12px;border-radius:18px;background:var(--karta2);font-size:13.5px;font-weight:500;color:var(--xira);display:flex;flex-direction:column;align-items:center;gap:7px;border:1.5px solid transparent;transition:.2s}
+  .tanlov button.faol{border-color:var(--oltin);color:var(--matn)}.tanlov .faol svg{color:var(--oltin)}
+  label{display:block;font-size:13.5px;font-weight:500;color:var(--xira);margin:15px 2px 7px}
+  .izohcha{font-size:13px;line-height:1.45;color:var(--xira);margin-top:7px}
+  #dokonM{padding:15px;margin-top:14px;border-radius:18px;background:var(--karta2);line-height:1.4}#t_dokonM{font-size:13px;color:var(--xira)}#dokonMatn{font-weight:600;margin-top:3px}
+  #xarita{display:inline-block;margin-top:10px;color:var(--oltin);font-weight:600;text-underline-offset:3px}
+  .xato{display:none;color:var(--qizil);font-size:14px;font-weight:500;margin-top:12px}
+  .jami>div:not(.tolovT){display:flex;justify-content:space-between;font-size:15px;color:var(--xira);margin-bottom:9px;font-variant-numeric:tabular-nums}
+  .jami .katta{color:var(--matn)!important;font-size:21px!important;font-weight:600;margin:12px 0 18px!important}.jami p{color:var(--qizil);font-size:14px;margin-bottom:12px}
+  .tolovT{display:grid;gap:10px}.tolovT button{min-height:66px;border-radius:22px;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-weight:600;font-size:16px}
+  .tolovT button>span:last-child{white-space:nowrap}.tolovT small{display:block;font-weight:500;font-size:13px;opacity:.78;margin-top:2px}
+  .naqdT{background:var(--oltin);color:var(--qora)}.onlaynT{background:var(--karta2)}.tolovT button:disabled{opacity:.5}
 
-  /* ---------- xabar oynasi ---------- */
-  #parda{position:fixed;inset:0;background:rgba(6,12,30,.55);backdrop-filter:blur(3px);display:none;z-index:19}
-  #xabar{position:fixed;left:22px;right:22px;top:50%;transform:translateY(-50%);background:var(--karta);color:var(--matn);padding:26px 20px 20px;border-radius:26px;text-align:center;font-size:14.5px;
-    display:none;z-index:20;line-height:1.55;box-shadow:0 24px 60px rgba(0,0,0,.4);border:1px solid var(--oltin)}
-  #xabar .medal{width:66px;height:66px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--lojuvard);
-    background:radial-gradient(circle at 35% 30%,#FFF8E4,#F1DDA6 60%,#D9B566);box-shadow:0 0 0 4px rgba(200,162,74,.22)}
-  #xabar b.sar{display:block;font-family:"Playfair Display",Georgia,serif;font-size:21px;margin-bottom:6px}
-  #xabar button{margin-top:16px;border:none;border-radius:14px;padding:12px 28px;font-weight:800;font-size:14.5px;color:var(--tun);background:linear-gradient(135deg,var(--oltin2),var(--oltin))}
-  #topilmadi{display:none;text-align:center;color:var(--xira);padding:40px 20px;font-weight:700}
-  #topilmadi i{display:block;font-size:44px;font-style:normal;margin-bottom:8px}
-  .versiya{text-align:center;color:var(--xira);opacity:.6;font-size:11px;padding:20px 0 0;letter-spacing:1px}
+  /* ---------- tarix va xabar ---------- */
+  #tarixRoyxat{padding:0 16px;display:grid;gap:12px}.tk{background:var(--karta);border-radius:22px;padding:16px}
+  .ust,.past{display:flex;justify-content:space-between;align-items:center;gap:10px}.ust{font-weight:600}.ust small{font-weight:400;color:var(--xira);margin-left:9px}
+  .hb{font-size:13px;padding:6px 11px;border-radius:14px;background:var(--karta2);color:var(--oltin)}.hb.x{color:var(--qizil)}.hb.b,.hb.t{color:#8fe0a4}
+  .tt{font-size:14.5px;line-height:1.45;color:var(--xira);margin:10px 0 13px}.past button{height:42px;padding:0 17px;border-radius:21px;background:var(--oltin);color:var(--qora);font-weight:600;font-size:14px}
+  #parda{display:none;position:fixed;inset:0;background:#0a0604cc;z-index:40}
+  #xabar{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,390px);background:var(--karta);border-radius:28px;padding:28px 24px 22px;text-align:center;z-index:41;line-height:1.5;font-size:15px;color:var(--xira)}
+  .medal{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:var(--oltin);position:relative}.medal::after{content:"";position:absolute;left:19px;top:19px;width:20px;height:11px;border-left:3px solid var(--qora);border-bottom:3px solid var(--qora);rotate:-45deg}
+  .sar{display:block;font:700 27px/1.1 Cormorant,serif;color:var(--matn);margin-bottom:8px}#xabar button{margin-top:18px;width:100%;height:52px;border-radius:26px;background:var(--oltin);color:var(--qora);font-weight:600;font-size:16px}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  #tugma{white-space:nowrap}.tepa h1{text-wrap:balance}
+  @media(max-width:374px){.tepa h1{font-size:19px}.pastki button{font-size:15px;padding-right:18px}#tugmaChap{gap:9px}}
+  @media(max-height:700px){.halqa,.laganQ{width:min(74vw,39svh);top:62%}#bug{width:min(70vw,37svh);top:56%}.soz{top:4px}.nuqtalar{padding-bottom:30px}.vpast{padding-top:8px}}
+
+  /* ---------- yorqin ranglar ---------- */
+  #vitrina{--oltin:#ffd04a;--qora:#3b1204;--xira:#ffffffd0;color:#fff}
+  .soz{color:#fff3cf}.holat{color:#ffffffe6}.vmatn p{color:#ffffffeb}.halqa{border-color:#ffffff66}
+  .pastki{background:linear-gradient(transparent,var(--tun) 60%)}.tutqich{background:var(--chiziq)}.versiya{color:var(--xira)}input::placeholder,textarea::placeholder{color:var(--xira)}
+  #yopiq{background:var(--karta2)}
+  body.r1{--tun:#fff5e4;--karta:#ffffff;--karta2:#fdebd0;--matn:#3a1410;--xira:#85594a;--chiziq:#f1d9b8;--oltin:#d01f2d;--qora:#ffffff;--qizil:#c21a10}
+  body.r2{--tun:#00696b;--karta:#0a7f80;--karta2:#1a9391;--matn:#ffffff;--xira:#d3f1ec;--chiziq:#2c9c98;--oltin:#ffd04a;--qora:#073b3c;--qizil:#ffd9c9}
+  body.r3{--tun:#a3142a;--karta:#b92338;--karta2:#c93a4c;--matn:#ffffff;--xira:#ffdcd8;--chiziq:#cf4d5c;--oltin:#ffd04a;--qora:#4d0711;--qizil:#ffe08a}
+  body.r4{--tun:#f6eee2;--karta:#ffffff;--karta2:#efe2cf;--matn:#2f1d12;--xira:#7a5f49;--chiziq:#e2d0b6;--oltin:#96461c;--qora:#ffffff;--qizil:#b3261e}
+  :is(.r1,.r4) .hb.b,:is(.r1,.r4) .hb.t{color:#1c7a3a}:is(.r1,.r4) .qidir-quti input{border-color:var(--chiziq)}:is(.r1,.r4) #parda{background:#3a1410b3}
+  body.r1 .son .qosh,body.r1 .son{box-shadow:0 5px 14px #d01f2d40}
+  .versiya small{display:block;margin-top:5px;font-size:11.5px;opacity:.85}.versiya a{color:inherit}
+  /* ---------- filmli bosh ekran ---------- */
+  #film{position:absolute;inset:0;z-index:0;overflow:hidden;transition:opacity .32s}#vitrina.ket #film{opacity:0}
+  #film img,#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  #film video{opacity:0;transition:opacity .3s}#film video.yur{opacity:1}
+  #film::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--f2) 82%,transparent) 80%,var(--f2) 97%)}
+  .toliq #film::after{background:linear-gradient(color-mix(in srgb,var(--f2) 88%,transparent),color-mix(in srgb,var(--f2) 45%,transparent) 20%,transparent 34%,transparent 52%,color-mix(in srgb,var(--f2) 88%,transparent) 76%,var(--f2) 95%)}
+  .filmli .laganQ,.filmli .halqa,.filmli .mas{display:none}
+  .toliq .vmatn,.toliq .holat,.toliq .soz{text-shadow:0 2px 14px #0007}
+  .filmli .vmatn{text-shadow:0 1px 3px #0008,0 2px 16px #0009}
+  #film .bosh{opacity:0;transition:opacity .4s}#film.kutar .bosh{opacity:1}#film.kutar img:not(.bosh){opacity:0}
 </style>
 </head>
-<body>
+<body class="r2">
+<script>{const r=new URLSearchParams(location.search).get("rang"); if (/^[1-4]$/.test(r)) document.body.className = "r" + r;}</script>
 <div id="menyu">
-  <header>
-    <div class="bosh">
-      <div class="logo" id="logo">MQ</div>
-      <div class="nom">
-        <small id="t_xush"></small>
-        <h1 id="nomi">…</h1>
-        <div class="chiplar"><span class="chip" id="holatChip"><span class="nuqta"></span><span id="holatMatn"></span></span><span class="chip" id="vaqtChip"></span><span class="chip" id="manzilChip" style="display:none;cursor:pointer"></span></div>
-      </div>
-      <button id="tarixTugma" onclick="ekran('tarix')" style="display:none">📋</button>
+  <header id="vitrina" class="filmli">
+    <div id="film" aria-hidden="true"></div>
+    <div class="tepa">
+      <h1 id="nomi">…</h1>
+      <button id="tarixTugma" onclick="ekran('tarix')" style="display:none" aria-label="Buyurtmalarim"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
       <button id="tilTugma" onclick="tilAlmash()">RU</button>
     </div>
+    <div class="holat"><span id="holatChip"><span class="nuqta"></span><span id="holatMatn"></span></span><span id="manzilChip" style="display:none"></span><span id="stolChip" style="display:none"></span></div>
+    <span id="t_xush" hidden></span>
+    <div class="sahna" id="sahna">
+      <div class="soz" id="soz" aria-hidden="true"></div>
+      <div class="halqa"></div>
+      <div class="mas orqa" id="masOrqa"></div>
+      <div class="laganQ"><img class="lagan" id="lagan" alt=""></div>
+      <canvas id="bug"></canvas>
+      <div class="mas old" id="masOld"></div>
+    </div>
+    <div class="vmatn" id="vmatn"><h2 id="vnom"></h2><p id="vtavsif"></p></div>
+    <div class="vpast"><span class="vnarx" id="vnarx"></span><div class="son" id="vson"></div></div>
+    <div class="nuqtalar" id="nuqtalar"></div>
   </header>
+
+  <main id="varaq"><div class="tutqich"></div>
   <div class="qidir-quti">
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="qidiruv" type="search" oninput="qidir()">
   </div>
   <div id="yopiq"></div>
-  <div class="afzal" id="afzal"></div>
   <nav id="tablar"></nav>
   <div id="royxat"></div>
-  <div id="topilmadi"><i>🤷</i><span id="topilmadiMatn"></span></div>
-  <div class="versiya">✦ BUYURTMA.UZ ✦</div>
+  <div id="topilmadi"><span id="topilmadiMatn"></span></div>
+  <div class="versiya">Buyurtma.uz<br><small id="suratIzoh"></small></div>
+  </main>
 </div>
 
 <div id="savat">
@@ -240,17 +218,20 @@
   <div class="blok">
     <div class="qadam" data-n="1" id="t_qanday"></div>
     <div class="tanlov" id="turlar">
-      <button data-t="yetkaz"></button><button data-t="olib"></button>
+      <button data-t="zal"></button><button data-t="olib"></button><button data-t="yetkaz"></button>
     </div>
+    <div id="stolQ" style="display:none"><label id="t_stol"></label>
+      <input id="stolN" type="number" inputmode="numeric" min="1" max="500">
+      <div class="izohcha" id="t_stolI"></div></div>
     <div class="qadam" data-n="2" id="t_malumot" style="margin-top:18px"></div>
     <label id="t_ism"></label><input id="ism" autocomplete="given-name">
     <label id="t_tel"></label><input id="tel" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
     <div id="manzilQ" style="display:none"><label id="t_manzil"></label><input id="manzil"></div>
-    <div id="dokonM" style="display:none;background:var(--karta);border:1.5px solid var(--chiziq);border-radius:16px;padding:12px 14px;margin:4px 0 10px">
-      <div style="font-size:12px;font-weight:800;color:var(--xira)" id="t_dokonM"></div>
-      <div style="font-weight:800;margin-top:4px" id="dokonMatn"></div>
+    <div id="dokonM" style="display:none">
+      <div id="t_dokonM"></div>
+      <div id="dokonMatn"></div>
       <div class="izohcha" id="dokonMol"></div>
-      <a id="xarita" href="#" style="display:inline-block;margin-top:8px;font-weight:800;color:var(--matn);text-decoration:none;border:1.5px solid var(--chiziq);border-radius:12px;padding:7px 12px"></a>
+      <a id="xarita" href="#"></a>
     </div>
     <label id="t_izoh"></label><textarea id="izoh" rows="2"></textarea>
     <div class="xato" id="xato"></div>
@@ -271,47 +252,51 @@
 
 <script>
 const T = {
-  uz: {xush: "Xush kelibsiz", qidir: "Mahsulot qidirish…", top: "Eng ko'p sotilgan", hit: "★ HIT", bosh: "Savat hozircha bo'sh", savatN: "Savatni ko'rish",
-       ber: "Buyurtma berish", orqaga: "← Katalog", savat: "Savatingiz", qosh: "Bunga mos keladi",
+  uz: {xush: "Xush kelibsiz", qidir: "Taom qidirish…", top: "Eng ko'p sotilgan", hit: "HIT", bosh: "Savat hozircha bo'sh", savatN: "Savatni ko'rish",
+       ber: "Buyurtma berish", orqaga: "Menyu", savat: "Savatingiz", qosh: "Buni ham qo'shasizmi?",
        qanday: "Qanday olasiz?", malumot: "Ma'lumotlaringiz",
-       zal: "🏬 Do'konda", olib: "🛍 Do'kondan olaman", yetkaz: "🚗 Yetkazish", ism: "Ismingiz", ismP: "Masalan: Aziz",
-       tel: "Telefon raqamingiz", manzil: "📍 Manzilingiz", manzilP: "Masalan: Chilonzor 5, 12-uy",
-       izoh: "Izoh (ixtiyoriy)", izohP: "Masalan: sovg'a qilib o'rang", qoshB: "Qo'shish", tugagan: "Tugagan",
-       taomlar: "Mahsulotlar", yetkN: "Yetkazish", jami: "Jami", tolov: "💵 To'lov naqd yoki karta orqali — olganda",
-       eIsm: "Ismingizni yozing", eTel: "Telefon raqamini to'liq yozing: 90 123 45 67", eManzil: "Manzilingizni yozing",
-       topilmadi: "Hech narsa topilmadi", yopiq: v => `🌙 Hozir yopiqmiz. ${v} da ochilamiz — menyuni ko'rib turishingiz mumkin.`,
-       yopiqB: "🌙 Hozir yopiq", ochiq: v => `Ochiq · ${v} gacha`, yopiqC: v => `Yopiq · ${v} da ochiladi`, ishv: (a, b) => `🕘 ${a}–${b}`, som: "so'm",
-       afzal: [["🛵", "Yetkazish", d => d], ["🔄", "Almashtirish", () => "14 kun ichida"], ["📏", "O'lcham", () => "S dan XXL gacha"]],
-       ok: "Yaxshi", hozirT: "Hozir to'lash", hozirI: "Click · Payme — Telegram ichida", tezkunda: "tez kunda",
+       zal: "Oshxonada", olib: "Olib ketish", yetkaz: "Yetkazish", ism: "Ismingiz", ismP: "Masalan: Aziz",
+       tel: "Telefon raqamingiz", manzil: "Yetkazish manzili", manzilP: "Ko'cha, uy, mo'ljal",
+       izoh: "Izoh (ixtiyoriy)", izohP: "Masalan: achchiq bo'lmasin", qoshB: "Qo'shish", tugagan: "Tugagan",
+       taomlar: "Taomlar", yetkN: "Yetkazish", jami: "Jami", tolov: "To'lov naqd yoki karta orqali — taomni olganda",
+       eIsm: "Ismingizni yozing", eTel: "Telefon raqamini to'liq yozing: 90 123 45 67", eManzil: "Yetkazish manzilini yozing",
+       topilmadi: "Hech narsa topilmadi", yopiq: v => `Hozir yopiqmiz. ${v} da ochilamiz — menyuni ko'rib turishingiz mumkin.`,
+       yopiqB: "Hozir yopiq", kun: "24 soat ochiq", ochiq: v => `Ochiq · ${v} gacha`, yopiqC: v => `Yopiq · ${v} da ochiladi`, ishv: (a, b) => `${a}–${b}`, som: "so'm",
+              ok: "Yaxshi", hozirT: "Hozir to'lash", hozirI: "Click · Payme — Telegram ichida", tezkunda: "tez kunda",
        olgachT: "Olgandan keyin to'lash", olgachI: "naqd yoki karta orqali",
-       tarix: "Buyurtmalarim", tarixI: "Holat o'zgarishlari botda xabar bo'lib keladi", yana: "🔁 Yana buyurtma",
-       hol: {y: "🆕 Yangi", q: "✅ Qabul qilindi", p: "👨‍🍳 Tayyorlanmoqda", t: "🔔 Tayyor", b: "✔️ Berildi", x: "❌ Bekor", o: "⏳ To'lanmagan"}, stol: "🪑 Stol raqamingiz", stolP: "Masalan: 5", stolI: "Bo'sh qolsa — tayyor bo'lganda xabar beramiz, kassadan olasiz.",
-       eStol: "Stol raqamini to'g'ri yozing (1–500)", tolovS: "To'lov usuli", naqd: "💵 Olganda (naqd/karta)", onlayn: "💳 Hozir onlayn",
-       tolashga: "💳 To'lovga o'tish", tolovOn: "💳 Onlayn to'lov — Click / Payme, Telegram ichida xavfsiz",
+       tarix: "Buyurtmalarim", tarixI: "Holat o'zgarishlari botda xabar bo'lib keladi", yana: "Yana buyurtma",
+       hol: {y: "Yangi", q: "Qabul qilindi", p: "Tayyorlanmoqda", t: "Tayyor", b: "Berildi", x: "Bekor", o: "To'lanmagan"}, stol: "Stol raqamingiz", stolP: "Masalan: 5", stolI: "Bo'sh qolsa — tayyor bo'lganda xabar beramiz, kassadan olasiz.",
+       eStol: "Stol raqamini to'g'ri yozing (1–500)", tolovS: "To'lov usuli", naqd: "Olganda (naqd/karta)", onlayn: "Hozir onlayn",
+       tolashga: "To'lovga o'tish", tolovOn: "Onlayn to'lov — Click / Payme, Telegram ichida xavfsiz",
        namunaS: "Namuna rejimi", namuna: "Telegram ichida bu buyurtma botga yuboriladi: mijozga raqam, navbat va kutish vaqti keladi.",
-       tugmadanS: "Menyuni tugma orqali oching", tugmadan: "Buyurtma berish uchun menyuni bot pastidagi <b>«👗 Do'kon namunasi»</b> tugmasi orqali oching."},
-  ru: {xush: "Добро пожаловать", qidir: "Поиск товаров…", top: "Хиты продаж", hit: "★ ХИТ", bosh: "Корзина пока пуста", savatN: "Перейти в корзину",
-       ber: "Оформить заказ", orqaga: "← Меню", savat: "Ваша корзина", qosh: "Добавить к заказу?",
+       tugmadanS: "Menyuni tugma orqali oching", tugmadan: "Buyurtma berish uchun menyuni bot pastidagi <b>«Menyu ochish»</b> tugmasi orqali oching."},
+  ru: {xush: "Добро пожаловать", qidir: "Поиск блюд…", top: "Хиты продаж", hit: "ХИТ", bosh: "Корзина пока пуста", savatN: "Перейти в корзину",
+       ber: "Оформить заказ", orqaga: "Меню", savat: "Ваша корзина", qosh: "Добавить к заказу?",
        qanday: "Как получите?", malumot: "Ваши данные",
-       zal: "🏬 В магазине", olib: "🛍 Заберу сам", yetkaz: "🚗 Доставка", ism: "Ваше имя", ismP: "Например: Азиз",
-       tel: "Номер телефона", manzil: "📍 Ваш адрес", manzilP: "Улица, дом, ориентир",
+       zal: "В зале", olib: "Самовывоз", yetkaz: "Доставка", ism: "Ваше имя", ismP: "Например: Азиз",
+       tel: "Номер телефона", manzil: "Адрес доставки", manzilP: "Улица, дом, ориентир",
        izoh: "Комментарий (необязательно)", izohP: "Например: не острое", qoshB: "Добавить", tugagan: "Закончилось",
-       taomlar: "Товары", yetkN: "Доставка", jami: "Итого", tolov: "💵 Оплата наличными или картой — при получении",
+       taomlar: "Блюда", yetkN: "Доставка", jami: "Итого", tolov: "Оплата наличными или картой — при получении",
        eIsm: "Укажите имя", eTel: "Укажите номер полностью: 90 123 45 67", eManzil: "Укажите адрес доставки",
-       topilmadi: "Ничего не найдено", yopiq: v => `🌙 Сейчас закрыто. Откроемся в ${v} — меню можно посмотреть.`,
-       yopiqB: "🌙 Сейчас закрыто", ochiq: v => `Открыто · до ${v}`, yopiqC: v => `Закрыто · откроется в ${v}`, ishv: (a, b) => `🕘 ${a}–${b}`, som: "сум",
-       afzal: [["🛵", "Доставка", d => d], ["⏱", "Быстро", (d, k) => `~${k} мин`], ["🔔", "Готово —", () => "сообщим"]],
-       ok: "Хорошо", hozirT: "Оплатить сейчас", hozirI: "Click · Payme — в Telegram", tezkunda: "скоро",
+       topilmadi: "Ничего не найдено", yopiq: v => `Сейчас закрыто. Откроемся в ${v} — меню можно посмотреть.`,
+       yopiqB: "Сейчас закрыто", kun: "Открыто 24 часа", ochiq: v => `Открыто · до ${v}`, yopiqC: v => `Закрыто · откроется в ${v}`, ishv: (a, b) => `${a}–${b}`, som: "сум",
+              ok: "Хорошо", hozirT: "Оплатить сейчас", hozirI: "Click · Payme — в Telegram", tezkunda: "скоро",
        olgachT: "Оплатить при получении", olgachI: "наличными или картой",
-       tarix: "Мои заказы", tarixI: "Изменения статуса приходят сообщением в боте", yana: "🔁 Повторить",
-       hol: {y: "🆕 Новый", q: "✅ Принят", p: "👨‍🍳 Готовится", t: "🔔 Готов", b: "✔️ Выдан", x: "❌ Отменён", o: "⏳ Не оплачен"}, stol: "🪑 Номер стола", stolP: "Например: 5", stolI: "Если не указать — сообщим о готовности, заберёте на кассе.",
-       eStol: "Укажите номер стола (1–500)", tolovS: "Способ оплаты", naqd: "💵 При получении", onlayn: "💳 Онлайн сейчас",
-       tolashga: "💳 Перейти к оплате", tolovOn: "💳 Онлайн-оплата — Click / Payme, безопасно в Telegram",
+       tarix: "Мои заказы", tarixI: "Изменения статуса приходят сообщением в боте", yana: "Повторить",
+       hol: {y: "Новый", q: "Принят", p: "Готовится", t: "Готов", b: "Выдан", x: "Отменён", o: "Не оплачен"}, stol: "Номер стола", stolP: "Например: 5", stolI: "Если не указать — сообщим о готовности, заберёте на кассе.",
+       eStol: "Укажите номер стола (1–500)", tolovS: "Способ оплаты", naqd: "При получении", onlayn: "Онлайн сейчас",
+       tolashga: "Перейти к оплате", tolovOn: "Онлайн-оплата — Click / Payme, безопасно в Telegram",
        namunaS: "Демо-режим", namuna: "В Telegram заказ уйдёт в бот: клиент получит номер, очередь и время ожидания.",
-       tugmadanS: "Откройте меню кнопкой", tugmadan: "Чтобы оформить заказ, откройте меню кнопкой <b>«👗 Do'kon namunasi»</b> внизу чата бота."}
+       tugmadanS: "Откройте меню кнопкой", tugmadan: "Чтобы оформить заказ, откройте меню кнопкой <b>«Menyu ochish»</b> внизу чата бота."}
 };
-const RANG = {erkak: "#DCE5F3", ayol: "#F3DDD3", bola: "#DDEBD8", poyabzal: "#F3E3BF", aksessuar: "#EDE3F5", birinchi: "#F6E7CF", milliy: "#F3DDD3", ikkinchi: "#F5EBC8", salat: "#DDEBD8", non: "#F3E3BF", ichimlik: "#DCE5F3", top: "#F6E7CF"};
-const RANG_QORA = {birinchi: "#3A2C1C", milliy: "#3E2422", ikkinchi: "#3B3419", salat: "#1D3426", non: "#3B3215", ichimlik: "#1B2D4D", top: "#3A2C1C"};
+
+// menu.json da "soha": "dokon" bo'lsa: do'kon so'zlari, stol yo'q
+const DOKON_T = {
+  uz: {orqaga: "Katalog", qidir: "Mahsulot qidirish…", izohP: "Masalan: qora rangi bo'lsin", taomlar: "Mahsulotlar", tolov: "To'lov naqd yoki karta orqali, mahsulotni olganda",
+       olib: "Do'kondan olib ketish", hol: {y: "Yangi", q: "Qabul qilindi", p: "Yig'ilmoqda", t: "Tayyor", b: "Berildi", x: "Bekor", o: "To'lanmagan"}},
+  ru: {orqaga: "Каталог", qidir: "Поиск товаров…", izohP: "Например: чёрный цвет", taomlar: "Товары", olib: "Самовывоз",
+       hol: {y: "Новый", q: "Принят", p: "Собирается", t: "Готов", b: "Выдан", x: "Отменён", o: "Не оплачен"}}};
+T.uz.olch = "O'lcham:"; T.uz.eOlch = "O'lchamni tanlang"; T.ru.olch = "Размер:"; T.ru.eOlch = "Выберите размер";
 
 const tg = window.Telegram && Telegram.WebApp ? Telegram.WebApp : null;
 // Pastki tugmadan ochilganda initData bo'sh bo'ladi, lekin platform ma'lum bo'ladi
@@ -319,8 +304,7 @@ const ichida = !!(tg && ((tg.platform && tg.platform !== "unknown") || window.Te
   /tgWebApp/.test(location.hash) || /tgWebApp/.test(sessionStorage.getItem("__telegram__initParams") || "")));
 const sendDataMumkin = ichida && !tg.initData;
 const qora = !!(tg && tg.colorScheme === "dark");
-if (qora) document.body.classList.add("qora");
-if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#0B1A3D"); tg.setBackgroundColor(qora ? "#0A1430" : "#FBF6EC"); } catch (e) {} }
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#5a1e06"); tg.setBackgroundColor("#00696b"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {} }
 
 const Q = new URLSearchParams(location.search);
 const ids = k => (Q.get(k) || "").split(",").filter(Boolean).map(Number);
@@ -330,11 +314,11 @@ let tolov = "naqd";
 // Buyurtmalar tarixi: bot havolaga qo'shadi -> h=id~sana~holat~jami~6x1,12x2|...
 const TARIX = (Q.get("h") || "").split("|").map(x => x.split("~")).filter(a => a.length === 5 && /^\d+$/.test(a[0]))
   .map(([id, v, h, j, t]) => ({id, v, h, j: +j, t: t.split(",").map(z => z.split("x").map(Number)).filter(z => z.length === 2 && z[1] > 0)}));
-const STOL = 0;
+const STOL = /^\d{1,3}$/.test(Q.get("stol") || "") ? +Q.get("stol") : 0;
 let til = localStorage.getItem("til") || Q.get("til") ||
   (((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) ||
     navigator.language || "").slice(0, 2) === "ru" ? "ru" : "uz");
-let M, TAOM = {}, savat = {}, tur = "yetkaz", joriy = "menyu", TOP = [];
+let M, TAOM = {}, savat = {}, OLCH = {}, tur = "zal", joriy = "menyu", TOP = [];
 const L = () => T[til];
 const nom = o => (til === "ru" && o.nom_ru) || o.nom;
 const tavsif = o => (til === "ru" && o.tavsif_ru) || o.tavsif;
@@ -343,71 +327,77 @@ const som = n => raqam(n) + " " + L().som;
 const $ = id => document.getElementById(id);
 const titra = (t = "light") => { try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(t); } catch (e) {} };
 
+const KUN = () => M.ochiladi === "00:00" && M.yopiladi === "24:00"; // kechayu kunduz
 function ochiqmi() {
+  if (KUN()) return true;
   const v = new Intl.DateTimeFormat("en-GB", {timeZone: "Asia/Tashkent", hour: "2-digit", minute: "2-digit", hour12: false}).format(new Date());
   return v >= M.ochiladi && v < M.yopiladi;
 }
 
-fetch("katalog.json?v=" + Date.now()).then(r => r.json()).then(d => {
+const menyuOl = k => fetch("menu.json?v=" + Date.now()).then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(e => { if (k <= 0) throw e; return new Promise(r => setTimeout(r, 1200)).then(() => menyuOl(k - 1)); });
+menyuOl(8).then(d => {
   M = d;
+  if (d.soha === "dokon") {
+    Object.assign(T.uz, DOKON_T.uz); Object.assign(T.ru, DOKON_T.ru);
+    document.querySelector('#turlar button[data-t="zal"]').remove(); $("turlar").style.gridTemplateColumns = "1fr 1fr";
+    document.querySelector('#turlar button[data-t="olib"]').click();
+  }
+  if (/^[1-4]$/.test(d.rang) && !Q.get("rang")) { document.body.className = "r" + d.rang; if (tg) try { tg.setBackgroundColor(getComputedStyle(document.body).getPropertyValue("--tun").trim()); } catch (e) {} }
+  if (d.surat_izoh) $("suratIzoh").innerHTML = d.surat_izoh;
+  (d.vitrina || []).forEach(v => { if (!v.film && v.surat) v.film = "rasm"; }); // egasi qo'ygan surat: videosiz to'liq ekran
   d.kategoriyalar.forEach(k => k.taomlar.forEach(t => { t.kat = k.id; TAOM[t.id] = t; }));
   TOP = (ids("top").length ? ids("top") : d.tavsiya_top || []).filter(id => TAOM[id]);
   qur();
 });
 
-function belgi(t, kat) {
-  const fon = (qora ? RANG_QORA : RANG)[kat || t.kat] || "var(--yumshoq)";
-  return `<div class="belgi" style="background:radial-gradient(circle at 50% 40%,${qora ? "rgba(255,255,255,.06)" : "#fff"} 0%,${fon} 70%)">${t.rasm ? `<img src="${t.rasm}" alt="">` : t.belgi || "🍽"}</div>`;
-}
+function belgi(t) { return t.rasm ? `<div class="belgi"><img src="${t.rasm}" alt="" loading="lazy" onload="this.style.opacity=1"></div>` : ""; }
+const toza = s => s.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").trim();
 function narxHTML(n) { return `${raqam(n)}<em>${L().som}</em>`; }
 
 function qur() {
   const nomi = nom({nom: M.nomi, nom_ru: M.nomi_ru});
   $("nomi").textContent = nomi;
   $("t_xush").textContent = L().xush;
-  $("logo").textContent = (M.nomi.replace(/[«»"]/g, "").match(/[A-ZА-ЯЁʻ'a-zа-яё]+/g) || ["B"]).slice(0, 2).map(s => s[0].toUpperCase()).join("");
+  const _l = (M.nomi.replace(/[«»"]/g, "").match(/[A-ZА-ЯЁʻ'a-zа-яё]+/g) || ["B"]).slice(0, 2).map(s => s[0].toUpperCase()).join("");
   const och = ochiqmi();
   $("holatChip").classList.toggle("yop", !och);
-  $("holatMatn").textContent = och ? L().ochiq(M.yopiladi) : L().yopiqC(M.ochiladi);
-  $("vaqtChip").textContent = L().ishv(M.ochiladi, M.yopiladi);
-  if (M.qisqa_manzil) { const c = $("manzilChip"); c.style.display = ""; c.textContent = "📍 " + ((til === "ru" && M.qisqa_manzil_ru) || M.qisqa_manzil); c.onclick = xaritaOch; }
+  $("holatMatn").textContent = och ? (KUN() ? L().kun : L().ochiq(M.yopiladi)) : L().yopiqC(M.ochiladi);
+  if (M.qisqa_manzil) { const c = $("manzilChip"); c.style.display = ""; c.textContent = ((til === "ru" && M.qisqa_manzil_ru) || M.qisqa_manzil); c.onclick = xaritaOch; }
+  if (STOL) { $("stolChip").style.display = ""; $("stolChip").textContent = til === "ru" ? `Стол ${STOL}` : `${STOL}-stol`; }
   $("tilTugma").textContent = til === "uz" ? "RU" : "UZ";
   $("qidiruv").placeholder = L().qidir;
   $("topilmadiMatn").textContent = L().topilmadi;
   $("yopiq").style.display = och ? "none" : "block";
   $("yopiq").textContent = L().yopiq(M.ochiladi);
-  $("afzal").innerHTML = L().afzal.map(([i, b, s]) =>
-    `<div><i>${i}</i><b>${b}</b><span>${s(som(M.yetkazish_narxi), M.min_kutish_daqiqa)}</span></div>`).join("");
 
   const tab = $("tablar"), roy = $("royxat");
   tab.innerHTML = ""; roy.innerHTML = "";
   const bolimlar = [];
-  if (TOP.length) bolimlar.push({id: "top", nom: "🔥 " + L().top, top: true});
-  M.kategoriyalar.forEach(k => bolimlar.push({id: k.id, nom: nom(k), taomlar: k.taomlar}));
+  if (TOP.length) bolimlar.push({id: "top", nom: L().top, top: true});
+  M.kategoriyalar.forEach(k => bolimlar.push({id: k.id, nom: toza(nom(k)), taomlar: k.taomlar}));
   bolimlar.forEach((k, i) => {
     const b = document.createElement("button");
     b.textContent = k.nom;
-    b.onclick = () => { const el = $("k_" + k.id); window.scrollTo({top: el.offsetTop - 62, behavior: "smooth"}); faolTab(i); titra(); };
+    b.onclick = () => { const el = $("k_" + k.id); window.scrollTo({top: el.getBoundingClientRect().top + scrollY - 66, behavior: "smooth"}); faolTab(i); titra(); };
     tab.appendChild(b);
     const s = document.createElement("section"); s.id = "k_" + k.id;
     const q = t => (t.nom + " " + (t.nom_ru || "")).toLowerCase();
     if (k.top) {
       s.innerHTML = `<h2>${k.nom}</h2><div class="top">` + TOP.map(id => {
         const t = TAOM[id];
-        return `<div class="k${STOP.has(id) ? " tugagan" : ""}" data-q="${q(t)}"><span class="hit">${L().hit}</span>${belgi(t)}
+        return `<div class="k${STOP.has(id) ? " tugagan" : ""}" data-q="${q(t)}">${belgi(t)}
           <b>${nom(t)}</b><span class="narx">${narxHTML(t.narx)}</span><div class="son s_${id}"></div></div>`;
       }).join("") + "</div>";
     } else {
-      s.innerHTML = `<h2>${k.nom}</h2>` + k.taomlar.map((t, j) => `
-        <div class="taom${STOP.has(t.id) ? " tugagan" : ""}" data-q="${q(t)}" style="animation-delay:${Math.min(j, 6) * 40}ms">${belgi(t)}
+      s.innerHTML = `<h2>${k.nom}</h2><div class="tur">` + [...k.taomlar].sort((a, b) => !a.rasm - !b.rasm).map((t, j, a) => `
+        <div class="taom${STOP.has(t.id) ? " tugagan" : ""}${t.rasm ? (!j && a.filter(z => z.rasm).length % 2 ? " keng" : "") : " matnli"}" data-q="${q(t)}" style="animation-delay:${Math.min(j, 6) * 40}ms">${belgi(t)}
         <div class="info"><b>${nom(t)}</b><small>${tavsif(t)}</small>
-        <div class="pastqator"><span class="narx">${narxHTML(t.narx)}</span><div class="son s_${t.id}"></div></div></div></div>`).join("");
+        <div class="pastqator"><span class="narx">${narxHTML(t.narx)}</span><div class="son s_${t.id}"></div></div></div></div>`).join("") + "</div>";
     }
     roy.appendChild(s);
   });
   document.querySelectorAll("#turlar button").forEach(b => {
-    const [i, ...r] = L()[b.dataset.t].split(" ");
-    b.innerHTML = `<i>${i}</i>${r.join(" ")}`;
+    b.innerHTML = BELGI[b.dataset.t] + `<span>${L()[b.dataset.t]}</span>`;
   });
   $("t_orqaga").textContent = L().orqaga; $("t_savat").textContent = L().savat; $("t_qosh").textContent = L().qosh;
   $("t_qanday").textContent = L().qanday; $("t_malumot").textContent = L().malumot;
@@ -415,19 +405,21 @@ function qur() {
   $("t_manzil").textContent = L().manzil; $("manzil").placeholder = L().manzilP;
   if (M) {
     const ru = til === "ru";
-    $("t_dokonM").textContent = ru ? "📍 Адрес самовывоза" : "📍 Olib ketish manzili";
+    $("t_dokonM").textContent = ru ? "Адрес самовывоза" : "Olib ketish manzili";
     $("dokonMatn").textContent = (ru && M.manzil_ru) || M.manzil || "";
     $("dokonMol").textContent = (ru && M.moljal_ru) || M.moljal || "";
     const x = $("xarita");
     if (M.lat && M.lon) {
-      x.textContent = ru ? "🗺 Открыть на карте" : "🗺 Xaritada ochish"; x.href = xaritaUrl(); x.target = "_blank"; x.style.display = "inline-block";
+      x.textContent = ru ? "Открыть на карте" : "Xaritada ochish"; x.href = xaritaUrl(); x.target = "_blank"; x.style.display = "inline-block";
       x.onclick = e => { e.preventDefault(); xaritaOch(); };
     } else x.style.display = "none";
   }
   $("t_izoh").textContent = L().izoh; $("izoh").placeholder = L().izohP;
+  $("t_stol").textContent = L().stol; $("stolN").placeholder = L().stolP; $("t_stolI").textContent = L().stolI;
+  $("stolQ").style.display = tur === "zal" && !STOL ? "block" : "none";
   $("tarixTugma").style.display = TARIX.length ? "" : "none";
   $("t_orqaga2").textContent = L().orqaga; $("t_tarix").textContent = L().tarix; $("t_tarixI").textContent = L().tarixI;
-  faolTab(0); qidir(); chiz();
+  vitrinaQur(); faolTab(0); qidir(); chiz();
   const obs = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) faolTab(bolimlar.findIndex(k => "k_" + k.id === e.target.id));
   }), {rootMargin: "-45% 0px -50% 0px"});
@@ -438,7 +430,7 @@ function tilAlmash() { til = til === "uz" ? "ru" : "uz"; localStorage.setItem("t
 function faolTab(i) {
   const bs = document.querySelectorAll("nav button");
   bs.forEach((b, j) => b.classList.toggle("faol", i === j));
-  if (bs[i]) bs[i].scrollIntoView({inline: "center", block: "nearest", behavior: "smooth"});
+  if (bs[i]) $("tablar").scrollTo({left: bs[i].offsetLeft - (innerWidth - bs[i].offsetWidth) / 2, behavior: "smooth"});
 }
 function qidir() {
   const q = $("qidiruv").value.trim().toLowerCase();
@@ -451,9 +443,100 @@ function qidir() {
     if (!top) jami += kor;
   });
   $("tablar").style.display = q ? "none" : "flex";
-  $("afzal").style.display = q ? "none" : "grid";
   $("topilmadi").style.display = jami ? "none" : "block";
 }
+// ---------- vitrina: aylanadigan lagan, uchadigan masalliqlar ----------
+const CH = p => `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const BELGI = {zal: CH('<path d="M4 9h16M7 9v10M17 9v10M9 5h6"/>'), olib: CH('<path d="M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0"/>'), yetkaz: CH('<circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/><path d="M9 17h6l2-8h-3M4 13h7V8H5"/>')};
+// joylar: x,y (sahna foizi), o'lcham (vw), burilish, qatlam
+const JOY = [[12, 27, 21, -14, 0], [88, 34, 21, 24, 1], [9, 74, 23, 18, 1], [90, 79, 21, -20, 0], [94, 9, 13, 10, 0], [25, 91, 13, -30, 1]];
+let vi = 0, vqol = false, vband = false, vtaymer;
+const kamHarakat = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const aloqa = navigator.connection || {};
+const tejam = kamHarakat || aloqa.saveData || /2g/.test(aloqa.effectiveType || ""); // sekin internetda faqat surat
+const FILM = {};
+function filmOl(v) {
+  if (!v || !v.film || v.film === "rasm" || tejam) return null;
+  let x = FILM[v.id];
+  if (!x) {
+    x = FILM[v.id] = document.createElement("video");
+    x.muted = true; x.setAttribute("muted", ""); x.playsInline = true; x.setAttribute("playsinline", ""); x.preload = "auto"; x.loop = !!v.halqa; x.src = v.film;
+    x.onplaying = () => { clearTimeout(filmChiz.k); x.classList.add("yur"); setTimeout(() => { const b = document.querySelector("#film .bosh"); if (b && x.isConnected && !x.paused) b.remove(); }, 400); };
+    x.onended = () => { if (v.lagani) { $("film").classList.remove("kutar"); x.classList.remove("yur"); } }; // oxirida tiniq haqiqiy surat qoladi
+  }
+  return x;
+}
+function filmChiz(v, V) {
+  const q = $("film"); $("vitrina").classList.toggle("filmli", !!v.film); $("vitrina").classList.toggle("toliq", !!v.film && !v.lagani);
+  Object.values(FILM).forEach(x => { x.pause(); x.classList.remove("yur"); });
+  q.innerHTML = ""; if (!v.film) return;
+  const r = new Image(); r.src = v.surat; r.alt = ""; q.append(r);
+  const x = filmOl(v); clearTimeout(filmChiz.k); q.classList.toggle("kutar", !!(x && v.bosh)); // kutar: tayyor taom hali ko'rinmaydi, masalliqlar havoda
+  if (x && v.bosh) { const b = new Image(); b.src = v.bosh; b.alt = ""; b.className = "bosh"; q.append(b);
+    filmChiz.k = setTimeout(() => { x.pause(); q.classList.remove("kutar"); }, 5000); } // video kelmasa, tayyor taom surati chiqadi
+  if (x) { q.append(x); if (x.dataset.b) x.load(); x.dataset.b = 1; /* qayta kirilganda boshidan */ const p = x.play(); if (p) p.catch(() => {}); }
+  clearTimeout(filmChiz.t); filmChiz.t = setTimeout(() => filmOl(V[(vi + 1) % V.length]), 2500);
+}
+function vitrinaQur() {
+  const V = (M.vitrina || []).filter(v => TAOM[v.id]);
+  if (!V.length) { $("vitrina").classList.add("yoq"); return; }
+  if (!vitrinaQur.tayyor) {
+    vitrinaQur.tayyor = true;
+    V.forEach(v => { new Image().src = v.surat || v.lagan; if (v.bosh) new Image().src = v.bosh; });
+    addEventListener("scroll", () => { const x = FILM[V[vi].id]; if (!x || !x.loop) return; if (scrollY > 600) x.pause(); else if (x.paused && joriy === "menyu") x.play().catch(() => {}); }, {passive: true});
+    let x0 = null, y0 = 0;
+    const s = $("sahna");
+    s.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+    s.addEventListener("touchend", e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0, y = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(d) > 40 && Math.abs(d) > Math.abs(y)) { vqol = true; vitrinaOt(vi + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); } }, {passive: true});
+    s.addEventListener("click", e => { vqol = true; const o = e.clientX > innerWidth / 2 ? 1 : -1; vitrinaOt(vi + o, o); });
+    if (!kamHarakat) { vtaymer = setInterval(() => { if (!vqol && joriy === "menyu" && scrollY < 200 && !document.hidden) vitrinaOt(vi + 1, 1); }, 6800); bugYoq(); }
+  }
+  $("nuqtalar").innerHTML = V.map((v, i) => `<button aria-label="${nom(TAOM[v.id])}" onclick="vqol=true;vitrinaOt(${i},${i}>vi?1:-1)"></button>`).join("");
+  vitrinaChiz(V[vi], V);
+}
+function vitrinaChiz(v, V) {
+  const t = TAOM[v.id], h = $("vitrina"), z = $("soz");
+  h.style.setProperty("--f1", v.fon[0]); h.style.setProperty("--f2", v.fon[1]);
+  if (tg) try { tg.setHeaderColor(v.fon[1]); } catch (e) {}
+  z.textContent = (til === "ru" && v.soz_ru) || v.soz;
+  z.style.fontSize = "100px";
+  const sig = () => { z.style.fontSize = "100px"; const W = h.clientWidth, B = h.clientHeight, F = Math.max(B, W * 16 / 9);
+    const eng = !v.film ? 178 : v.lagani ? Math.max(42, (B / 2 - F * .03 - F * .25 - $("sahna").offsetTop - 12) / .8) : 96; // so'z laganga tegmasin
+    z.style.fontSize = Math.min(eng, 100 * (h.clientWidth - 36) / z.scrollWidth) + "px"; };
+  sig(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(sig);
+  filmChiz(v, V); if (v.lagan) $("lagan").src = v.lagan; $("lagan").alt = nom(t);
+  $("vnom").textContent = nom(t); $("vtavsif").textContent = tavsif(t); $("vnarx").innerHTML = narxHTML(t.narx);
+  $("vson").className = "son s_" + v.id;
+  $("masOrqa").innerHTML = ""; $("masOld").innerHTML = "";
+  (v.film ? [] : v.mas).forEach((n, i) => { const [x, y, o, r, q] = JOY[i];
+    $(q ? "masOld" : "masOrqa").insertAdjacentHTML("beforeend", `<span style="left:${x}%;top:${y}%;width:${o}%;--dx:${(x - 50) * 2.4}px;--dy:${(y - 50) * 2}px;--r:${r}deg;--k:${i * 45}ms;--t:${6 + i * .9}s"><img src="img/${n}.webp" alt=""></span>`); });
+  [...$("nuqtalar").children].forEach((b, i) => b.classList.toggle("faol", i === vi));
+}
+function vitrinaOt(n, yon) {
+  const V = (M.vitrina || []).filter(v => TAOM[v.id]); n = (n + V.length) % V.length;
+  if (vband || n === vi) return;
+  vband = true; titra();
+  const h = $("vitrina"); h.style.setProperty("--yon", yon); h.classList.add("ket");
+  setTimeout(() => { vi = n; h.classList.add("kel"); vitrinaChiz(V[vi], V); chiz(); const l = $("lagan");
+    const ochil = () => { void h.offsetWidth; h.classList.remove("ket", "kel"); setTimeout(() => { vband = false; }, 650); };
+    !V[vi].film && l.decode ? l.decode().then(ochil, ochil) : ochil(); }, kamHarakat ? 0 : 330);
+}
+function bugYoq() { // taom ustidagi yengil bug'
+  const c = $("bug"), x = c.getContext("2d"), P = [];
+  const sp = document.createElement("canvas"); sp.width = sp.height = 128; const s = sp.getContext("2d"), g = s.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, "rgba(255,244,228,.34)"); g.addColorStop(1, "rgba(255,244,228,0)"); s.fillStyle = g; s.fillRect(0, 0, 128, 128);
+  c.width = 300; c.height = 340;
+  for (let i = 0; i < 16; i++) P.push({u: i / 16, x: 95 + Math.random() * 110, f: Math.random() * 6});
+  let o = 0;
+  (function kadr(v) {
+    requestAnimationFrame(kadr); if (v - o < 33 || scrollY > 500 || joriy !== "menyu") return; o = v;
+    x.clearRect(0, 0, 300, 340); const j = M.vitrina[vi]; if (!j || j.id === 18 || (j.film && !j.lagani)) return; // salatdan bug' chiqmaydi
+    P.forEach(p => { p.u += .0034; if (p.u > 1) { p.u = 0; p.x = 95 + Math.random() * 110; }
+      const r = 34 + p.u * 62; x.globalAlpha = Math.sin(p.u * Math.PI) * .5; x.drawImage(sp, p.x + Math.sin(p.f + p.u * 5) * 17 - r, 235 - p.u * 215 - r, r * 2, r * 2); });
+  })(0);
+}
+
 function ozgar(id, d) {
   if (STOP.has(id)) return;
   savat[id] = Math.max(0, Math.min(50, (savat[id] || 0) + d));
@@ -467,7 +550,17 @@ function sonHTML(id) {
   const n = savat[id] || 0;
   if (STOP.has(+id)) return `<span class="tugagan-y">${L().tugagan}</span>`;
   return n ? `<button onclick="ozgar(${id},-1)">−</button><span>${n}</span><button onclick="ozgar(${id},1)">+</button>`
-           : `<button class="qosh" onclick="ozgar(${id},1)">+ ${L().qoshB}</button>`;
+           : `<button class="qosh" aria-label="${L().qoshB}" onclick="ozgar(${id},1)"><i>${L().qoshB}</i></button>`;
+}
+function olchHTML(id) {
+  const o = TAOM[id].olcham; if (!o || !o.length) return "";
+  const x = OLCH[id] = (OLCH[id] || []).filter(y => o.includes(y)).slice(0, savat[id]);
+  return `<div class="olch" id="olch_${id}"><em>${L().olch}</em>` + o.map((y, i) => `<button class="${x.includes(y) ? "faol" : ""}" onclick="olchTanla(${id},${i})">${y}</button>`).join("") + `</div>`;
+}
+function olchTanla(id, i) { // bitta dona: almashadi; bir nechta dona: shuncha xil o'lcham tanlanadi
+  const y = TAOM[id].olcham[i], x = OLCH[id] || (OLCH[id] = []), k = x.indexOf(y);
+  if (k >= 0) x.splice(k, 1); else { while (x.length >= savat[id]) x.shift(); x.push(y); }
+  titra(); $("xato").style.display = "none"; chiz();
 }
 function chiz() {
   if (!M) return;
@@ -480,20 +573,20 @@ function chiz() {
   const tug = $("tugma");
   if (joriy === "tarix") return;
   if (joriy === "menyu") {
-    tug.disabled = false; tug.classList.toggle("bosh", !n);
-    $("tugmaChap").innerHTML = n ? `<span class="badge">${n}</span>${L().savatN}` : `🛒 ${L().bosh}`;
+    tug.disabled = false; tug.classList.toggle("bosh", !n); document.body.classList.toggle("savatli", !!n);
+    $("tugmaChap").innerHTML = n ? `<span class="badge">${n}</span>${L().savatN}` : L().bosh;
     $("tugmaOng").textContent = n ? som(s) : "";
   } else {
     tug.classList.remove("bosh"); tug.disabled = yop;
-    $("tugmaChap").textContent = yop ? L().yopiqB : "✓ " + L().ber; $("tugmaOng").textContent = som(s + yetk);
+    $("tugmaChap").textContent = yop ? L().yopiqB : L().ber; $("tugmaOng").textContent = som(s + yetk);
     $("savatRoyxat").innerHTML = Object.keys(savat).map(id => `<div class="qator">${belgi(TAOM[id])}
       <div class="n">${nom(TAOM[id])}<small>${som(TAOM[id].narx * savat[id])}</small></div>
-      <div class="son">${sonHTML(id)}</div></div>`).join("");
+      <div class="son">${sonHTML(id)}</div>${olchHTML(id)}</div>`).join("");
     const qosh = (M.qoshimcha || []).filter(id => TAOM[id] && !savat[id] && !STOP.has(id));
     $("qoshimchaQ").style.display = qosh.length ? "block" : "none";
     $("qoshimcha").innerHTML = qosh.map(id => { const t = TAOM[id];
       return `<div class="k">${belgi(t)}<b>${nom(t)}</b><span class="narx">${narxHTML(t.narx)}</span><div class="son bosh-son">${sonHTML(id)}</div></div>`; }).join("");
-    $("qoshimcha").querySelectorAll(".belgi").forEach(b => { b.style.height = "78px"; b.style.fontSize = "40px"; });
+    $("qoshimcha").querySelectorAll(".belgi").forEach(b => {  });
     $("jami").innerHTML = `<div><span>${L().taomlar}</span><span>${som(s)}</span></div>` +
       (yetk ? `<div><span>${L().yetkN}</span><span>${som(yetk)}</span></div>` : "") +
       `<div class="katta"><span>${L().jami}</span><span>${som(s + yetk)}</span></div>` +
@@ -503,9 +596,9 @@ function chiz() {
 }
 function tolovTugmalar(jami, yop) {
   const onl = `<button class="onlaynT" onclick="yubor('onlayn')" ${!ONLAYN || yop ? "disabled" : ""}>
-      <span>💳 ${L().hozirT}<small>${ONLAYN ? L().hozirI : L().tezkunda}</small></span><span>${som(jami)}</span></button>`;
+      <span>${L().hozirT}<small>${ONLAYN ? L().hozirI : L().tezkunda}</small></span><span>${som(jami)}</span></button>`;
   const nq = `<button class="naqdT" onclick="yubor('naqd')" ${yop ? "disabled" : ""}>
-      <span>💵 ${L().olgachT}<small>${L().olgachI}</small></span><span>${som(jami)}</span></button>`;
+      <span>${L().olgachT}<small>${L().olgachI}</small></span><span>${som(jami)}</span></button>`;
   return ONLAYN ? onl + nq : nq + onl;
 }
 function tarixChiz() {
@@ -536,9 +629,10 @@ document.querySelectorAll("#turlar button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#turlar button").forEach(x => x.classList.toggle("faol", x === b));
   $("manzilQ").style.display = tur === "yetkaz" ? "block" : "none";
   $("dokonM").style.display = tur === "olib" ? "block" : "none";
+  $("stolQ").style.display = tur === "zal" && !STOL ? "block" : "none";
   chiz();
 });
-document.querySelector('#turlar button[data-t="yetkaz"]').classList.add("faol"); $("manzilQ").style.display = "block";
+document.querySelector('#turlar button[data-t="zal"]').classList.add("faol");
 if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) $("ism").value = tg.initDataUnsafe.user.first_name || "";
 setInterval(chiz, 60000);
 
@@ -548,7 +642,7 @@ function xato(t, el) {
   if (t) { if (el) { $(el).classList.add("xatoli"); $(el).focus(); } e.scrollIntoView({block: "center"}); titra("heavy"); }
 }
 function korsat(sar, matn, belgi = "✓") {
-  $("xabar").innerHTML = `<div class="medal">${belgi}</div><b class="sar">${sar}</b>${matn}<br><button onclick="yopXabar()">${L().ok}</button>`;
+  $("xabar").innerHTML = `<div class="medal"></div><b class="sar">${sar}</b>${matn}<br><button onclick="yopXabar()">${L().ok}</button>`;
   $("xabar").style.display = "block"; $("parda").style.display = "block";
 }
 function xaritaUrl() { return `https://www.google.com/maps/search/?api=1&query=${M.lat},${M.lon}`; }
@@ -562,13 +656,20 @@ function yubor(usul) {
   if (!ochiqmi()) return;
   tolov = usul === "onlayn" && ONLAYN ? "onlayn" : "naqd";
   const ism = $("ism").value.trim(), tel = $("tel").value.trim(), manzil = $("manzil").value.trim(), izoh = $("izoh").value.trim();
+  const kerak = Object.keys(savat).find(id => (TAOM[id].olcham || []).length && !(OLCH[id] || []).length);
+  if (kerak) { const e = $("olch_" + kerak); xato(`${L().eOlch}: ${nom(TAOM[kerak])}`); e.classList.add("xatoli"); e.scrollIntoView({block: "center"}); return; }
   if (ism.length < 2) return xato(L().eIsm, "ism");
   if (tel.replace(/\D/g, "").length < 9) return xato(L().eTel, "tel");
   if (tur === "yetkaz" && manzil.length < 5) return xato(L().eManzil, "manzil");
+  const stolN = $("stolN").value.trim();
+  if (tur === "zal" && !STOL && stolN && !(/^\d{1,3}$/.test(stolN) && +stolN >= 1 && +stolN <= 500)) return xato(L().eStol, "stolN");
   xato("");
-  const data = {v: 1, dokon: 1, til, tolov, s: Object.entries(savat).map(([id, n]) => [+id, n]), tur, ism, tel, manzil, izoh: izoh.slice(0, 300)};
+  const data = {v: 1, til, tolov, stol: tur === "zal" ? (STOL || +$("stolN").value || undefined) : undefined, s: Object.entries(savat).map(([id, n]) => [+id, n]), tur, ism, tel, manzil, izoh: izoh.slice(0, 300)};
+  const r = Object.fromEntries(Object.keys(savat).filter(id => (TAOM[id].olcham || []).length).map(id => [id, OLCH[id]]));
+  if (Object.keys(r).length) data.r = r;
+  if (M.namuna_dokon) data.dokon = 1;
   if (sendDataMumkin) { try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {} tg.sendData(JSON.stringify(data)); return; }
-  ichida ? korsat(L().tugmadanS, L().tugmadan, "ℹ") : korsat(L().namunaS, L().namuna);
+  ichida ? korsat(L().tugmadanS, L().tugmadan) : korsat(L().namunaS, L().namuna);
 }
 </script>
 </body>

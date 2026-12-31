@@ -1,0 +1,299 @@
+{
+ "soha": "dokon",
+ "rang": 4,
+ "namuna_dokon": 1,
+ "nomi": "«Moda Uz» kiyim do'koni",
+ "nomi_ru": "Магазин одежды «Moda Uz»",
+ "manzil": "Toshkent sh., Chilonzor tumani, Bunyodkor ko'chasi, 12-uy",
+ "telefon": "+998 __ ___ __ __",
+ "yetkazish_narxi": 20000,
+ "bir_buyurtma_daqiqa": 7,
+ "min_kutish_daqiqa": 60,
+ "ochiladi": "00:00",
+ "yopiladi": "24:00",
+ "tavsiya_top": [
+  1,
+  12,
+  3,
+  9
+ ],
+ "qoshimcha": [
+  14,
+  13,
+  8
+ ],
+ "kategoriyalar": [
+  {
+   "id": "ayol",
+   "nom": "Ayollar",
+   "nom_ru": "Женское",
+   "taomlar": [
+    {
+     "id": 1,
+     "nom": "Jun palto",
+     "nom_ru": "Шерстяное пальто",
+     "narx": 1290000,
+     "tavsif": "Tuya rang, belbog'li, 70% jun",
+     "tavsif_ru": "Цвет кэмел, с поясом, 70% шерсть",
+     "rasm": "img/d1.webp",
+     "olcham": [
+      "S",
+      "M",
+      "L"
+     ]
+    },
+    {
+     "id": 2,
+     "nom": "Puxovik kurtka",
+     "nom_ru": "Пуховик",
+     "narx": 980000,
+     "tavsif": "Sutrang, keng bichim, −20° gacha",
+     "tavsif_ru": "Молочный, свободный крой, до −20°",
+     "rasm": "img/d2.webp",
+     "olcham": [
+      "S",
+      "M",
+      "L"
+     ]
+    },
+    {
+     "id": 3,
+     "nom": "Kechki ko'ylak",
+     "nom_ru": "Вечернее платье",
+     "narx": 1150000,
+     "tavsif": "Atlas, krem rang, belbog'li",
+     "tavsif_ru": "Атлас, кремовый, с поясом",
+     "rasm": "img/d3.webp",
+     "olcham": [
+      "S",
+      "M",
+      "L"
+     ]
+    },
+    {
+     "id": 4,
+     "nom": "To'qima sviter",
+     "nom_ru": "Вязаный свитер",
+     "narx": 420000,
+     "tavsif": "Yumshoq to'qima, sutrang",
+     "tavsif_ru": "Мягкая вязка, молочный",
+     "rasm": "img/d4.webp",
+     "olcham": [
+      "S",
+      "M",
+      "L"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "erkak",
+   "nom": "Erkaklar",
+   "nom_ru": "Мужское",
+   "taomlar": [
+    {
+     "id": 5,
+     "nom": "Oq ko'ylak",
+     "nom_ru": "Белая рубашка",
+     "narx": 320000,
+     "tavsif": "100% paxta, klassik yoqa",
+     "tavsif_ru": "100% хлопок, классический ворот",
+     "rasm": "img/d5.webp",
+     "olcham": [
+      "M",
+      "L",
+      "XL",
+      "XXL"
+     ]
+    },
+    {
+     "id": 6,
+     "nom": "Jinsi shim",
+     "nom_ru": "Джинсы",
+     "narx": 390000,
+     "tavsif": "To'g'ri bichim, qalin denim",
+     "tavsif_ru": "Прямой крой, плотный деним",
+     "rasm": "img/d6.webp",
+     "olcham": [
+      "30",
+      "32",
+      "34",
+      "36"
+     ]
+    },
+    {
+     "id": 7,
+     "nom": "Qora kurtka",
+     "nom_ru": "Чёрная куртка",
+     "narx": 890000,
+     "tavsif": "Yaltiroq mato, kapyushonli",
+     "tavsif_ru": "Глянцевая ткань, с капюшоном",
+     "rasm": "img/d7.webp",
+     "olcham": [
+      "M",
+      "L",
+      "XL"
+     ]
+    },
+    {
+     "id": 8,
+     "nom": "Oq futbolka",
+     "nom_ru": "Белая футболка",
+     "narx": 150000,
+     "tavsif": "Qalin paxta, cho'zilmaydi",
+     "tavsif_ru": "Плотный хлопок, не тянется",
+     "rasm": "img/d8.webp",
+     "olcham": [
+      "S",
+      "M",
+      "L",
+      "XL"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oyoq",
+   "nom": "Poyabzal",
+   "nom_ru": "Обувь",
+   "taomlar": [
+    {
+     "id": 9,
+     "nom": "Chelsi botinka",
+     "nom_ru": "Ботинки челси",
+     "narx": 870000,
+     "tavsif": "Tabiiy charm, jigarrang",
+     "tavsif_ru": "Натуральная кожа, коричневые",
+     "rasm": "img/d9.webp",
+     "olcham": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+     ]
+    },
+    {
+     "id": 10,
+     "nom": "Zamsh bosonojka",
+     "nom_ru": "Замшевые босоножки",
+     "narx": 540000,
+     "tavsif": "Bej zamsh, poshnasi 9 sm",
+     "tavsif_ru": "Бежевая замша, каблук 9 см",
+     "rasm": "img/d10.webp",
+     "olcham": [
+      "36",
+      "37",
+      "38",
+      "39"
+     ]
+    },
+    {
+     "id": 11,
+     "nom": "Oq krossovka",
+     "nom_ru": "Белые кроссовки",
+     "narx": 690000,
+     "tavsif": "Charm, baland qo'njli",
+     "tavsif_ru": "Кожа, высокие",
+     "rasm": "img/d11.webp",
+     "olcham": [
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aks",
+   "nom": "Sumka va kamar",
+   "nom_ru": "Сумки и ремни",
+   "taomlar": [
+    {
+     "id": 12,
+     "nom": "Charm sumka",
+     "nom_ru": "Кожаная сумка",
+     "narx": 760000,
+     "tavsif": "Qo'lda tikilgan, ikki bandli",
+     "tavsif_ru": "Ручная работа, две ручки",
+     "rasm": "img/d12.webp"
+    },
+    {
+     "id": 13,
+     "nom": "Shopper sumka",
+     "nom_ru": "Сумка-шоппер",
+     "narx": 590000,
+     "tavsif": "Yumshoq charm, A4 sig'adi",
+     "tavsif_ru": "Мягкая кожа, вмещает А4",
+     "rasm": "img/d13.webp"
+    },
+    {
+     "id": 14,
+     "nom": "To'qima kamar",
+     "nom_ru": "Плетёный ремень",
+     "narx": 210000,
+     "tavsif": "Tabiiy charm, 3,5 sm",
+     "tavsif_ru": "Натуральная кожа, 3,5 см",
+     "rasm": "img/d14.webp"
+    }
+   ]
+  }
+ ],
+ "vitrina": [
+  {
+   "id": 1,
+   "surat": "img/d1k.webp",
+   "fon": [
+    "#5a4a3a",
+    "#2b221a"
+   ],
+   "mas": [],
+   "soz": "PALTO",
+   "soz_ru": "ПАЛЬТО"
+  },
+  {
+   "id": 3,
+   "surat": "img/d3k.webp",
+   "fon": [
+    "#5a2f1a",
+    "#2a1409"
+   ],
+   "mas": [],
+   "soz": "KECHKI",
+   "soz_ru": "ВЕЧЕР"
+  },
+  {
+   "id": 13,
+   "surat": "img/d13k.webp",
+   "fon": [
+    "#6b4a30",
+    "#2e1d11"
+   ],
+   "mas": [],
+   "soz": "CHARM",
+   "soz_ru": "КОЖА"
+  },
+  {
+   "id": 2,
+   "surat": "img/d2k.webp",
+   "fon": [
+    "#55544f",
+    "#262521"
+   ],
+   "mas": [],
+   "soz": "QISH",
+   "soz_ru": "ЗИМА"
+  }
+ ],
+ "surat_izoh": "Suratlar: Unsplash (namuna uchun)",
+ "moljal": "Mo'ljal: Chilonzor metrosi yonida",
+ "moljal_ru": "Ориентир: рядом с метро «Чиланзар»",
+ "manzil_ru": "г. Ташкент, Чиланзарский р-н, ул. Бунёдкор, дом 12",
+ "lat": 41.27553,
+ "lon": 69.20414,
+ "qisqa_manzil": "Chilonzor, metro yonida",
+ "qisqa_manzil_ru": "Чиланзар, у метро"
+}
