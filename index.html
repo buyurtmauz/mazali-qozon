@@ -113,6 +113,9 @@
   #savat h2{margin-top:18px}#savat h3{font-size:16px;font-weight:600;margin:26px 18px 12px}
   #savatRoyxat{padding:0 16px}.qator{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid var(--chiziq)}
   .qator .belgi{flex:0 0 66px;border-radius:17px}.qator .n{flex:1;min-width:0;font-weight:600;font-size:15.5px;line-height:1.3}.qator small{display:block;color:var(--oltin);font-size:14.5px;margin-top:3px}
+  .olch{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:-2px}.olch em{font-style:normal;font-size:13.5px;color:var(--xira);margin-right:2px}
+  .olch button{min-width:44px;height:40px;padding:0 13px;border-radius:13px;background:var(--karta2);color:var(--matn);font:600 14.5px Onest;border:1.5px solid transparent}.olch button.faol{background:var(--oltin);color:var(--qora)}
+  .olch.xatoli button{border-color:#ff6b5e}.qator:has(.olch){flex-wrap:wrap}
   .qator .son{height:40px;background:var(--karta2);color:var(--matn);box-shadow:none}.qator .son button{height:40px;width:36px}
   #qoshimcha .k{flex-basis:138px}#qoshimcha .belgi{aspect-ratio:1}#qoshimcha b{font-size:14.5px}#qoshimcha .son{top:86px;right:7px}
   .blok{margin:26px 16px 0;padding:20px 16px;border-radius:26px;background:var(--karta)}
@@ -153,7 +156,8 @@
   body.r1{--tun:#fff5e4;--karta:#ffffff;--karta2:#fdebd0;--matn:#3a1410;--xira:#85594a;--chiziq:#f1d9b8;--oltin:#d01f2d;--qora:#ffffff;--qizil:#c21a10}
   body.r2{--tun:#00696b;--karta:#0a7f80;--karta2:#1a9391;--matn:#ffffff;--xira:#d3f1ec;--chiziq:#2c9c98;--oltin:#ffd04a;--qora:#073b3c;--qizil:#ffd9c9}
   body.r3{--tun:#a3142a;--karta:#b92338;--karta2:#c93a4c;--matn:#ffffff;--xira:#ffdcd8;--chiziq:#cf4d5c;--oltin:#ffd04a;--qora:#4d0711;--qizil:#ffe08a}
-  body.r1 .hb.b,body.r1 .hb.t{color:#1c7a3a}body.r1 .qidir-quti input{border-color:var(--chiziq)}body.r1 #parda{background:#3a1410b3}
+  body.r4{--tun:#f6eee2;--karta:#ffffff;--karta2:#efe2cf;--matn:#2f1d12;--xira:#7a5f49;--chiziq:#e2d0b6;--oltin:#96461c;--qora:#ffffff;--qizil:#b3261e}
+  :is(.r1,.r4) .hb.b,:is(.r1,.r4) .hb.t{color:#1c7a3a}:is(.r1,.r4) .qidir-quti input{border-color:var(--chiziq)}:is(.r1,.r4) #parda{background:#3a1410b3}
   body.r1 .son .qosh,body.r1 .son{box-shadow:0 5px 14px #d01f2d40}
   .versiya small{display:block;margin-top:5px;font-size:11.5px;opacity:.85}.versiya a{color:inherit}
   /* ---------- filmli bosh ekran ---------- */
@@ -169,7 +173,7 @@
 </style>
 </head>
 <body class="r2">
-<script>{const r=new URLSearchParams(location.search).get("rang"); if (/^[123]$/.test(r)) document.body.className = "r" + r;}</script>
+<script>{const r=new URLSearchParams(location.search).get("rang"); if (/^[1-4]$/.test(r)) document.body.className = "r" + r;}</script>
 <div id="menyu">
   <header id="vitrina" class="filmli">
     <div id="film" aria-hidden="true"></div>
@@ -202,7 +206,7 @@
   <nav id="tablar"></nav>
   <div id="royxat"></div>
   <div id="topilmadi"><span id="topilmadiMatn"></span></div>
-  <div class="versiya">Buyurtma.uz<br><small>Norin surati: Прикли, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Naryn_tashkent_2024.jpg" target="_blank">Wikimedia Commons</a>, qirqilgan</small></div>
+  <div class="versiya">Buyurtma.uz<br><small id="suratIzoh"></small></div>
   </main>
 </div>
 
@@ -286,6 +290,14 @@ const T = {
        tugmadanS: "Откройте меню кнопкой", tugmadan: "Чтобы оформить заказ, откройте меню кнопкой <b>«Menyu ochish»</b> внизу чата бота."}
 };
 
+// menu.json da "soha": "dokon" bo'lsa: do'kon so'zlari, stol yo'q
+const DOKON_T = {
+  uz: {orqaga: "Katalog", qidir: "Mahsulot qidirish…", izohP: "Masalan: qora rangi bo'lsin", taomlar: "Mahsulotlar", tolov: "To'lov naqd yoki karta orqali, mahsulotni olganda",
+       olib: "Do'kondan olib ketish", hol: {y: "Yangi", q: "Qabul qilindi", p: "Yig'ilmoqda", t: "Tayyor", b: "Berildi", x: "Bekor", o: "To'lanmagan"}},
+  ru: {orqaga: "Каталог", qidir: "Поиск товаров…", izohP: "Например: чёрный цвет", taomlar: "Товары", olib: "Самовывоз",
+       hol: {y: "Новый", q: "Принят", p: "Собирается", t: "Готов", b: "Выдан", x: "Отменён", o: "Не оплачен"}}};
+T.uz.olch = "O'lcham:"; T.uz.eOlch = "O'lchamni tanlang"; T.ru.olch = "Размер:"; T.ru.eOlch = "Выберите размер";
+
 const tg = window.Telegram && Telegram.WebApp ? Telegram.WebApp : null;
 // Pastki tugmadan ochilganda initData bo'sh bo'ladi, lekin platform ma'lum bo'ladi
 const ichida = !!(tg && ((tg.platform && tg.platform !== "unknown") || window.TelegramWebviewProxy ||
@@ -306,7 +318,7 @@ const STOL = /^\d{1,3}$/.test(Q.get("stol") || "") ? +Q.get("stol") : 0;
 let til = localStorage.getItem("til") || Q.get("til") ||
   (((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) ||
     navigator.language || "").slice(0, 2) === "ru" ? "ru" : "uz");
-let M, TAOM = {}, savat = {}, tur = "zal", joriy = "menyu", TOP = [];
+let M, TAOM = {}, savat = {}, OLCH = {}, tur = "zal", joriy = "menyu", TOP = [];
 const L = () => T[til];
 const nom = o => (til === "ru" && o.nom_ru) || o.nom;
 const tavsif = o => (til === "ru" && o.tavsif_ru) || o.tavsif;
@@ -325,6 +337,13 @@ function ochiqmi() {
 const menyuOl = k => fetch("menu.json?v=" + Date.now()).then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(e => { if (k <= 0) throw e; return new Promise(r => setTimeout(r, 1200)).then(() => menyuOl(k - 1)); });
 menyuOl(8).then(d => {
   M = d;
+  if (d.soha === "dokon") {
+    Object.assign(T.uz, DOKON_T.uz); Object.assign(T.ru, DOKON_T.ru);
+    document.querySelector('#turlar button[data-t="zal"]').remove(); $("turlar").style.gridTemplateColumns = "1fr 1fr";
+    document.querySelector('#turlar button[data-t="olib"]').click();
+  }
+  if (/^[1-4]$/.test(d.rang) && !Q.get("rang")) { document.body.className = "r" + d.rang; if (tg) try { tg.setBackgroundColor(getComputedStyle(document.body).getPropertyValue("--tun").trim()); } catch (e) {} }
+  if (d.surat_izoh) $("suratIzoh").innerHTML = d.surat_izoh;
   (d.vitrina || []).forEach(v => { if (!v.film && v.surat) v.film = "rasm"; }); // egasi qo'ygan surat: videosiz to'liq ekran
   d.kategoriyalar.forEach(k => k.taomlar.forEach(t => { t.kat = k.id; TAOM[t.id] = t; }));
   TOP = (ids("top").length ? ids("top") : d.tavsiya_top || []).filter(id => TAOM[id]);
@@ -533,6 +552,16 @@ function sonHTML(id) {
   return n ? `<button onclick="ozgar(${id},-1)">−</button><span>${n}</span><button onclick="ozgar(${id},1)">+</button>`
            : `<button class="qosh" aria-label="${L().qoshB}" onclick="ozgar(${id},1)"><i>${L().qoshB}</i></button>`;
 }
+function olchHTML(id) {
+  const o = TAOM[id].olcham; if (!o || !o.length) return "";
+  const x = OLCH[id] = (OLCH[id] || []).filter(y => o.includes(y)).slice(0, savat[id]);
+  return `<div class="olch" id="olch_${id}"><em>${L().olch}</em>` + o.map((y, i) => `<button class="${x.includes(y) ? "faol" : ""}" onclick="olchTanla(${id},${i})">${y}</button>`).join("") + `</div>`;
+}
+function olchTanla(id, i) { // bitta dona: almashadi; bir nechta dona: shuncha xil o'lcham tanlanadi
+  const y = TAOM[id].olcham[i], x = OLCH[id] || (OLCH[id] = []), k = x.indexOf(y);
+  if (k >= 0) x.splice(k, 1); else { while (x.length >= savat[id]) x.shift(); x.push(y); }
+  titra(); $("xato").style.display = "none"; chiz();
+}
 function chiz() {
   if (!M) return;
   for (const id in TAOM) document.querySelectorAll(".s_" + id).forEach(el => {
@@ -552,7 +581,7 @@ function chiz() {
     $("tugmaChap").textContent = yop ? L().yopiqB : L().ber; $("tugmaOng").textContent = som(s + yetk);
     $("savatRoyxat").innerHTML = Object.keys(savat).map(id => `<div class="qator">${belgi(TAOM[id])}
       <div class="n">${nom(TAOM[id])}<small>${som(TAOM[id].narx * savat[id])}</small></div>
-      <div class="son">${sonHTML(id)}</div></div>`).join("");
+      <div class="son">${sonHTML(id)}</div>${olchHTML(id)}</div>`).join("");
     const qosh = (M.qoshimcha || []).filter(id => TAOM[id] && !savat[id] && !STOP.has(id));
     $("qoshimchaQ").style.display = qosh.length ? "block" : "none";
     $("qoshimcha").innerHTML = qosh.map(id => { const t = TAOM[id];
@@ -627,6 +656,8 @@ function yubor(usul) {
   if (!ochiqmi()) return;
   tolov = usul === "onlayn" && ONLAYN ? "onlayn" : "naqd";
   const ism = $("ism").value.trim(), tel = $("tel").value.trim(), manzil = $("manzil").value.trim(), izoh = $("izoh").value.trim();
+  const kerak = Object.keys(savat).find(id => (TAOM[id].olcham || []).length && !(OLCH[id] || []).length);
+  if (kerak) { const e = $("olch_" + kerak); xato(`${L().eOlch}: ${nom(TAOM[kerak])}`); e.classList.add("xatoli"); e.scrollIntoView({block: "center"}); return; }
   if (ism.length < 2) return xato(L().eIsm, "ism");
   if (tel.replace(/\D/g, "").length < 9) return xato(L().eTel, "tel");
   if (tur === "yetkaz" && manzil.length < 5) return xato(L().eManzil, "manzil");
@@ -634,6 +665,9 @@ function yubor(usul) {
   if (tur === "zal" && !STOL && stolN && !(/^\d{1,3}$/.test(stolN) && +stolN >= 1 && +stolN <= 500)) return xato(L().eStol, "stolN");
   xato("");
   const data = {v: 1, til, tolov, stol: tur === "zal" ? (STOL || +$("stolN").value || undefined) : undefined, s: Object.entries(savat).map(([id, n]) => [+id, n]), tur, ism, tel, manzil, izoh: izoh.slice(0, 300)};
+  const r = Object.fromEntries(Object.keys(savat).filter(id => (TAOM[id].olcham || []).length).map(id => [id, OLCH[id]]));
+  if (Object.keys(r).length) data.r = r;
+  if (M.namuna_dokon) data.dokon = 1;
   if (sendDataMumkin) { try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {} tg.sendData(JSON.stringify(data)); return; }
   ichida ? korsat(L().tugmadanS, L().tugmadan) : korsat(L().namunaS, L().namuna);
 }
