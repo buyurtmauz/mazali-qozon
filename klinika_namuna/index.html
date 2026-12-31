@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nur Dental</title><link rel="icon" href="data:,">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fon:#eef5f6;--oq:#fff;--matn:#0c2f3a;--xira:#5b7780;--chiz:#d5e4e7;--asos:#0b7285;--toq:#07505f;--och:#d9eff2;--urg:#ff7a59}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font:400 15px/1.45 Onest,system-ui,sans-serif;background:var(--fon);color:var(--matn);max-width:560px;margin:auto;padding-bottom:128px;overflow-x:hidden}
+button,input{font:inherit;color:inherit;border:0;background:none}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--urg);outline-offset:2px}
+.bosh{position:relative;height:392px;overflow:hidden;border-radius:0 0 32px 32px;background:var(--toq)}
+.bosh>img{position:absolute;width:100%;height:112%;object-fit:cover;object-position:50% 20%}
+.bosh:after{content:"";position:absolute;inset:0;background:linear-gradient(#07505fb8 0,#07505f1f 30%,#07505f00 42%,#07505fd9 74%,#07505f 100%)}
+.tepa{position:relative;z-index:2;display:flex;align-items:center;gap:10px;padding:16px 20px;color:#fff}
+.tepa b{flex:1;font-weight:700;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.tepa button{min-width:44px;height:44px;border-radius:22px;background:#ffffff2e;font-weight:600;font-size:14px;backdrop-filter:blur(8px)}
+.bmatn{position:absolute;z-index:2;left:20px;right:20px;bottom:24px;color:#fff}
+h1{font-weight:800;font-size:34px;line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.bmatn p{margin-top:9px;color:#d8eef1;font-size:14.5px}
+section{padding:28px 20px 0;scroll-margin-top:8px}
+h2{font-weight:700;font-size:21px;letter-spacing:-.02em;margin-bottom:14px}
+.x{display:grid;grid-template-columns:64px 1fr 26px;gap:14px;align-items:center;width:100%;text-align:left;background:var(--oq);border-radius:20px;padding:10px 14px 10px 10px;margin-bottom:9px;box-shadow:inset 0 0 0 1px var(--chiz);transition:box-shadow .2s,background .2s}
+.x img{width:64px;height:64px;border-radius:13px;object-fit:cover}
+.x b{display:block;font-weight:600;font-size:16px;letter-spacing:-.01em}.x span{color:var(--xira);font-size:13.5px;font-variant-numeric:tabular-nums}.x span strong{color:var(--asos);font-weight:700}
+.bel{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--chiz);display:grid;place-items:center;transition:.2s}.bel svg{opacity:0;scale:.4;transition:.2s}
+.on.x{background:var(--och);box-shadow:inset 0 0 0 2px var(--asos)}.on .bel{background:var(--asos);box-shadow:none}.on .bel svg{opacity:1;scale:1}
+.sirg{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:2px 20px 4px;scroll-snap-type:x proximity;scroll-padding:20px;scrollbar-width:none}.sirg::-webkit-scrollbar{display:none}
+.d{flex:0 0 168px;display:flex;flex-direction:column;scroll-snap-align:start;text-align:left;background:var(--oq);border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--chiz);position:relative;transition:.2s}
+.d img{width:100%;height:186px;object-fit:cover;display:block}.d div{padding:11px 14px 14px}
+.d b{display:block;font-weight:700;font-size:15.5px;line-height:1.2;letter-spacing:-.01em}.d span{display:block;color:var(--xira);font-size:13px;line-height:1.35;margin-top:4px}
+.d .bel{position:absolute;top:10px;right:10px;background:#fff;box-shadow:none;opacity:0}.d.on{background:var(--och);box-shadow:0 0 0 2.5px var(--asos)}.d.on .bel{opacity:1;background:var(--asos)}
+.k{flex:0 0 62px;height:82px;border-radius:20px;background:var(--oq);box-shadow:inset 0 0 0 1px var(--chiz);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;scroll-snap-align:start;transition:.2s}
+.k small{font-size:12.5px;color:var(--xira)}.k b{font-weight:700;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+.k.on,.s.on{background:var(--asos);color:#fff;box-shadow:none}.k.on small{color:#d3eef2}.k:disabled{opacity:.42}
+.soat{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:18px}
+.s{height:48px;border-radius:15px;background:var(--oq);box-shadow:inset 0 0 0 1px var(--chiz);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;transition:.2s}
+.s:disabled{background:none;box-shadow:none;color:#6f8890;text-decoration:line-through;font-weight:400;cursor:default}
+.izoh{color:var(--xira);font-size:13.5px;margin-top:13px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 7px 2px}label+div,label+input{margin-bottom:15px}
+.in{width:100%;height:54px;border-radius:17px;background:var(--oq);box-shadow:inset 0 0 0 1px var(--chiz);padding:0 17px;font-size:16.5px;outline:0}.in:focus,.tel:focus-within{box-shadow:inset 0 0 0 2px var(--asos)}
+.tel{display:flex;align-items:center;gap:8px}.tel input{flex:1;min-width:0;height:100%;outline:0;font-size:16.5px}
+.xato{color:#b3361a;font-weight:600;font-size:14px;min-height:20px}
+.esl{display:flex;gap:13px;align-items:center;background:var(--och);border-radius:20px;padding:15px 16px;font-size:14px;color:var(--toq)}.esl svg{flex:none}
+.past{position:fixed;z-index:9;left:50%;translate:-50%;bottom:0;width:100%;max-width:560px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:#eef5f6f2;backdrop-filter:blur(14px);border-top:1px solid var(--chiz)}
+#tan{font-size:13.5px;color:var(--xira);text-align:center;margin-bottom:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#yoz{width:100%;height:56px;border-radius:18px;background:var(--urg);color:#3a0f02;font-weight:700;font-size:17px;letter-spacing:-.01em;transition:transform .12s}#yoz:active{transform:scale(.98)}
+#yoz.kut{background:var(--asos);color:#fff}
+.pog{padding:30px 20px 6px;color:var(--xira);font-size:13px}.pog a{color:var(--asos)}
+#tay{position:fixed;inset:0;z-index:20;background:var(--toq);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}#tay.och{display:flex}
+#tay h2{font-size:29px;margin:22px 0 10px}#tay p{color:#cfe9ed;max-width:300px}#tay button{margin-top:26px;height:52px;padding:0 28px;border-radius:17px;background:#fff;color:var(--toq);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="bosh"><img src="img/bosh.webp" alt=""><div class="tepa"><b><svg width="25" height="25" viewBox="0 0 24 24" fill="#fff"><path d="M7.4 2.5C4.4 2.5 2.7 5 3 8.2c.3 2.700 1.500 3.900 1.900 6.600.4 2.900.7 6.700 2.700 6.700 2.200 0 1.700-6 4.400-6s2.200 6 4.400 6c2 0 2.300-3.800 2.700-6.700.4-2.700 1.600-3.900 1.900-6.600.3-3.200-1.400-5.700-4.400-5.700-2 0-3 1-4.600 1s-2.600-1-4.600-1z"/></svg>Nur Dental</b><button id="til" aria-label="Til / Язык">RU</button></div>
+<div class="bmatn"><h1 data-t="h"></h1><p data-t="p"></p></div></header>
+<section id="s1"><h2 data-t="q1"></h2><div id="xiz"></div></section>
+<section id="s2"><h2 data-t="q2"></h2><div class="sirg" id="dok"></div></section>
+<section id="s3"><h2 data-t="q3"></h2><div class="sirg" id="kun"></div><div class="soat" id="soat"></div><p class="izoh" data-t="band"></p></section>
+<section id="s4"><h2 data-t="q4"></h2><label for="ism" data-t="ism"></label><input class="in" id="ism" autocomplete="name" maxlength="50">
+<label for="tel" data-t="tel"></label><div class="in tel"><span>+998</span><input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67" maxlength="12"></div>
+<p class="xato" id="xato" role="alert"></p>
+<div class="esl"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0b7285" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.500a6 6 0 0 0-12 0c0 6-2.500 7.500-2.500 7.500h17S18 14.500 18 8.500M10 20a2.300 2.300 0 0 0 4 0"/></svg><span data-t="esl"></span></div></section>
+<p class="pog"><span data-t="pog"></span> <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+<div class="past"><div id="tan" aria-live="polite"></div><button id="yoz"></button></div>
+<div id="tay"><svg width="84" height="84" viewBox="0 0 84 84" fill="none"><circle cx="42" cy="42" r="42" fill="#ff7a59"/><path d="M26 43l11 11 21-23" stroke="#3a0f02" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 data-t="tb"></h2><p id="tm"></p><button data-t="yana" onclick="$('tay').classList.remove('och')"></button></div>
+<script>
+const $=i=>document.getElementById(i),tg=window.Telegram&&Telegram.WebApp,P=new URLSearchParams(location.search);
+const T={uz:{h:"Shifokor qabuliga 1 daqiqada yoziling",p:"Qo'ng'iroq qilib kutish shart emas. Bo'sh vaqtni o'zingiz tanlaysiz.",q1:"Sizga nima kerak?",q2:"Shifokorni tanlang",q3:"Qachon kelasiz?",q4:"Kim keladi?",band:"Ustiga chizilgan soatlar band. Yakshanba dam olish kuni.",ism:"Ismingiz",tel:"Telefon raqamingiz",esl:"Qabuldan 1 kun va 2 soat oldin Telegram'ga eslatma keladi.",pog:"Bu namuna: klinika va shifokorlar o'ylab topilgan. Suratlar:",dan:"dan",daq:"daqiqa",som:"so'm",yil:"yil tajriba",b1:"Xizmatni tanlang",b2:"Shifokorni tanlang",b3:"Kun va soatni tanlang",b4:"Qabulga yozilish",x1:"Ismingizni yozing.",x2:"Telefon raqamni to'liq yozing: 9 ta raqam.",tb:"Yozildingiz",yana:"Yopish",bosh:"Bu kunga bo'sh vaqt qolmagan. Boshqa kunni tanlang.",hk:["Yak","Du","Se","Chor","Pay","Ju","Shan"],oy:["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"],bug:"Bugun",ert:"Ertaga"},
+ru:{h:"Запишитесь к врачу за 1 минуту",p:"Не нужно звонить и ждать. Свободное время выбираете сами.",q1:"Что вам нужно?",q2:"Выберите врача",q3:"Когда придёте?",q4:"Кто придёт?",band:"Зачёркнутое время занято. Воскресенье выходной.",ism:"Ваше имя",tel:"Номер телефона",esl:"Напоминание придёт в Telegram за 1 день и за 2 часа до приёма.",pog:"Это образец: клиника и врачи вымышлены. Фото:",dan:"от",daq:"минут",som:"сум",yil:"лет опыта",b1:"Выберите услугу",b2:"Выберите врача",b3:"Выберите день и время",b4:"Записаться на приём",x1:"Напишите ваше имя.",x2:"Введите номер полностью: 9 цифр.",tb:"Вы записаны",yana:"Закрыть",bosh:"На этот день нет свободного времени. Выберите другой.",hk:["Вс","Пн","Вт","Ср","Чт","Пт","Сб"],oy:["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],bug:"Сегодня",ert:"Завтра"}};
+let til=P.get("til")||((tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user||{}).language_code==="ru"?"ru":"uz"),K,x=0,d=0,kun="",soat="";if(!T[til])til="uz";
+const t=k=>T[til][k],nom=o=>til==="ru"?o.ru:o.nom,BEL='<i class="bel"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 7.500l3 3 6-7"/></svg></i>';
+const pul=n=>String(n).replace(/\B(?=(\d{3})+$)/g," "),iso=v=>v.getFullYear()+"-"+String(v.getMonth()+1).padStart(2,"0")+"-"+String(v.getDate()).padStart(2,"0");
+const narx=z=>{const p=pul(z.narx)+" "+t("som");return z.dan?(til==="ru"?"от "+p:pul(z.narx)+" "+t("som")+"dan"):p};
+const kunlar=()=>[...Array(12)].map((_,i)=>{const v=new Date();v.setHours(0,0,0,0);v.setDate(v.getDate()+i);return v});
+function vaqtlar(k,dd){const o=[],h=new Date(),b=iso(h)===k;for(let m=K.ochiladi*60;m<K.yopiladi*60;m+=60){if(m===780)continue;const s=String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0");let q=0;for(const c of k+s+dd)q=(q*31+c.charCodeAt(0))%9973;o.push([s,q%10<3||(b&&m<=h.getHours()*60+h.getMinutes()+60)])}return o}
+function chiz(){document.documentElement.lang=til;$("til").textContent=til==="uz"?"RU":"UZ";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+$("xiz").innerHTML=K.xizmatlar.map(z=>`<button class="x${z.id===x?" on":""}" aria-pressed="${z.id===x}" onclick="tx(${z.id})"><img src="img/${z.r}.webp" alt=""><div><b>${nom(z)}</b><span><strong>${narx(z)}</strong> · ${z.daq} ${t("daq")}</span></div>${BEL}</button>`).join("");
+const sl=$("dok").scrollLeft,kl=$("kun").scrollLeft;
+$("dok").innerHTML=K.shifokorlar.filter(z=>!x||z.x.includes(x)).map(z=>`<button class="d${z.id===d?" on":""}" aria-pressed="${z.id===d}" onclick="td(${z.id})"><img src="img/d${z.id}.webp" alt="">${BEL}<div><b>${nom(z)}</b><span>${til==="ru"?z.kimru:z.kim}</span><span>${z.yil} ${t("yil")}</span></div></button>`).join("");
+$("kun").innerHTML=kunlar().map((v,i)=>{const k=iso(v),y=!v.getDay();return`<button class="k${k===kun?" on":""}" ${y?"disabled":""} aria-pressed="${k===kun}" aria-label="${v.getDate()} ${t("oy")[v.getMonth()]}" onclick="tk('${k}')"><small>${i<1?t("bug"):t("hk")[v.getDay()]}</small><b>${v.getDate()}</b></button>`}).join("");
+$("dok").scrollLeft=sl;$("kun").scrollLeft=kl;
+const V=vaqtlar(kun,d);$("soat").innerHTML=V.every(v=>v[1])?`<p style="grid-column:1/-1">${t("bosh")}</p>`:V.map(([s,b])=>`<button class="s${s===soat?" on":""}" ${b?"disabled":""} aria-pressed="${s===soat}" onclick="ts('${s}')">${s}</button>`).join("");
+const X=K.xizmatlar.find(z=>z.id===x),D=K.shifokorlar.find(z=>z.id===d),q=qadam();$("tan").textContent=[X&&nom(X),D&&nom(D),soat&&kunMatn(kun)+", "+soat].filter(Boolean).join(" · ");$("tan").style.display=x?"":"none";
+$("yoz").textContent=t("b"+q);$("yoz").className=q<4?"kut":""}
+const kunMatn=k=>{const v=new Date(k+"T00:00");return v.getDate()+(til==="ru"?" ":"-")+t("oy")[v.getMonth()]},qadam=()=>!x?1:!d?2:!soat?3:4;
+const tit=()=>{try{tg.HapticFeedback.selectionChanged()}catch(e){}},bor=i=>$("s"+i).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
+function tx(i){tit();x=i;const D=K.shifokorlar.find(z=>z.id===d);if(D&&!D.x.includes(i)){d=0;soat=""}chiz();if(!d){$("dok").scrollLeft=0;bor(2)}}
+function td(i){tit();d=i;if(soat&&vaqtlar(kun,d).find(v=>v[0]===soat)[1])soat="";chiz();if(!soat)bor(3)}
+function tk(k){tit();kun=k;soat="";chiz()}
+function ts(s){tit();soat=s;chiz();if(!$("ism").value)bor(4)}
+$("til").onclick=()=>{til=til==="uz"?"ru":"uz";$("xato").textContent="";chiz()};
+$("ism").oninput=()=>$("xato").textContent="";
+$("tel").oninput=e=>{$("xato").textContent="";let r=e.target.value.replace(/\D/g,"");if(r.length>9&&r.startsWith("998"))r=r.slice(3);r=r.slice(0,9);e.target.value=[r.slice(0,2),r.slice(2,5),r.slice(5,7),r.slice(7)].filter(Boolean).join(" ")};
+$("yoz").onclick=()=>{const q=qadam();if(q<4)return bor(q);const ism=$("ism").value.trim(),tel=$("tel").value.replace(/\D/g,""),X=(m,e)=>{$("xato").textContent=m;$(e).focus();$(e).scrollIntoView({block:"center"})};
+if(ism.length<2)return X(t("x1"),"ism");if(tel.length!==9)return X(t("x2"),"tel");$("xato").textContent="";
+const m={klinika:1,x,d,kun,soat,ism,tel,til};try{tg.HapticFeedback.notificationOccurred("success")}catch(e){}
+if(tg&&tg.platform&&tg.platform!=="unknown"&&!tg.initData)return tg.sendData(JSON.stringify(m));
+$("tm").textContent=kunMatn(kun)+", "+soat+". "+nom(K.shifokorlar.find(z=>z.id===d));$("tay").classList.add("och")};
+fetch("katalog.json").then(r=>r.json()).then(j=>{K=j;kun=iso(kunlar().find((v,i)=>i&&v.getDay()));chiz()});
+try{tg.ready();tg.expand();tg.setHeaderColor("#07505f");tg.setBackgroundColor("#eef5f6")}catch(e){}
+</script></body></html>
