@@ -1,0 +1,116 @@
+{
+ "nomi": "Nur Dental (sinov)",
+ "tel": "+998 90 000 00 00",
+ "manzil": "Toshkent sh., Yunusobod tumani, 4-mavze",
+ "ochiladi": 9,
+ "yopiladi": 18,
+ "xizmatlar": [
+  {
+   "id": 1,
+   "nom": "Ko'rik va maslahat",
+   "ru": "Осмотр и консультация",
+   "narx": 100000,
+   "daq": 30,
+   "r": "x4"
+  },
+  {
+   "id": 2,
+   "nom": "Tish tozalash",
+   "ru": "Чистка зубов",
+   "narx": 350000,
+   "daq": 60,
+   "r": "x1"
+  },
+  {
+   "id": 3,
+   "nom": "Tish davolash",
+   "ru": "Лечение зуба",
+   "narx": 400000,
+   "daq": 60,
+   "r": "x2",
+   "dan": 1
+  },
+  {
+   "id": 4,
+   "nom": "Tish oqartirish",
+   "ru": "Отбеливание",
+   "narx": 1500000,
+   "daq": 90,
+   "r": "x3"
+  },
+  {
+   "id": 5,
+   "nom": "Implant",
+   "ru": "Имплант",
+   "narx": 4500000,
+   "daq": 60,
+   "r": "x5",
+   "dan": 1
+  }
+ ],
+ "shifokorlar": [
+  {
+   "id": 1,
+   "nom": "Sardor Aliyev",
+   "ru": "Сардор Алиев",
+   "kim": "Terapevt",
+   "kimru": "Терапевт",
+   "yil": 9,
+   "x": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "id": 2,
+   "nom": "Nilufar Karimova",
+   "ru": "Нилуфар Каримова",
+   "kim": "Bolalar stomatologi",
+   "kimru": "Детский стоматолог",
+   "yil": 11,
+   "x": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": 3,
+   "nom": "Rustam Yusupov",
+   "ru": "Рустам Юсупов",
+   "kim": "Jarroh, implantolog",
+   "kimru": "Хирург, имплантолог",
+   "yil": 18,
+   "x": [
+    1,
+    5
+   ]
+  },
+  {
+   "id": 4,
+   "nom": "Malika Rahimova",
+   "ru": "Малика Рахимова",
+   "kim": "Ortodont, estetika",
+   "kimru": "Ортодонт, эстетика",
+   "yil": 7,
+   "x": [
+    1,
+    2,
+    4
+   ]
+  }
+ ],
+ "dam": [
+  0
+ ],
+ "tanaffus": [
+  [
+   "13:00",
+   "14:00"
+  ]
+ ],
+ "manzil_ru": "г. Ташкент, Юнусабадский район, 4-квартал",
+ "haqiqiy": 1
+}
